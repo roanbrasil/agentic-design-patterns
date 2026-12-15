@@ -60,6 +60,7 @@ Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each
 | [Prompt Firewall](security/prompt-firewall.md) | Sanitize and screen untrusted inputs/outputs against prompt injection |
 | [Trust Boundary](security/trust-boundary.md) | Enforce explicit trust tiers across A2A and MCP protocol boundaries |
 | [Least-Privilege Tool Scope](security/least-privilege-tool-scope.md) | Grant each agent only the minimal tool and credential set required |
+| [Delegated Agent Identity (OBO)](security/delegated-identity.md) | Propagate attenuated user + agent delegation chains to prevent Confused Deputy attacks |
 
 ### 📊 Evaluation
 | Pattern | Intent |

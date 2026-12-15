@@ -71,6 +71,9 @@ The same data, indexed by pattern. Useful when evaluating whether a pattern earn
 | **Resource-Aware Optimization** | FM-1.5 (termination, via hard token/USD budget guard), FM-1.3 (step repetition, via response caching) |
 | **Goal Setting & Monitoring** | FM-1.5 (termination conditions), FM-2.3 (task derailment), FM-3.1 (premature termination) |
 | **Prioritization** | FM-2.3 (task derailment), FM-1.1 (dependency ordering) |
+| **AI Gateway** | FM-1.5 (hard tenant quota cap), provider outage failover, OWASP LLM02 PII leakage |
+| **Policy-as-Code & Audit Provenance** | FM-1.1 (disobey policy spec), FM-2.6 (reasoning–action mismatch), OWASP Excessive Agency |
+| **Delegated Agent Identity (OBO)** | Confused Deputy / privilege escalation (OWASP ASI03), A2A+MCP relay abuse |
 
 ---
 

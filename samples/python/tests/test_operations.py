@@ -98,3 +98,59 @@ def test_priority_scheduler_respects_dependencies_and_aging():
     third = scheduler.next_task()
     assert third is not None and third.id == "low"
     assert third.wait_ticks == 2
+
+
+# ── ai_gateway ─────────────────────────────────────────────
+def test_ai_gateway_redacts_pii_fails_over_caches_and_enforces_quota():
+    from operations.ai_gateway import AIGateway, LLMProvider, QuotaExceededError
+
+    def failing_primary(_p: str) -> str:
+        raise RuntimeError("503 outage")
+
+    gw = AIGateway(
+        providers=[
+            LLMProvider("primary", 0.01, failing_primary),
+            LLMProvider("backup", 0.02, lambda p: f"ok:{p}"),
+        ],
+        tenant_quotas_usd={"t1": 0.03},
+    )
+
+    r1 = gw.invoke("t1", "Contact alice@example.com SSN 123-45-6789")
+    assert r1.provider == "backup"
+    assert r1.pii_redacted is True
+    assert "[REDACTED_EMAIL]" in r1.output
+    assert "[REDACTED_SSN]" in r1.output
+
+    # Different raw PII redacts to identical clean prompt -> $0 cache hit
+    r2 = gw.invoke("t1", "Contact bob@example.com SSN 999-99-9999")
+    assert r2.cache_hit is True and r2.cost_usd == 0.0
+
+    with pytest.raises(QuotaExceededError):
+        gw.invoke("t1", "brand new expensive prompt", est_tokens=2000)
+
+
+# ── policy_as_code_governance ──────────────────────────────
+def test_governance_engine_evaluates_rules_default_deny_and_audit_chain():
+    from operations.policy_as_code_governance import (
+        ActionContext,
+        Decision,
+        GovernanceEngine,
+        default_enterprise_rules,
+    )
+
+    engine = GovernanceEngine("v2.4.0", default_enterprise_rules())
+
+    d1, r1 = engine.evaluate(ActionContext("tr-1", "alice", "billing", "EU", "refund", "EU", amount=200.0))
+    assert d1 == Decision.ALLOW and r1.matched_rule == "allow_standard_refund"
+
+    d2, r2 = engine.evaluate(ActionContext("tr-2", "alice", "billing", "EU", "refund", "EU", amount=1500.0))
+    assert d2 == Decision.REQUIRE_HITL and r2.matched_rule == "hitl_high_value_refund"
+
+    d3, r3 = engine.evaluate(ActionContext("tr-3", "alice", "billing", "US", "read_order", "EU"))
+    assert d3 == Decision.DENY and r3.matched_rule == "block_cross_region_data"
+
+    d4, r4 = engine.evaluate(ActionContext("tr-4", "alice", "billing", "EU", "unknown_op", "EU"))
+    assert d4 == Decision.DENY and r4.matched_rule == "default_deny"
+
+    assert engine.verify_audit_chain() is True
+    assert len(engine.audit_log) == 4
