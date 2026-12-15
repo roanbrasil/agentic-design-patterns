@@ -21,14 +21,7 @@ A long-running multi-agent workflow cannot use database transactions (steps span
 ## Solution
 Define each workflow step as a pair: a **forward action** and a **compensating action**. Execute steps in sequence, recording completed steps. On failure at step N, execute compensations for steps N-1, N-2, …, 1 in reverse order. Compensations must be idempotent and must be designed to work even if the forward action partially succeeded.
 
-<!-- TODO: replace with img/saga.png once diagram is generated -->
-```
-Forward:   Step1 → Step2 → Step3 → [FAIL at Step4]
-                                        │
-Compensate:                        undo Step3
-                                   undo Step2
-                                   undo Step1
-```
+![Saga / Compensating Action — Saga Coordinator tracks forward steps and executes compensating actions in reverse order when a step fails](../../../img/saga.png)
 
 ## Sample Code
 Runnable implementation: [samples/python/coordination/saga.py](../../../samples/python/coordination/saga.py)

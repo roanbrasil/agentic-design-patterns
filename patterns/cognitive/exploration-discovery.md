@@ -45,27 +45,7 @@ Structure open-ended discovery as an iterative **Generate → Probe → Critique
 
 ## Diagram
 
-```
-  Research Question ──► Hypothesis Generator
-                                 │
-                                 ▼
-                    ┌──► Select Lead (Explore/Exploit)
-                    │            │
-                    │            ▼
-                    │     Probe / Experiment (Tools, Search, Sim)
-                    │            │
-                    │            ▼
-                    │    Critique & Evidence Scoring
-                    │            │
-                    │            ▼
-                    │    Update Knowledge Frontier
-                    │            │
-                    └── (budget left & novelty > threshold)
-                                 │
-                         (converged / budget spent)
-                                 ▼
-                      Synthesized Findings + Citations
-```
+![Exploration & Discovery — Hypothesis Generator feeds Knowledge Frontier iterated by Prober/Experimenter and Evidence Critic under an Exploration Budget](../../img/exploration-discovery.png)
 
 ---
 

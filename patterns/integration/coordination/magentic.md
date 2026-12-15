@@ -28,7 +28,7 @@ Magentic sits at the far adaptability end of the coordination spectrum: Orchestr
 
 A **manager agent** maintains a *task ledger* — a living document of facts gathered, the current plan, completed steps, and open questions. It assigns tasks to specialized agents (which typically have state-changing tools), incorporates their results, and **re-plans**: updating the ledger, reordering or adding steps, and detecting when it is stuck. Progress is tracked against the ledger rather than against a fixed graph. An iteration/stall limit prevents unbounded looping.
 
-![Magentic](../../../img/magentic.svg)
+![Magentic](../../../img/magentic.png)
 
 ## Sample Code
 

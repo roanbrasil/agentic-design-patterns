@@ -30,7 +30,7 @@ A **chat manager** coordinates an accumulating conversation thread. It decides w
 
 The **Maker-Checker loop** is the structured, turn-based specialization: a *maker* proposes, a *checker* evaluates against acceptance criteria and either approves or returns specific feedback; the loop repeats under an iteration cap.
 
-![Group Chat](../../../img/group-chat.svg)
+![Group Chat](../../../img/group-chat.png)
 
 ## Sample Code
 

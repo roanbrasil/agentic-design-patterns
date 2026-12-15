@@ -48,21 +48,7 @@ Represent the objective as a first-class **Goal Specification** paired with a co
 
 ## Diagram
 
-```
-  Goal Spec (Criteria + Metrics + Limits)
-                     │
-                     ▼
-   ┌────► Agent Iteration ──► State Snapshot
-   │                                 │
-   │                                 ▼
-   │                           Goal Monitor
-   │                      ┌──────────┼──────────┬───────────┐
-   │                 PROGRESSING  ACHIEVED   STALLED     DRIFTED
-   │                      │          │          │           │
-   └──────────────────────┘          ▼          ▼           ▼
-                                  Deliver    Replan /    Halt &
-                                  Output     Pivot      Escalate
-```
+![Goal Setting & Monitoring — Goal Spec and Agent Loop state snapshots evaluated by Goal Monitor into PROGRESSING, ACHIEVED, STALLED, or DRIFTED](../../img/goal-setting-monitoring.png)
 
 ---
 

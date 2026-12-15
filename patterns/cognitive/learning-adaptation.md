@@ -47,17 +47,7 @@ Periodically, when accumulated Harness lessons saturate context or hit reasoning
 
 ## Diagram
 
-```
-  Task ──► Retrieve Top-K Lessons ──► Agent Execution ──► Output
-                    ▲                                        │
-                    │                                        ▼
-              Lesson Store                          Feedback Signal
-           (curated playbooks)                  (Tests / User / Judge)
-                    ▲                                        │
-                    │                                        ▼
-             Validation Gate ◄────────────── Lesson Distiller
-          (dedupe + safety + eval)
-```
+![Learning & Adaptation — Agent execution produces Feedback Signal distilled through a Validation Gate into a Lesson Store retrieved for future tasks](../../img/learning-adaptation.png)
 
 ---
 

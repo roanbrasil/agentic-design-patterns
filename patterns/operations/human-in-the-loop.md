@@ -47,29 +47,7 @@ Critical architectural rule: **the Model is unaware of and cannot bypass the gat
 
 ## Diagram
 
-```
-  Agent proposes Tool Call (action, args)
-                 │
-                 ▼
-      ┌────────────────────┐
-      │   Harness Policy   │  ◄── Deterministic risk rules (Model cannot bypass)
-      │   Risk Classifier  │
-      └─────────┬──────────┘
-         ┌──────┴────────────────────────┐
-         │ LOW / MEDIUM                  │ HIGH (or low confidence)
-         ▼                               ▼
-   Execute Tool                  Checkpoint State
-   + Audit Log                           │
-                                         ▼
-                                 Human Reviewer
-                              (Approve / Edit / Reject)
-                                  │              │
-                              APPROVE          REJECT
-                                  │              │
-                                  ▼              ▼
-                            Execute Tool   Return Rejection
-                            (or Edited)    to Agent / Escalate
-```
+![Human-in-the-Loop (HITL) — Harness Risk Classifier (which Model cannot bypass) auto-executes LOW/MEDIUM actions and pauses HIGH-risk actions via Checkpoint State for Human Reviewer approval](../../img/human-in-the-loop.png)
 
 ---
 

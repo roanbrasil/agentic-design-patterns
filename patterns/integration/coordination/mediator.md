@@ -21,18 +21,7 @@ As the number of collaborating agents grows, direct peer-to-peer communication c
 ## Solution
 A **mediator agent** (or mediator LLM) receives all messages from participants, maintains a shared conversation context, routes messages to the appropriate agents, synthesizes their responses, and resolves conflicts. Agents only know about the mediator, not each other.
 
-<!-- TODO: replace with img/mediator.png once diagram is generated -->
-```
-Agent A ──► Mediator ◄── Agent B
-Agent C ──►    │    ◄── Agent D
-               │
-           routes, contextualizes,
-           resolves conflicts
-               │
-          ┌────┴────┐
-          ▼         ▼
-       Agent B   Agent C
-```
+![Mediator — central Mediator Agent decouples Agent A, B, C, and D with O(N) connections instead of O(N^2)](../../../img/mediator.png)
 
 ## Sample Code
 Runnable implementation: [samples/python/coordination/mediator.py](../../../samples/python/coordination/mediator.py)

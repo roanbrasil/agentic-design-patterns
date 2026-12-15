@@ -49,25 +49,7 @@ In production, wrap reasoning selection with a **compute budget** (max branches,
 
 ## Diagram
 
-```
-  Linear (CoT)          Interleaved (ReAct)         Branching (Tree-of-Thoughts)
-  ────────────          ───────────────────         ────────────────────────────
-   Input                  Input                              Input
-     │                      │                                  │
-     ▼                      ▼                          ┌───────┼───────┐
-  Thought 1             Thought 1                      ▼       ▼       ▼
-     │                      │                        Path A  Path B  Path C
-     ▼                  Action ──► Tool                │       │       │
-  Thought 2                 │      │                 (0.4)   (0.9)   (0.3)
-     │                 Observation ◄┘                prune   expand  prune
-     ▼                      │                                  │
-   Answer                   ▼                           ┌──────┴──────┐
-                          Answer                        ▼             ▼
-                                                      B.1 (0.95)   B.2 (0.6)
-                                                        │
-                                                        ▼
-                                                      Answer
-```
+![Reasoning Techniques — side-by-side comparison of Chain-of-Thought (CoT), ReAct (Reason + Act), and Tree-of-Thoughts (ToT)](../../img/reasoning-techniques.png)
 
 ---
 

@@ -29,7 +29,7 @@ Fan out the output to N independent judge agents in parallel, each evaluating th
 
 Independence is the load-bearing requirement: judges with *different rubrics* are what make the majority vote meaningful. Three judges running the identical prompt are one judge with extra steps.
 
-![Ensemble Judge](../../../img/ensemble-judge.svg)
+![Ensemble Judge](../../../img/ensemble-judge.png)
 
 ## Sample Code
 

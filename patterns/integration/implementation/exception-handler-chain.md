@@ -27,19 +27,7 @@ Canonical handler types (from SHIELDA, arXiv:2508.07935):
 3. **CorrectHandler** — malformed outputs: re-invoke with a correction prompt.
 4. **EscalateHandler** — policy violations, max retries exceeded: pause and request human input.
 
-<!-- TODO: replace with img/exception-handler-chain.png once diagram is generated -->
-```
-Agent raises Exception
-       │
-       ▼
-  RetryHandler ──[matches? retry≤N]──► retry action
-       │ no match / exhausted
-       ▼
-  FallbackHandler ──[matches?]──► invoke fallback agent
-       │ no match
-       ▼
-  EscalateHandler ──[always]──► notify human, pause workflow
-```
+![Exception Handler Chain — Agent Exception flows through Retry Handler, Fallback Handler, and Escalate Handler to Dead Letter / Human](../../../img/exception-handler-chain.png)
 
 ## Sample Code
 Runnable implementation: [samples/python/implementation/exception_handler_chain.py](../../../samples/python/implementation/exception_handler_chain.py)

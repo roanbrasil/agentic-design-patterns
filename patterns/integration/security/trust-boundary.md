@@ -30,7 +30,7 @@ Define trust tiers explicitly — typically **Untrusted** (external), **Gateway*
 
 This is defense in depth: the perimeter is not the only control — internal tiers limit how far a breach can spread.
 
-![Trust Boundary](../../../img/trust-boundary.svg)
+![Trust Boundary](../../../img/trust-boundary.png)
 
 ## Sample Code
 

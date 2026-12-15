@@ -47,21 +47,7 @@ Use deterministic scoring by default; invoke an LLM only at intake when unstruct
 
 ## Diagram
 
-```
-  Incoming Tasks / Sub-Goals
-              │
-              ▼
-       Triage & Tagging  (urgency, impact, dependencies)
-              │
-              ▼
-   ┌───────────────────────┐
-   │  Dynamic Priority     │◄── Aging boost (prevents starvation)
-   │  Queue (Ready Filter) │◄── Dependency unblocking on completion
-   └──────────┬────────────┘
-              │ pop highest score
-              ▼
-       Agent / Worker Pool ──► Complete ──► Unblock Dependents
-```
+![Prioritization — Triage & Scorer feeds Dynamic Priority Queue with dependency resolution and aging boost into Agent/Worker Pool](../../img/prioritization.png)
 
 ---
 

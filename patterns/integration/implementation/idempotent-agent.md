@@ -20,16 +20,7 @@ When an agent retries a failed step, it cannot always tell whether the previous 
 ## Solution
 Assign a stable **idempotency key** to each operation (typically a hash of the step name + workflow run ID + input hash). Before executing, check whether the key already exists in the idempotency store; if it does, return the cached result and skip the action. If it does not, execute, record the key + result, and return.
 
-<!-- TODO: replace with img/idempotent-agent.png once diagram is generated -->
-```
-Caller
-  │  execute(step, inputs)
-  ▼
-IdempotencyGuard
-  │ key = hash(run_id + step + inputs)
-  ├─[key EXISTS]──► return stored_result   (no side effect)
-  └─[key MISSING]─► Action ──► store(key, result) ──► return result
-```
+![Idempotent Agent — Idempotency Guard checks Idempotency Store by key to execute side effects once and return cached results on retries](../../../img/idempotent-agent.png)
 
 ## Sample Code
 Runnable implementation: [samples/python/implementation/idempotent_agent.py](../../../samples/python/implementation/idempotent_agent.py)

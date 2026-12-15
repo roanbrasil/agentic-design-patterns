@@ -48,22 +48,7 @@ A hard **replan budget** prevents infinite replanning loops when the environment
 
 ## Diagram
 
-```
-                   ┌───────────────────────────────────────────┐
-                   │             Planning Pattern              │
-                   │                                           │
-   Goal + Context ─┼─► Planner ──► Plan [Step 1, Step 2, ...]  │
-                   │      ▲                    │               │
-                   │      │ (replan on         ▼               │
-                   │      │  drift/error)   Executor           │
-                   │      │                    │               │
-                   │      └── Evaluator ◄── Step Result        │
-                   │              │                            │
-                   │         (all done)                        │
-                   │              ▼                            │
-                   │         Final Output                      │
-                   └───────────────────────────────────────────┘
-```
+![Planning — Goal + Context flows to Planner, Plan Ledger, Executor, and Replanner/Evaluator with bounded replanning loop](../../img/planning.png)
 
 ---
 

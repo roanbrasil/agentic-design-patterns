@@ -30,7 +30,7 @@ The orchestrator holds the workflow graph. It calls agents in sequence or in par
 
 State is centralized and explicit, which is what gives the pattern its auditability: at any step you can serialize and inspect the entire workflow state.
 
-![Orchestrator](../../../img/orchestrator.svg)
+![Orchestrator](../../../img/orchestrator.png)
 
 ## Sample Code
 

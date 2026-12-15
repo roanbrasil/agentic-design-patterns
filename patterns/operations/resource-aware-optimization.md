@@ -44,22 +44,7 @@ Wrap model invocation in a **Resource-Aware Gateway** combining four composable 
 
 ## Diagram
 
-```
-  Task ──► Cache Check ──(HIT)──► Return Cached Output ($0)
-                │
-             (MISS)
-                ▼
-         Budget Guard ──(EXCEEDED)──► Graceful Degradation / Stop
-                │
-              (OK)
-                ▼
-      Complexity Router
-       ├── Simple   ──► Small/Fast Model ──► Confidence OK? ──(YES)──► Output
-       │                                           │
-       │                                         (NO: Cascade)
-       ├── Moderate ──► Mid-Tier Model ────────────┴──────────► Output
-       └── Complex  ──► Frontier / Reasoning Model ───────────► Output
-```
+![Resource-Aware Optimization — Response Cache, Budget Guard, Complexity Router, and confidence cascade from Small/Fast Model to Frontier Model](../../img/resource-aware-optimization.png)
 
 ---
 

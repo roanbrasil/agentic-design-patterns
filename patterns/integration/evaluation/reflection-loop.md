@@ -48,27 +48,7 @@ The Generator and Critic can be the same model (self-critique) or different mode
 
 ## Diagram
 
-<!-- TODO: replace with PNG once img/reflection-loop.png is generated -->
-
-```
-┌─────────────────────────────────────────────────────┐
-│                   Reflection Loop                    │
-│                                                      │
-│   Task ──► Generator ──► Draft Output               │
-│                               │                      │
-│                               ▼                      │
-│                           Critic                     │
-│                         (Rubric eval)                │
-│                          │        │                  │
-│                        PASS      FAIL                │
-│                          │        │                  │
-│                          ▼        ▼                  │
-│                       Output   Critique ──► Generator│
-│                                  (loop)              │
-│                                                      │
-│   Iteration limit ──► Dead Letter Agent              │
-└─────────────────────────────────────────────────────┘
-```
+![Reflection Loop — Generator produces draft evaluated by Critic against explicit rubric; PASS delivers output, FAIL loops critique, max iterations escalates to Dead Letter Agent](../../../img/reflection-loop.png)
 
 ---
 

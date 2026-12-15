@@ -26,18 +26,7 @@ A **broker** maintains a registry of providers with their capabilities, health s
 3. Selects and forwards the task to the best candidate.
 4. Records the outcome to update quality scores (optional feedback loop).
 
-<!-- TODO: replace with img/broker.png once diagram is generated -->
-```
-Caller ──► Broker
-              │
-              ├─ filter by capability
-              ├─ rank by quality/load
-              ├─ select best provider
-              │
-              └──► Provider A  (best match)
-                   Provider B  (available)
-                   Provider C  (degraded — excluded)
-```
+![Broker — Client Agent submits task to Agent Broker backed by Provider Registry to select the healthiest, best-fit Provider](../../../img/broker.png)
 
 ## Sample Code
 Runnable implementation: [samples/python/discovery/broker.py](../../../samples/python/discovery/broker.py)
