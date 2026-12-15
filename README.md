@@ -1,30 +1,56 @@
-# Agents Integration Patterns
+# Agentic Design Patterns
 
-> A catalog of integration patterns for multi-agent AI systems — the missing vocabulary between Enterprise Integration Patterns and the agentic era.
+> A unified, framework-agnostic catalog of **37 design patterns** and architectural methodology for building reliable AI agent systems — uniting **Agent-Driven Design (ADD)**, **Agents Integration Patterns**, **Cognitive & Reasoning Patterns**, and **Operational & Governance Patterns** with runnable multi-language code.
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 ---
 
+## Repository Architecture
+
+This repository consolidates two complementary layers of agentic systems engineering into one navigable reference:
+
+```text
+agentic-design-patterns/
+├── agent-driven-design/       # Conceptual framework (Model + Harness, HDD vs LLMDD, Fraud Agent v1→v3, RAG, Memory, Evals, Observability)
+├── patterns/
+│   ├── integration/           # 29 Agents Integration Patterns across 9 categories (EIP for the agentic era)
+│   ├── cognitive/             # 4 Cognitive & Reasoning Patterns (Planning, Reasoning Techniques, Learning & Adaptation, Exploration & Discovery)
+│   ├── operations/            # 4 Operational & Governance Patterns (Human-in-the-Loop, Resource-Aware Optimization, Goal Monitoring, Prioritization)
+│   ├── FORCES.md              # Shared vocabulary of 16 design tensions (F1–F16)
+│   ├── FAILURE-MAP.md         # 14 empirical MAST failure modes mapped to mitigating patterns
+│   └── TRANSPORT.md           # Transport layer guide (HTTP/2, HTTP/3/QUIC, WebSocket, gRPC, Kafka, Iggy, NATS, RabbitMQ)
+└── samples/                   # Runnable implementations in Python (37 + 95 tests), Java, TypeScript, C#, Rust, and Go
+```
+
+| Layer | Where to start | Core question answered |
+|---|---|---|
+| **Methodology (ADD)** | [`agent-driven-design/README.md`](agent-driven-design/README.md) | *What belongs in the Model vs. the Harness? Where are agent boundaries? When do you do HDD vs. LLMDD?* |
+| **Integration Patterns (29)** | [`patterns/integration/README.md`](patterns/integration/README.md) | *How do agents communicate, discover, route, coordinate, recover, and stay secure across MCP and A2A?* |
+| **Cognitive Patterns (4)** | [`patterns/cognitive/`](patterns/cognitive/planning.md) | *How do agents plan, allocate inference-time reasoning compute, learn from feedback, and explore open domains?* |
+| **Operational Patterns (4)** | [`patterns/operations/`](patterns/operations/human-in-the-loop.md) | *How do you govern agents in production with HITL gates, cost routing, goal monitoring, and prioritization?* |
+| **Reference System & Code** | [`agent-driven-design/reference/`](agent-driven-design/reference/README.md) · [`samples/`](samples/README.md) | *How does this actually run in Python, Java, TypeScript, C#, Rust, and Go?* |
+
+---
+
 ## Why This Exists
 
-In 2003, Gregor Hohpe and Bobby Woolf published *Enterprise Integration Patterns* — a vocabulary of 65 named patterns that gave architects a shared language for connecting distributed systems. That book became the foundation of enterprise middleware, message brokers, and ESBs for over two decades.
+In 2003, Gregor Hohpe and Bobby Woolf published *Enterprise Integration Patterns* — a vocabulary of 65 named patterns that gave architects a shared language for connecting distributed systems. In 2004, Eric Evans published *Domain-Driven Design* — a conceptual framework for drawing system boundaries around domain complexity.
 
-In 2025, we are building a new class of distributed systems: **networks of autonomous AI agents** that collaborate to solve complex tasks. These agents communicate through protocols like [Model Context Protocol (MCP)](https://modelcontextprotocol.io) and [Agent-to-Agent (A2A)](https://a2a-protocol.org), orchestrated by frameworks like LangGraph, AutoGen, CrewAI, and Spring AI.
+In 2025–2026, we are building a new class of distributed systems: **autonomous AI agents and multi-agent networks** communicating through [Model Context Protocol (MCP)](https://modelcontextprotocol.io) and [Agent-to-Agent (A2A)](https://a2a-protocol.org), orchestrated by frameworks like LangGraph, AutoGen, CrewAI, Google ADK, and Spring AI.
 
-Yet we lack a shared vocabulary. Teams reinvent patterns with different names. Architecture reviews debate the same trade-offs without common terms. Papers exist that taxonomize the space (arXiv:2501.06322, arXiv:2502.14321, arXiv:2508.01186) but stop short of prescriptive, named patterns with intent, problem, and solution structure.
-
-Computer science is cyclical. The same fundamental ideas resurface across decades under different names — message queues become event streams become agent channels; remote procedure calls become tool invocations; process managers become orchestrators. As new terms and frameworks multiply around LLM agents, the noise makes integration harder, not easier. This catalog was created to cut through that noise: to give teams a stable, reusable vocabulary for connecting agents to harnesses, models, and each other — regardless of which framework or protocol they use today.
+Yet teams still reinvent patterns with different names, debate the same trade-offs without shared vocabulary, and conflate Model problems with Harness problems.
 
 **This repository fills that gap.**
 
-It draws from:
-- Enterprise Integration Patterns (Hohpe & Woolf, 2003)
+It synthesizes and extends:
+- *Enterprise Integration Patterns* (Hohpe & Woolf, 2003)
+- *Agentic Design Patterns* (Antonio Gulli, 2025) — all 21 chapters mapped in [`COMPARISON.md`](COMPARISON.md)
+- [**Agent-Driven Design (ADD)**](agent-driven-design/README.md) — `Agent = Model + Harness`, `HDD vs LLMDD`, and full Fraud Detection reference application
 - [12-Factor Agents](https://github.com/humanlayer/12-factor-agents) (HumanLayer, 2025)
-- Google's A2A protocol specification
-- Anthropic's MCP specification (v2025-11-25)
-- Academic surveys on multi-agent LLM systems (2025–2026)
+- Google's A2A protocol specification & Anthropic's MCP specification (v2025-11-25)
+- Empirical multi-agent failure research: **MAST** (Cemri et al., NeurIPS 2025) and **SHIELDA** (2025)
 
 ---
 
@@ -131,7 +157,7 @@ These patterns govern how agents exchange information.
 
 **Related Patterns:** [Agent Card Registry](#4-agent-card-registry) (for discovery), [Supervised Delegation](#11-supervised-delegation) (for reliability).
 
-See full pattern: [patterns/messaging/direct-message.md](patterns/messaging/direct-message.md)
+See full pattern: [patterns/integration/messaging/direct-message.md](patterns/integration/messaging/direct-message.md)
 
 ---
 
@@ -155,7 +181,7 @@ See full pattern: [patterns/messaging/direct-message.md](patterns/messaging/dire
 
 **Related Patterns:** [Scatter-Gather](#9-scatter-gather) (when you need results back), [Choreography](#13-choreography) (event-driven coordination).
 
-See full pattern: [patterns/messaging/broadcast-message.md](patterns/messaging/broadcast-message.md)
+See full pattern: [patterns/integration/messaging/broadcast-message.md](patterns/integration/messaging/broadcast-message.md)
 
 ---
 
@@ -179,7 +205,7 @@ See full pattern: [patterns/messaging/broadcast-message.md](patterns/messaging/b
 
 **Related Patterns:** [Context Injection](#6-context-injection) (for read-only context), [Orchestrator](#12-orchestrator) (for centralized control).
 
-See full pattern: [patterns/messaging/blackboard.md](patterns/messaging/blackboard.md)
+See full pattern: [patterns/integration/messaging/blackboard.md](patterns/integration/messaging/blackboard.md)
 
 ---
 
@@ -209,7 +235,7 @@ How agents find each other without hardcoded addresses.
 
 **Related Patterns:** [Content-Based Router](#8-content-based-router) (routing after discovery), [Agent Proxy](#5-agent-proxy) (abstraction layer).
 
-See full pattern: [patterns/discovery/agent-card-registry.md](patterns/discovery/agent-card-registry.md)
+See full pattern: [patterns/integration/discovery/agent-card-registry.md](patterns/integration/discovery/agent-card-registry.md)
 
 ---
 
@@ -233,7 +259,7 @@ See full pattern: [patterns/discovery/agent-card-registry.md](patterns/discovery
 
 **Related Patterns:** [Agent Card Registry](#4-agent-card-registry), [Circuit Breaker](#16-circuit-breaker).
 
-See full pattern: [patterns/discovery/agent-proxy.md](patterns/discovery/agent-proxy.md)
+See full pattern: [patterns/integration/discovery/agent-proxy.md](patterns/integration/discovery/agent-proxy.md)
 
 ---
 
@@ -255,7 +281,7 @@ See full pattern: [patterns/discovery/agent-proxy.md](patterns/discovery/agent-p
 
 **Related Patterns:** [Agent Card Registry](#4-agent-card-registry) (passive lookup; Broker is the active selector built on top of it), [Circuit Breaker](#18-circuit-breaker) (Broker excludes providers the breaker has opened), [Content-Based Router](#8-content-based-router) (routes by task content; Broker routes by provider quality).
 
-See full pattern: [patterns/discovery/broker.md](patterns/discovery/broker.md)
+See full pattern: [patterns/integration/discovery/broker.md](patterns/integration/discovery/broker.md)
 
 ---
 
@@ -285,7 +311,7 @@ How agents share, inject, and manage contextual information — inspired by MCP 
 
 **Related Patterns:** [Blackboard](#3-blackboard) (shared mutable context), [Tool Provider](#7-tool-provider) (active tool use vs. passive injection).
 
-See full pattern: [patterns/context/context-injection.md](patterns/context/context-injection.md)
+See full pattern: [patterns/integration/context/context-injection.md](patterns/integration/context/context-injection.md)
 
 ---
 
@@ -309,7 +335,7 @@ See full pattern: [patterns/context/context-injection.md](patterns/context/conte
 
 **Related Patterns:** [Context Injection](#6-context-injection), [Least-Privilege Tool Scope](#18-least-privilege-tool-scope).
 
-See full pattern: [patterns/context/tool-provider.md](patterns/context/tool-provider.md)
+See full pattern: [patterns/integration/context/tool-provider.md](patterns/integration/context/tool-provider.md)
 
 ---
 
@@ -339,7 +365,7 @@ How tasks are distributed across agents.
 
 **Related Patterns:** [Orchestrator](#12-orchestrator) (when routing is just the first step of coordination), [Agent Card Registry](#4-agent-card-registry) (capability-based routing).
 
-See full pattern: [patterns/routing/content-based-router.md](patterns/routing/content-based-router.md)
+See full pattern: [patterns/integration/routing/content-based-router.md](patterns/integration/routing/content-based-router.md)
 
 ---
 
@@ -363,7 +389,7 @@ See full pattern: [patterns/routing/content-based-router.md](patterns/routing/co
 
 **Related Patterns:** [Orchestrator](#12-orchestrator) (coordinates the scatter-gather), [Broadcast Message](#2-broadcast-message) (when you don't need results back).
 
-See full pattern: [patterns/routing/scatter-gather.md](patterns/routing/scatter-gather.md)
+See full pattern: [patterns/integration/routing/scatter-gather.md](patterns/integration/routing/scatter-gather.md)
 
 ---
 
@@ -387,7 +413,7 @@ See full pattern: [patterns/routing/scatter-gather.md](patterns/routing/scatter-
 
 **Related Patterns:** [Scatter-Gather](#9-scatter-gather) (parallelize stages when independent), [Checkpoint & Resume](#17-checkpoint--resume) (for long pipelines).
 
-See full pattern: [patterns/routing/pipeline.md](patterns/routing/pipeline.md)
+See full pattern: [patterns/integration/routing/pipeline.md](patterns/integration/routing/pipeline.md)
 
 ---
 
@@ -417,7 +443,7 @@ How multiple agents decide who does what.
 
 **Related Patterns:** [Orchestrator](#12-orchestrator) (lighter-weight, no monitoring loop), [Circuit Breaker](#16-circuit-breaker) (for worker failures).
 
-See full pattern: [patterns/coordination/supervised-delegation.md](patterns/coordination/supervised-delegation.md)
+See full pattern: [patterns/integration/coordination/supervised-delegation.md](patterns/integration/coordination/supervised-delegation.md)
 
 ---
 
@@ -441,7 +467,7 @@ See full pattern: [patterns/coordination/supervised-delegation.md](patterns/coor
 
 **Related Patterns:** [Choreography](#13-choreography) (decentralized alternative), [Supervised Delegation](#11-supervised-delegation) (when monitoring is needed).
 
-See full pattern: [patterns/coordination/orchestrator.md](patterns/coordination/orchestrator.md)
+See full pattern: [patterns/integration/coordination/orchestrator.md](patterns/integration/coordination/orchestrator.md)
 
 ---
 
@@ -465,7 +491,7 @@ See full pattern: [patterns/coordination/orchestrator.md](patterns/coordination/
 
 **Related Patterns:** [Orchestrator](#12-orchestrator) (centralized alternative), [Dead Letter Agent](#17-dead-letter-agent) (for unhandled events).
 
-See full pattern: [patterns/coordination/choreography.md](patterns/coordination/choreography.md)
+See full pattern: [patterns/integration/coordination/choreography.md](patterns/integration/coordination/choreography.md)
 
 ---
 
@@ -489,7 +515,7 @@ See full pattern: [patterns/coordination/choreography.md](patterns/coordination/
 
 **Related Patterns:** [Agent Card Registry](#4-agent-card-registry), [Supervised Delegation](#11-supervised-delegation) (when a supervisor should control delegation).
 
-See full pattern: [patterns/coordination/peer-to-peer-delegation.md](patterns/coordination/peer-to-peer-delegation.md)
+See full pattern: [patterns/integration/coordination/peer-to-peer-delegation.md](patterns/integration/coordination/peer-to-peer-delegation.md)
 
 ---
 
@@ -515,7 +541,7 @@ See full pattern: [patterns/coordination/peer-to-peer-delegation.md](patterns/co
 
 **Related Patterns:** [Scatter-Gather](#9-scatter-gather) (parallel, no cross-talk), [Ensemble Judge](#24-ensemble-judge) (when discussion reduces to independent verdicts).
 
-See full pattern: [patterns/coordination/group-chat.md](patterns/coordination/group-chat.md)
+See full pattern: [patterns/integration/coordination/group-chat.md](patterns/integration/coordination/group-chat.md)
 
 ---
 
@@ -541,7 +567,7 @@ See full pattern: [patterns/coordination/group-chat.md](patterns/coordination/gr
 
 **Related Patterns:** [Orchestrator](#12-orchestrator) (fixed plan; use it whenever the plan is knowable), [Supervised Delegation](#11-supervised-delegation) (monitored but pre-decomposed).
 
-See full pattern: [patterns/coordination/magentic.md](patterns/coordination/magentic.md)
+See full pattern: [patterns/integration/coordination/magentic.md](patterns/integration/coordination/magentic.md)
 
 ---
 
@@ -571,7 +597,7 @@ How agent systems fail gracefully and recover.
 
 **Related Patterns:** [Circuit Breaker](#16-circuit-breaker) (prevent cascading failures), [Checkpoint & Resume](#17-checkpoint--resume) (retry from last known state).
 
-See full pattern: [patterns/resilience/dead-letter-agent.md](patterns/resilience/dead-letter-agent.md)
+See full pattern: [patterns/integration/resilience/dead-letter-agent.md](patterns/integration/resilience/dead-letter-agent.md)
 
 ---
 
@@ -595,7 +621,7 @@ See full pattern: [patterns/resilience/dead-letter-agent.md](patterns/resilience
 
 **Related Patterns:** [Agent Proxy](#5-agent-proxy) (circuit breaker is often implemented in the proxy), [Dead Letter Agent](#17-dead-letter-agent) (route failures).
 
-See full pattern: [patterns/resilience/circuit-breaker.md](patterns/resilience/circuit-breaker.md)
+See full pattern: [patterns/integration/resilience/circuit-breaker.md](patterns/integration/resilience/circuit-breaker.md)
 
 ---
 
@@ -619,7 +645,7 @@ See full pattern: [patterns/resilience/circuit-breaker.md](patterns/resilience/c
 
 **Related Patterns:** [Idempotent Agent](#idempotent-agent), [Dead Letter Agent](#17-dead-letter-agent).
 
-See full pattern: [patterns/resilience/checkpoint-resume.md](patterns/resilience/checkpoint-resume.md)
+See full pattern: [patterns/integration/resilience/checkpoint-resume.md](patterns/integration/resilience/checkpoint-resume.md)
 
 ---
 
@@ -649,7 +675,7 @@ How to establish trust, limit blast radius, and detect attacks in agent networks
 
 **Related Patterns:** [Trust Boundary](#19-trust-boundary), [Least-Privilege Tool Scope](#18-least-privilege-tool-scope).
 
-See full pattern: [patterns/security/least-privilege-tool-scope.md](patterns/security/least-privilege-tool-scope.md)
+See full pattern: [patterns/integration/security/least-privilege-tool-scope.md](patterns/integration/security/least-privilege-tool-scope.md)
 
 ---
 
@@ -673,7 +699,7 @@ See full pattern: [patterns/security/least-privilege-tool-scope.md](patterns/sec
 
 **Related Patterns:** [Least-Privilege Tool Scope](#18-least-privilege-tool-scope), [Agent Proxy](#5-agent-proxy) (gateway role).
 
-See full pattern: [patterns/security/trust-boundary.md](patterns/security/trust-boundary.md)
+See full pattern: [patterns/integration/security/trust-boundary.md](patterns/integration/security/trust-boundary.md)
 
 ---
 
@@ -697,7 +723,7 @@ See full pattern: [patterns/security/trust-boundary.md](patterns/security/trust-
 
 **Related Patterns:** [Least-Privilege Tool Scope](#18-least-privilege-tool-scope), [Trust Boundary](#19-trust-boundary).
 
-See full pattern: [patterns/security/prompt-firewall.md](patterns/security/prompt-firewall.md)
+See full pattern: [patterns/integration/security/prompt-firewall.md](patterns/integration/security/prompt-firewall.md)
 
 ---
 
@@ -727,7 +753,7 @@ How agents assess output quality and enforce automated quality gates.
 
 **Related Patterns:** [Ensemble Judge](#24-ensemble-judge) (more reliable multi-judge variant), [Dead Letter Agent](#17-dead-letter-agent) (escalation target for rejections).
 
-See full pattern: [patterns/evaluation/llm-as-judge.md](patterns/evaluation/llm-as-judge.md)
+See full pattern: [patterns/integration/evaluation/llm-as-judge.md](patterns/integration/evaluation/llm-as-judge.md)
 
 ---
 
@@ -751,7 +777,7 @@ See full pattern: [patterns/evaluation/llm-as-judge.md](patterns/evaluation/llm-
 
 **Related Patterns:** [LLM-as-Judge](#21-llm-as-judge) (single-judge building block), [Scatter-Gather](#9-scatter-gather) (generic pattern this specializes).
 
-See full pattern: [patterns/evaluation/ensemble-judge.md](patterns/evaluation/ensemble-judge.md)
+See full pattern: [patterns/integration/evaluation/ensemble-judge.md](patterns/integration/evaluation/ensemble-judge.md)
 
 ---
 
@@ -775,7 +801,7 @@ The critical design surface is the exit condition. Vague criteria produce runawa
 
 **Related Patterns:** [LLM-as-Judge](#23-llm-as-judge) (the Critic role), [Ensemble Judge](#24-ensemble-judge) (use when high-confidence exit criteria are required), [Dead Letter Agent](#17-dead-letter-agent) (escalation on iteration exhaustion).
 
-See full pattern: [patterns/evaluation/reflection-loop.md](patterns/evaluation/reflection-loop.md)
+See full pattern: [patterns/integration/evaluation/reflection-loop.md](patterns/integration/evaluation/reflection-loop.md)
 
 ---
 
@@ -805,7 +831,7 @@ These patterns address how individual agents are built to be robust — not how 
 
 **Related Patterns:** [Checkpoint & Resume](#19-checkpoint--resume) (persists state; Idempotent Agent makes re-execution safe), [Saga / Compensating Action](#saga--compensating-action) (saga steps must be idempotent).
 
-See full pattern: [patterns/implementation/idempotent-agent.md](patterns/implementation/idempotent-agent.md)
+See full pattern: [patterns/integration/implementation/idempotent-agent.md](patterns/integration/implementation/idempotent-agent.md)
 
 ---
 
@@ -827,7 +853,33 @@ See full pattern: [patterns/implementation/idempotent-agent.md](patterns/impleme
 
 **Related Patterns:** [Dead Letter Agent](#17-dead-letter-agent) (EscalateHandler's ultimate target), [Circuit Breaker](#18-circuit-breaker) (prevents calls; EHC handles failures that get through).
 
-See full pattern: [patterns/implementation/exception-handler-chain.md](patterns/implementation/exception-handler-chain.md)
+See full pattern: [patterns/integration/implementation/exception-handler-chain.md](patterns/integration/implementation/exception-handler-chain.md)
+
+---
+
+### 🧩 Cognitive & Reasoning Patterns
+
+Patterns governing how an agent plans, allocates inference-time reasoning compute, adapts from experience, and explores open-ended problem spaces (synthesizing Gulli 2025 Ch. 6, 9, 17, 21 and academic literature).
+
+| Pattern | Intent | Full Doc | Python Sample |
+|---|---|---|---|
+| **Planning** | Decompose a high-level goal into an explicit, dynamically revisable task plan before acting | [planning.md](patterns/cognitive/planning.md) | [planning.py](samples/python/cognitive/planning.py) |
+| **Reasoning Techniques** | Allocate inference-time compute via CoT, ReAct, Tree-of-Thoughts, Self-Consistency, or PAL | [reasoning-techniques.md](patterns/cognitive/reasoning-techniques.md) | [reasoning_techniques.py](samples/python/cognitive/reasoning_techniques.py) |
+| **Learning & Adaptation** | Capture validated lessons from execution feedback to improve across sessions without retraining | [learning-adaptation.md](patterns/cognitive/learning-adaptation.md) | [learning_adaptation.py](samples/python/cognitive/learning_adaptation.py) |
+| **Exploration & Discovery** | Proactively generate hypotheses and probe unknown domains under a bounded exploration budget | [exploration-discovery.md](patterns/cognitive/exploration-discovery.md) | [exploration_discovery.py](samples/python/cognitive/exploration_discovery.py) |
+
+---
+
+### 🎛️ Operational & Governance Patterns
+
+Patterns governing production control, human accountability, unit economics, objective convergence, and task scheduling (synthesizing Gulli 2025 Ch. 11, 13, 16, 20 and ADD).
+
+| Pattern | Intent | Full Doc | Python Sample |
+|---|---|---|---|
+| **Human-in-the-Loop (HITL)** | Enforce risk-tiered human approval gates in the Harness before high-impact side effects | [human-in-the-loop.md](patterns/operations/human-in-the-loop.md) | [human_in_the_loop.py](samples/python/operations/human_in_the_loop.py) |
+| **Resource-Aware Optimization** | Combine response caching, complexity-based model routing, confidence cascading, and USD budget guards | [resource-aware-optimization.md](patterns/operations/resource-aware-optimization.md) | [resource_aware_optimization.py](samples/python/operations/resource_aware_optimization.py) |
+| **Goal Setting & Monitoring** | Track measurable completion predicates and detect stalls/drift objectively across iterations | [goal-setting-monitoring.md](patterns/operations/goal-setting-monitoring.md) | [goal_setting_monitoring.py](samples/python/operations/goal_setting_monitoring.py) |
+| **Prioritization** | Dynamically rank ready tasks by urgency, impact, dependencies, and starvation-free aging | [prioritization.md](patterns/operations/prioritization.md) | [prioritization.py](samples/python/operations/prioritization.py) |
 
 ---
 
@@ -882,18 +934,18 @@ The closest existing work:
 
 ## Code Samples
 
-Runnable implementations of all 24 patterns across multiple languages and frameworks:
+Runnable implementations across multiple languages and frameworks:
 
 | Language | Framework | Status |
 |---|---|---|
-| Python | LangChain / LangGraph | ✅ 29 samples + 84 tests |
+| Python | LangChain / LangGraph + stdlib | ✅ 37 samples + 95 tests (29 integration + 4 cognitive + 4 operations) |
 | Java | Spring AI 1.0.0 | ✅ 24 samples + 40 tests |
 | TypeScript | LangChain.js / LangGraph.js | ✅ 24 samples |
 | C# | Microsoft Semantic Kernel | ✅ 24 samples + 34 tests |
 | Rust | tokio + serde (stdlib-like, no LLM SDK) | ✅ 29 samples, no API key needed |
 | Go | stdlib only (no external deps) | ✅ 29 samples, no API key needed |
 
-See [`samples/`](samples/) for setup instructions and all source code.
+See [`samples/`](samples/README.md) for setup instructions and all source code, and [`agent-driven-design/reference/`](agent-driven-design/reference/README.md) for the complete end-to-end Fraud Detection reference application (v1 → v2 → v3 with evals and tracing).
 
 ---
 
@@ -901,10 +953,12 @@ See [`samples/`](samples/) for setup instructions and all source code.
 
 | Document | Description |
 |---|---|
-| [`patterns/FORCES.md`](patterns/FORCES.md) | Shared vocabulary of 14 design tensions (F1–F14) referenced by all patterns |
-| [`patterns/FAILURE-MAP.md`](patterns/FAILURE-MAP.md) | 14 MAST failure modes mapped to mitigating patterns — the catalog's empirical differentiator |
+| [`agent-driven-design/README.md`](agent-driven-design/README.md) | **Agent-Driven Design (ADD)** — conceptual framework (`Model + Harness`, `HDD vs LLMDD`, RAG, Memory, Evals, Observability) |
+| [`patterns/integration/README.md`](patterns/integration/README.md) | Complete index of all **29 Agents Integration Patterns** across 9 categories |
+| [`patterns/FORCES.md`](patterns/FORCES.md) | Shared vocabulary of **16 design tensions (F1–F16)** referenced by all patterns |
+| [`patterns/FAILURE-MAP.md`](patterns/FAILURE-MAP.md) | **14 MAST failure modes** mapped to mitigating patterns — the catalog's empirical differentiator |
 | [`patterns/TRANSPORT.md`](patterns/TRANSPORT.md) | Transport layer guide: HTTP/2, HTTP/3/QUIC, WebSocket, gRPC, Kafka, Iggy, NATS, RabbitMQ — mapped to patterns |
-| [`COMPARISON.md`](COMPARISON.md) | How this catalog relates to Microsoft, Anthropic, LangChain, EIP, and academic surveys |
+| [`COMPARISON.md`](COMPARISON.md) | How this catalog relates to **Antonio Gulli's *Agentic Design Patterns***, Microsoft, Anthropic, LangChain, EIP, and academic surveys |
 | [`ROADMAP.md`](ROADMAP.md) | Engineering roadmap: Forces, MAST grounding, CI gates, site |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Pattern template requirements and contribution guidelines |
 
@@ -932,6 +986,7 @@ See [`samples/`](samples/) for setup instructions and all source code.
 - [arXiv:2604.02369](https://arxiv.org/pdf/2604.02369) — Protocol gap analysis across 18 agent protocols
 
 ### Prior Art
+- *Agentic Design Patterns: A Hands-On Guide to Building Intelligent Systems* — Antonio Gulli (2025, Springer)
 - [Enterprise Integration Patterns](https://www.enterpriseintegrationpatterns.com) — Hohpe & Woolf (2003)
 - [12-Factor Agents](https://github.com/humanlayer/12-factor-agents) — HumanLayer (2025)
 - [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — Anthropic (2024)

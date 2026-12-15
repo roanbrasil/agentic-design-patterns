@@ -10,7 +10,8 @@ Several excellent resources describe agent patterns. They serve different purpos
 
 | Source | Scope | Structure | Empirical grounding | Lineage to EIP |
 |--------|-------|-----------|--------------------|----------------|
-| **This catalog** | 7 categories: messaging, discovery, context, routing, coordination, resilience, security, evaluation | Full pattern template (Intent → **Forces** → Solution → Consequences → **Failure modes** → Known uses → Related) | Patterns mapped to MAST failure modes | Systematic, explicit mapping table |
+| **This catalog (Agentic Design Patterns)** | Unified: **Agent-Driven Design (ADD)** methodology + **37 patterns** across Integration (29), Cognitive (4), and Operations (4) | Full pattern template (Intent → **Forces** → Solution → Consequences → **Failure modes** → Known uses → Related) + runnable code in 6 languages | Patterns mapped to MAST failure modes + reference system with evals | Systematic, explicit mapping table |
+| **Antonio Gulli — *Agentic Design Patterns* (2025)** | 21 chapters covering core workflows, memory, learning, MCP/A2A, HITL, RAG, resource optimization, reasoning, prioritization, discovery | Practical hands-on guide with Python/ADK/LangGraph code per chapter | Practitioner & Google OCTO experience; no MAST failure mapping | Not mapped to EIP |
 | **Microsoft — Azure Architecture Center** | Coordination only: 5 orchestration patterns | "Intent + when to use / when to avoid + example" | "Proven approaches"; no failure data | Mentioned in passing ("resembles Pipes and Filters") |
 | **Anthropic — Building Effective Agents** | Workflows vs. agents; ~5 building blocks | Prose + diagrams, principle-driven | Practitioner experience | None |
 | **LangChain/LangGraph docs** | Multi-agent architectures (supervisor, swarm, network) | Framework-specific how-to | Usage-driven | None |
@@ -72,6 +73,38 @@ The surveys (multi-agent collaboration mechanisms, communication-centric reviews
 
 ---
 
+## Antonio Gulli — *Agentic Design Patterns* (2025)
+
+A comprehensive hands-on book (21 chapters + 7 appendices) from Google's Office of the CTO covering single-agent, cognitive, operational, and multi-agent patterns with runnable code (ADK, LangGraph, CrewAI). Every one of Gulli's 21 chapters maps cleanly onto this unified repository:
+
+| Gulli Chapter | Location in this repository |
+|---|---|
+| Ch. 1 Prompt Chaining | [Pipeline](patterns/integration/routing/pipeline.md) |
+| Ch. 2 Routing | [Content-Based Router](patterns/integration/routing/content-based-router.md) + [ADD Router](agent-driven-design/examples/loops/router/manual/README.md) |
+| Ch. 3 Parallelization | [Scatter-Gather](patterns/integration/routing/scatter-gather.md) + [ADD Map-Reduce](agent-driven-design/examples/multi-agent/map-reduce/README.md) |
+| Ch. 4 Reflection | [Reflection Loop](patterns/integration/evaluation/reflection-loop.md) |
+| Ch. 5 Tool Use | [Tool Provider](patterns/integration/context/tool-provider.md) |
+| Ch. 6 Planning | [Planning](patterns/cognitive/planning.md) + [Magentic](patterns/integration/coordination/magentic.md) |
+| Ch. 7 Multi-Agent | [Integration Coordination (8 patterns)](patterns/integration/README.md#-coordination) |
+| Ch. 8 Memory Management | [ADD Memory Patterns](agent-driven-design/patterns/memory/README.md) |
+| Ch. 9 Learning and Adaptation | [Learning and Adaptation](patterns/cognitive/learning-adaptation.md) + [HDD vs LLMDD](agent-driven-design/guides/hdd-vs-ldd.md) |
+| Ch. 10 MCP | [Tool Provider](patterns/integration/context/tool-provider.md) & [Context Injection](patterns/integration/context/context-injection.md) |
+| Ch. 11 Goal Setting & Monitoring | [Goal Setting and Monitoring](patterns/operations/goal-setting-monitoring.md) |
+| Ch. 12 Exception Handling & Recovery | [Exception Handler Chain](patterns/integration/implementation/exception-handler-chain.md) + [Resilience](patterns/integration/README.md#%EF%B8%8F-resilience) |
+| Ch. 13 Human-in-the-Loop | [Human-in-the-Loop](patterns/operations/human-in-the-loop.md) + [Human-on-the-Loop Guide](agent-driven-design/guides/human-on-the-loop.md) |
+| Ch. 14 Knowledge Retrieval (RAG) | [ADD RAG Patterns](agent-driven-design/patterns/rag/README.md) |
+| Ch. 15 Inter-Agent Communication (A2A) | [Discovery](patterns/integration/README.md#-discovery) & [Messaging](patterns/integration/README.md#-messaging) |
+| Ch. 16 Resource-Aware Optimization | [Resource-Aware Optimization](patterns/operations/resource-aware-optimization.md) |
+| Ch. 17 Reasoning Techniques | [Reasoning Techniques](patterns/cognitive/reasoning-techniques.md) |
+| Ch. 18 Guardrails / Safety Patterns | [Security Patterns](patterns/integration/README.md#-security) (Prompt Firewall, Trust Boundary, Least-Privilege) |
+| Ch. 19 Evaluation & Monitoring | [Evaluation Patterns](patterns/integration/README.md#-evaluation) + [ADD Evals & Observability](agent-driven-design/production/evals/README.md) |
+| Ch. 20 Prioritization | [Prioritization](patterns/operations/prioritization.md) |
+| Ch. 21 Exploration & Discovery | [Exploration and Discovery](patterns/cognitive/exploration-discovery.md) |
+
+**What this catalog adds beyond Gulli:** explicit **Forces (F1–F16)**, empirical **MAST failure-mode mapping**, **EIP lineage**, **Transport layer analysis** (`TRANSPORT.md`), the **Agent-Driven Design (ADD)** conceptual framework (`Model + Harness`, `HDD vs LLMDD`), and **6-language runnable code** (Python, Java, TypeScript, C#, Rust, Go).
+
+---
+
 ## The gap this catalog fills
 
 No existing resource combines all five of:
@@ -94,4 +127,5 @@ Microsoft has (2) and partial (4); Anthropic has principle-level (2); the survey
 - HumanLayer (2025). *12-Factor Agents.*
 - Sarkar, A. & Sarkar, S. (2025). *Survey of LLM Agent Communication with MCP.* arXiv:2506.05364.
 - Cemri, M. et al. (2025). *Why Do Multi-Agent LLM Systems Fail?* arXiv:2503.13657.
+- Gulli, A. (2025). *Agentic Design Patterns: A Hands-On Guide to Building Intelligent Systems.* Springer.
 - Hohpe, G. & Woolf, B. (2003). *Enterprise Integration Patterns.*

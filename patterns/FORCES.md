@@ -26,6 +26,8 @@ Every pattern in this catalog references these shared forces in its **Forces** s
 | **F12** | **Completion specificity** | Precise, verifiable exit criteria | Flexible, judgment-based termination |
 | **F13** | **Context pollution** | Clean context at each handoff, pruned history | Rich accumulated history, full trace |
 | **F14** | **Transport latency / reliability** | Low-latency, multiplexed, reconnection-resilient transport | Simple TCP/HTTP with higher overhead per connection |
+| **F15** | **Reasoning depth / budget predictability** | Hard caps on inference compute, branching, and USD spend | Unbounded search, runaway loops, unpredictable API bills |
+| **F16** | **Autonomy vs. oversight (alert fatigue)** | Risk-tiered human gates on high-impact actions | Rubber-stamped approvals on every step, or unchecked irreversible side effects |
 
 ---
 

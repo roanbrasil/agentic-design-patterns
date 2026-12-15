@@ -63,6 +63,14 @@ The same data, indexed by pattern. Useful when evaluating whether a pattern earn
 | **Group Chat** | FM-3.2 (incomplete verification, via maker-checker), FM-2.5 (ignored input), FM-2.6 (reasoning–action mismatch) |
 | **Magentic** | FM-1.3 (step repetition, via ledger), FM-1.5 (termination, via stall detection) — note: also *introduces* derailment/termination risk |
 | **Reflection Loop** | FM-2.6 (reasoning–action mismatch), FM-1.1 (disobey task spec), FM-3.1 (premature termination), FM-3.2 (incomplete verification) |
+| **Planning** | FM-1.1 (disobey task spec), FM-1.3 (step repetition), FM-2.3 (task derailment), FM-3.1 (premature termination) |
+| **Reasoning Techniques** | FM-2.6 (reasoning–action mismatch, via ReAct/PAL), FM-3.2 (incomplete verification, via Self-Consistency/ToT), FM-1.1 |
+| **Learning & Adaptation** | FM-1.1 (disobey task spec), FM-1.3 (step repetition across sessions), FM-2.6 |
+| **Exploration & Discovery** | FM-1.3 (step repetition, via Knowledge Frontier), FM-1.5 (termination, via exploration budget), FM-3.2 |
+| **Human-in-the-Loop (HITL)** | FM-2.2 (fail to ask for clarification), FM-2.6 (reasoning–action mismatch), FM-3.3 (incorrect verification) |
+| **Resource-Aware Optimization** | FM-1.5 (termination, via hard token/USD budget guard), FM-1.3 (step repetition, via response caching) |
+| **Goal Setting & Monitoring** | FM-1.5 (termination conditions), FM-2.3 (task derailment), FM-3.1 (premature termination) |
+| **Prioritization** | FM-2.3 (task derailment), FM-1.1 (dependency ordering) |
 
 ---
 

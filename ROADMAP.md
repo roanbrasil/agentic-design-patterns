@@ -37,7 +37,7 @@ samples/
 │   │   ├── pattern.py             # the implementation
 │   │   ├── example.py             # runnable demo with __main__
 │   │   ├── test_pattern.py        # pytest, runs against fake_agent (no network)
-│   │   └── README.md             # links back to patterns/messaging/direct-message.md
+│   │   └── README.md             # links back to patterns/integration/messaging/direct-message.md
 │   ├── broadcast_message/
 │   └── blackboard/
 ├── discovery/ … routing/ … coordination/ … resilience/ … security/ … evaluation/
@@ -195,7 +195,7 @@ The custom catalog validator is itself a *demonstration of the Evaluation patter
   2. **By failure mode** (the MAST map) — "I have *this* failure, which pattern helps?" — the killer entry point
   3. **By relationship graph** — an interactive view of the typed pattern links (the language made visible)
 - **Per-pattern pages** render the full template, the diagram, and an embedded runnable snippet.
-- **Stable URLs** (`/patterns/messaging/direct-message`) so the catalog is *citable* — patterns get referenced by URL the way EIP patterns are.
+- **Stable URLs** (`/patterns/integration/messaging/direct-message`) so the catalog is *citable* — patterns get referenced by URL the way EIP patterns are.
 
 ### Sequencing note
 
