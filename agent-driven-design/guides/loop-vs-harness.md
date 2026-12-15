@@ -35,23 +35,7 @@ These are not phases. They happen concurrently. Agent failures inform environmen
 
 Both live in the Harness — the loop is always deterministic code, never the Model. But they address different questions and have different failure modes.
 
-```
-┌─────────────────────────── Harness ────────────────────────────┐
-│                                                                  │
-│  ┌──────────────── Harness Engineering ──────────────────┐      │
-│  │  Tools · Memory · Observability · Security · I/O      │      │
-│  │                                                        │      │
-│  │   ┌──────────── Loop Engineering ──────────────┐      │      │
-│  │   │  Action schema · Triggers · Completion      │      │      │
-│  │   │  criteria · Failure handling                │      │      │
-│  │   │                                             │      │      │
-│  │   │          ┌─────────────┐                   │      │      │
-│  │   │          │    Model    │                   │      │      │
-│  │   │          └─────────────┘                   │      │      │
-│  │   └─────────────────────────────────────────────┘      │      │
-│  └────────────────────────────────────────────────────────┘      │
-└──────────────────────────────────────────────────────────────────┘
-```
+![Loop vs. Harness Engineering — nested architecture showing Model inside Loop Engineering inside Harness Engineering](../img/loop-vs-harness.png)
 
 ---
 

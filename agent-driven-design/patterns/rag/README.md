@@ -6,27 +6,7 @@ Retrieval-Augmented Generation is not a Model capability — it is a Harness pat
 
 The Model does not retrieve. The Model does not know a vector database exists. The Model only reasons about what the Harness puts into its context window.
 
-```
-User query
-    │
-    ▼
-[Harness: embed query]           ← Infra: embedding model
-    │
-    ▼
-[Harness: search vector DB]      ← Infra: vector database
-    │
-    ▼
-[Harness: select + format chunks]  ← Harness: retrieval strategy
-    │
-    ▼
-[Harness: inject into context]   ← Harness: prompt construction
-    │
-    ▼
-[Model: reason over retrieved context]  ← Model: generation
-    │
-    ▼
-[Harness: parse + return output] ← Harness: output handling
-```
+![RAG as a Harness Pattern — 5 of 6 steps belong to Harness and Infra, only reasoning/generation belongs to Model](../../img/rag-harness.png)
 
 ## Harness responsibilities in RAG
 

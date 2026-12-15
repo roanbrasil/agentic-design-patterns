@@ -79,17 +79,7 @@ Eval fails
 
 ## The improvement cycle
 
-```
-Observe          Hypothesize       Choose path      Iterate
-(evals, traces)  (HDD or LLMDD?)     (HDD or LLMDD)     (small changes)
-      │                │                 │                │
-      └────────────────┴─────────────────┴────────────────┘
-                                                          │
-                                                    Measure
-                                                 (improve or pivot)
-                                                          │
-                                                       Repeat
-```
+![HDD to LLMDD Improvement Cycle — Observe, Hypothesize, Choose Path, Iterate, Measure, Repeat](../img/hdd-improvement-cycle.png)
 
 1. **Observe** — run evals, read traces. Identify exactly where the failure occurs.
 2. **Hypothesize** — is this a context problem (HDD) or a reasoning problem (LLMDD)?

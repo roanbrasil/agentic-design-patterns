@@ -37,20 +37,7 @@ agent.run                    ← top-level trace (one per invocation)
 
 ## ADD connection
 
-```
-             ADD Layer
-┌─────────────────────────────────┐
-│  Harness                        │
-│  ┌──────────────────────────┐   │
-│  │  @observe / @traceable   │   │   ← instrumentation lives here
-│  │  tracer.start_as_span()  │   │
-│  └──────────────────────────┘   │
-│                │                │
-│          ┌─────▼──────┐         │
-│          │   Model    │         │   ← completely unaware of tracing
-│          └────────────┘         │
-└─────────────────────────────────┘
-```
+![Observability in the Harness — instrumentation lives in the Harness while the Model stays unaware of tracing](../../img/observability-harness.png)
 
 ## Quick start
 

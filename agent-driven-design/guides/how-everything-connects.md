@@ -97,17 +97,7 @@ A map of how all ADD concepts and patterns relate to each other.
 
 ## The fine-tuning decision
 
-```
-Eval fails
-    │
-    ├─ Is the Model reasoning correctly given the prompt?
-    │   NO → Harness problem (fix prompt, context, tools)
-    │
-    └─ Is the Model reasoning correctly but producing wrong format/style?
-        YES → Fine-tuning candidate
-              (only if: >100 examples, consistent failure pattern,
-               cannot fix with better prompting)
-```
+![Eval Failure Diagnostic Tree — diagnosing whether a failed eval is a Harness (HDD), Fine-Tuning (LLMDD), or Boundary/Spec problem](../img/eval-diagnostic-tree.png)
 
 ## ADD is not a framework
 

@@ -190,20 +190,7 @@ QUIC is most impactful for **edge-deployed agents** (CDN workers, IoT gateway ag
 
 ## Selecting a transport
 
-```
-Is the agent local (same process or machine)?
-  └─ YES → stdio (MCP), in-process queue
-  └─ NO  →
-       Is the message persistent / replayable?
-         └─ YES → Kafka (high throughput/audit), Iggy (QUIC-native), RabbitMQ (routing), Redis Streams (light)
-         └─ NO  →
-              Is the connection long-lived or bidirectional?
-                └─ YES → WebSocket, gRPC bidirectional, NATS
-                └─ NO  →
-                     Is network reliability a concern (edge, mobile)?
-                       └─ YES → HTTP/3 / QUIC (Iggy QUIC, QUIC-aware proxy)
-                       └─ NO  → HTTP/2 (default for A2A, MCP remote, gRPC)
-```
+![Transport Selection Tree — decision tree choosing between stdio/in-process, Kafka/Iggy/RabbitMQ/Redis Streams, WebSocket/gRPC BiDi/NATS, HTTP/3 (QUIC), and HTTP/2](../img/transport-decision-tree.png)
 
 ---
 
