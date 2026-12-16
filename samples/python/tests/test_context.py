@@ -78,3 +78,26 @@ def test_context_compaction_strips_tools_summarizes_and_keeps_provenance():
     assert out.archived_count == 2
     assert len(out.recent_messages) == 2
     assert "trusted:user" in out.summary
+
+
+# ── progressive_skill_disclosure ───────────────────────────
+def test_progressive_skill_disclosure_filters_index_and_lazy_loads():
+    import pytest
+    from context.progressive_skill_disclosure import ProgressiveSkillRegistry, SkillDefinition
+
+    reg = ProgressiveSkillRegistry(
+        [
+            SkillDefinition("sql_audit", "Audit SQL", "full sql guide", [{"name": "explain"}], required_role="analyst"),
+            SkillDefinition("deploy", "Prod deploy", "full deploy guide", [{"name": "rollout"}], required_role="sre"),
+        ]
+    )
+
+    idx = reg.lightweight_index({"analyst"})
+    assert idx == [{"name": "sql_audit", "summary": "Audit SQL"}]
+
+    skill = reg.load_skill("sql_audit", {"analyst"})
+    assert skill.full_instructions == "full sql guide"
+    assert "sql_audit" in reg.loaded_skills
+
+    with pytest.raises(PermissionError):
+        reg.load_skill("deploy", {"analyst"})

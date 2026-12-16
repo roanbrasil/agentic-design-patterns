@@ -1,12 +1,12 @@
 # Agents Integration Patterns
 
-> 38 integration patterns for multi-agent AI systems — the missing vocabulary between *Enterprise Integration Patterns* (Hohpe & Woolf, 2003) and the agentic era.
+> 39 integration patterns for multi-agent AI systems — the missing vocabulary between *Enterprise Integration Patterns* (Hohpe & Woolf, 2003) and the agentic era.
 
 Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each pattern is written in the canonical Alexandrian/GoF/EIP template with shared [**Forces**](../FORCES.md), empirical [**MAST & OWASP Agentic Top 10 Failure Mode**](../FAILURE-MAP.md) mappings, [**Transport Considerations**](../TRANSPORT.md), and runnable multi-language code in [`samples/`](../../samples/).
 
 ---
 
-## Pattern Index (38 Patterns across 9 Categories)
+## Pattern Index (39 Patterns across 9 Categories)
 
 ### 🔌 Messaging
 | Pattern | Intent |
@@ -28,6 +28,7 @@ Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each
 | [Context Injection](context/context-injection.md) | Host-assembled read-only context from external resources (MCP Resources) |
 | [Tool Provider](context/tool-provider.md) | Standardized vertical tool discovery and invocation (MCP Tools) |
 | [Context Compaction & Handoff Filter](context/context-compaction.md) | Prune, summarize, sanitize, and provenance-tag history across turns and handoffs |
+| [Progressive Skill & Tool Disclosure](context/progressive-skill-disclosure.md) | Expose a lightweight index upfront and lazy-load full tool schemas and skills on demand |
 
 ### 🔀 Routing
 | Pattern | Intent |

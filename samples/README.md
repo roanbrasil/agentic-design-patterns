@@ -1,12 +1,12 @@
 # Samples
 
-Runnable code samples for the **Agentic Design Patterns** catalog (**49 patterns** in Python + **109 tests**, plus Java, TypeScript, C#, Rust, and Go).
+Runnable code samples for the **Agentic Design Patterns** catalog (**50 patterns** in Python + **110 tests**, plus Java, TypeScript, C#, Rust, and Go).
 
 ## Structure
 
 ```
 samples/
-  python/               # 49 Python samples + 109 pytest tests (0 API keys needed for tests)
+  python/               # 50 Python samples + 110 pytest tests (0 API keys needed for tests)
     messaging/ discovery/ context/ routing/ coordination/ resilience/ security/ evaluation/ implementation/
     cognitive/ operations/ tests/
     requirements.txt

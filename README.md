@@ -1,6 +1,6 @@
 # Agentic Design Patterns
 
-> A unified, framework-agnostic catalog of **49 design patterns** and architectural methodology for building reliable AI agent systems — uniting **Agent-Driven Design (ADD)**, **Agents Integration Patterns**, **Cognitive & Reasoning Patterns**, and **Operational & Governance Patterns** with runnable multi-language code.
+> A unified, framework-agnostic catalog of **50 design patterns** and architectural methodology for building reliable AI agent systems — uniting **Agent-Driven Design (ADD)**, **Agents Integration Patterns**, **Cognitive & Reasoning Patterns**, and **Operational & Governance Patterns** with runnable multi-language code.
 
 [![CI](https://github.com/roanbrasil/agentic-design-patterns/actions/workflows/ci.yml/badge.svg)](https://github.com/roanbrasil/agentic-design-patterns/actions/workflows/ci.yml)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
@@ -16,20 +16,23 @@ This repository consolidates two complementary layers of agentic systems enginee
 agentic-design-patterns/
 ├── agent-driven-design/       # Conceptual framework (Model + Harness, HDD vs LLMDD, Fraud Agent v1→v3, RAG, Memory, Evals, Observability)
 ├── patterns/
-│   ├── integration/           # 38 Agents Integration Patterns across 9 categories (EIP for the agentic era)
-│   ├── cognitive/             # 4 Cognitive & Reasoning Patterns (Planning, Reasoning Techniques, Learning & Adaptation, Exploration & Discovery)
-│   ├── operations/            # 7 Operational & Governance Patterns (HITL, Resource-Aware Optimization, Goal Monitoring, Prioritization, AI Gateway, Policy-as-Code, Declarative UI)
-│   ├── FORCES.md              # Shared vocabulary of 16 design tensions (F1–F16)
-│   ├── FAILURE-MAP.md         # 14 empirical MAST failure modes + OWASP Agentic Top 10 (2026) mapped to mitigating patterns
-│   ├── GOVERNANCE-STANDARDS.md # ISO/IEC 42001, 23894, 27001, 42005, NIST AI RMF, EU AI Act, MITRE ATLAS & SOC 2 crosswalk
-│   └── TRANSPORT.md           # Transport layer guide (HTTP/2, HTTP/3/QUIC, WebSocket, gRPC, Kafka, Iggy, Chaski, NATS, RabbitMQ)
-└── samples/                   # Runnable implementations in Python (49 + 109 tests), Java, TypeScript, C#, Rust, and Go
+│   ├── integration/                 # 39 Agents Integration Patterns across 9 categories (EIP for the agentic era)
+│   ├── cognitive/                   # 4 Cognitive & Reasoning Patterns (Planning, Reasoning Techniques, Learning & Adaptation, Exploration & Discovery)
+│   ├── operations/                  # 7 Operational & Governance Patterns (HITL, Resource-Aware Optimization, Goal Monitoring, Prioritization, AI Gateway, Policy-as-Code, Declarative UI)
+│   ├── ARCHITECTURE-DESIGN-GUIDE.md # Step-by-step guide: Level 1 (Simple) → Level 2 (Medium) → Level 3 (Advanced Multi-Agent) from requirements
+│   ├── RAG-AND-CONTEXT-GUIDE.md     # Vector RAG vs Hybrid RAG vs GraphRAG vs Context Injection + Chunking Strategies
+│   ├── FORCES.md                    # Shared vocabulary of 16 design tensions (F1–F16)
+│   ├── FAILURE-MAP.md               # 14 empirical MAST failure modes + OWASP Agentic Top 10 (2026) mapped to mitigating patterns
+│   ├── GOVERNANCE-STANDARDS.md      # ISO/IEC 42001, 23894, 27001, 42005, NIST AI RMF, EU AI Act, MITRE ATLAS & SOC 2 crosswalk
+│   └── TRANSPORT.md                 # Transport layer guide (HTTP/2, HTTP/3/QUIC, WebSocket, gRPC, Kafka, Iggy, Chaski, NATS, RabbitMQ)
+└── samples/                         # Runnable implementations in Python (50 + 110 tests), Java, TypeScript, C#, Rust, and Go
 ```
 
 | Layer | Where to start | Core question answered |
 |---|---|---|
+| **Start Here (Architecture Guide)** | [`patterns/ARCHITECTURE-DESIGN-GUIDE.md`](patterns/ARCHITECTURE-DESIGN-GUIDE.md) · [`RAG-AND-CONTEXT-GUIDE.md`](patterns/RAG-AND-CONTEXT-GUIDE.md) | *How do I design an agentic system from requirements (Simple → Medium → Advanced)? Vector RAG vs. GraphRAG vs. Context Injection?* |
 | **Methodology (ADD)** | [`agent-driven-design/README.md`](agent-driven-design/README.md) | *What belongs in the Model vs. the Harness? Where are agent boundaries? When do you do HDD vs. LLMDD?* |
-| **Integration Patterns (38)** | [`patterns/integration/README.md`](patterns/integration/README.md) | *How do agents communicate, discover, route, coordinate, isolate, attest, guard, eval, and recover across MCP and A2A?* |
+| **Integration Patterns (39)** | [`patterns/integration/README.md`](patterns/integration/README.md) | *How do agents communicate, discover, route, coordinate, isolate, attest, guard, eval, and recover across MCP and A2A?* |
 | **Cognitive Patterns (4)** | [`patterns/cognitive/`](patterns/cognitive/planning.md) | *How do agents plan, allocate inference-time reasoning compute, learn from feedback, and explore open domains?* |
 | **Operational & Governance (7)** | [`patterns/operations/`](patterns/operations/ai-gateway.md) · [`GOVERNANCE-STANDARDS.md`](patterns/GOVERNANCE-STANDARDS.md) | *How do you govern agents in production with AI Gateways, Policy-as-Code, ISO 42001/27001 controls, HITL, Declarative UI (A2UI/AG-UI), cost routing, and prioritization?* |
 | **Reference System & Code** | [`agent-driven-design/reference/`](agent-driven-design/reference/README.md) · [`samples/`](samples/README.md) | *How does this actually run in Python, Java, TypeScript, C#, Rust, and Go?* |
@@ -898,6 +901,7 @@ Patterns governing production control, human accountability, unit economics, obj
 | **Cryptographic Attestation & Signed Messages** | Verify mTLS/Ed25519/HMAC signatures, freshness nonces, and SHA-256 tool-manifest pins (OWASP ASI04/ASI07) | [cryptographic-attestation.md](patterns/integration/security/cryptographic-attestation.md) | [cryptographic_attestation.py](samples/python/security/cryptographic_attestation.py) |
 | **Layered Guardrails** | Defense-in-depth Input, Tool/Policy, and Output safety rails across all boundaries | [layered-guardrails.md](patterns/integration/security/layered-guardrails.md) | [layered_guardrails.py](samples/python/security/layered_guardrails.py) |
 | **Trajectory & Red-Team Eval Gate** | CI/CD release gate enforcing output, tool-trajectory, and adversarial red-team thresholds (ISO 42001 / NIST Measure) | [trajectory-redteam-eval.md](patterns/integration/evaluation/trajectory-redteam-eval.md) | [trajectory_redteam_eval.py](samples/python/evaluation/trajectory_redteam_eval.py) |
+| **Progressive Skill & Tool Disclosure** | Expose a lightweight index upfront and lazy-load full tool schemas and skills on demand | [progressive-skill-disclosure.md](patterns/integration/context/progressive-skill-disclosure.md) | [progressive_skill_disclosure.py](samples/python/context/progressive_skill_disclosure.py) |
 
 ---
 
@@ -956,7 +960,7 @@ Runnable implementations across multiple languages and frameworks:
 
 | Language | Framework | Status |
 |---|---|---|
-| Python | LangChain / LangGraph + stdlib | ✅ 49 samples + 109 tests (38 integration + 4 cognitive + 7 operations) |
+| Python | LangChain / LangGraph + stdlib | ✅ 50 samples + 110 tests (39 integration + 4 cognitive + 7 operations) |
 | Java | Spring AI 1.0.0 | ✅ 24 samples + 40 tests |
 | TypeScript | LangChain.js / LangGraph.js | ✅ 24 samples |
 | C# | Microsoft Semantic Kernel | ✅ 24 samples + 34 tests |
@@ -973,6 +977,8 @@ See [`samples/`](samples/README.md) for setup instructions and all source code, 
 |---|---|
 | [`agent-driven-design/README.md`](agent-driven-design/README.md) | **Agent-Driven Design (ADD)** — conceptual framework (`Model + Harness`, `HDD vs LLMDD`, RAG, Memory, Evals, Observability) |
 | [`patterns/integration/README.md`](patterns/integration/README.md) | Complete index of all **29 Agents Integration Patterns** across 9 categories |
+| [`patterns/ARCHITECTURE-DESIGN-GUIDE.md`](patterns/ARCHITECTURE-DESIGN-GUIDE.md) | **How to design an agentic architecture from requirements** — Level 1 (Simple) → Level 2 (Medium) → Level 3 (Advanced) with benefits, drawbacks & samples |
+| [`patterns/RAG-AND-CONTEXT-GUIDE.md`](patterns/RAG-AND-CONTEXT-GUIDE.md) | **RAG, GraphRAG, Chunking & Context Injection Guide** — when to use direct injection vs. Vector/Hybrid RAG vs. GraphRAG + chunking strategies |
 | [`patterns/FORCES.md`](patterns/FORCES.md) | Shared vocabulary of **16 design tensions (F1–F16)** referenced by all patterns |
 | [`patterns/FAILURE-MAP.md`](patterns/FAILURE-MAP.md) | **14 MAST failure modes** + **OWASP Agentic Top 10 (2026)** mapped to mitigating patterns — the catalog's empirical differentiator |
 | [`patterns/GOVERNANCE-STANDARDS.md`](patterns/GOVERNANCE-STANDARDS.md) | Engineering crosswalk mapping **ISO/IEC 42001, 23894, 27001, 42005**, **NIST AI RMF**, **EU AI Act**, **MITRE ATLAS**, and **SOC 2** to executable Harness patterns |
