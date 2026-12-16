@@ -1,7 +1,8 @@
 # Agentic Design Patterns
 
-> A unified, framework-agnostic catalog of **40 design patterns** and architectural methodology for building reliable AI agent systems — uniting **Agent-Driven Design (ADD)**, **Agents Integration Patterns**, **Cognitive & Reasoning Patterns**, and **Operational & Governance Patterns** with runnable multi-language code.
+> A unified, framework-agnostic catalog of **41 design patterns** and architectural methodology for building reliable AI agent systems — uniting **Agent-Driven Design (ADD)**, **Agents Integration Patterns**, **Cognitive & Reasoning Patterns**, and **Operational & Governance Patterns** with runnable multi-language code.
 
+[![CI](https://github.com/roanbrasil/agentic-design-patterns/actions/workflows/ci.yml/badge.svg)](https://github.com/roanbrasil/agentic-design-patterns/actions/workflows/ci.yml)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -15,19 +16,19 @@ This repository consolidates two complementary layers of agentic systems enginee
 agentic-design-patterns/
 ├── agent-driven-design/       # Conceptual framework (Model + Harness, HDD vs LLMDD, Fraud Agent v1→v3, RAG, Memory, Evals, Observability)
 ├── patterns/
-│   ├── integration/           # 30 Agents Integration Patterns across 9 categories (EIP for the agentic era)
+│   ├── integration/           # 31 Agents Integration Patterns across 9 categories (EIP for the agentic era)
 │   ├── cognitive/             # 4 Cognitive & Reasoning Patterns (Planning, Reasoning Techniques, Learning & Adaptation, Exploration & Discovery)
 │   ├── operations/            # 6 Operational & Governance Patterns (HITL, Resource-Aware Optimization, Goal Monitoring, Prioritization, AI Gateway, Policy-as-Code)
 │   ├── FORCES.md              # Shared vocabulary of 16 design tensions (F1–F16)
 │   ├── FAILURE-MAP.md         # 14 empirical MAST failure modes mapped to mitigating patterns
 │   └── TRANSPORT.md           # Transport layer guide (HTTP/2, HTTP/3/QUIC, WebSocket, gRPC, Kafka, Iggy, NATS, RabbitMQ)
-└── samples/                   # Runnable implementations in Python (40 + 98 tests), Java, TypeScript, C#, Rust, and Go
+└── samples/                   # Runnable implementations in Python (41 + 100 tests), Java, TypeScript, C#, Rust, and Go
 ```
 
 | Layer | Where to start | Core question answered |
 |---|---|---|
 | **Methodology (ADD)** | [`agent-driven-design/README.md`](agent-driven-design/README.md) | *What belongs in the Model vs. the Harness? Where are agent boundaries? When do you do HDD vs. LLMDD?* |
-| **Integration Patterns (30)** | [`patterns/integration/README.md`](patterns/integration/README.md) | *How do agents communicate, discover, route, coordinate, recover, and stay secure across MCP and A2A?* |
+| **Integration Patterns (31)** | [`patterns/integration/README.md`](patterns/integration/README.md) | *How do agents communicate, discover, route, coordinate, recover, and stay secure across MCP and A2A?* |
 | **Cognitive Patterns (4)** | [`patterns/cognitive/`](patterns/cognitive/planning.md) | *How do agents plan, allocate inference-time reasoning compute, learn from feedback, and explore open domains?* |
 | **Operational & Governance (6)** | [`patterns/operations/`](patterns/operations/ai-gateway.md) | *How do you govern agents in production with AI Gateways, Policy-as-Code, HITL gates, cost routing, goal monitoring, and prioritization?* |
 | **Reference System & Code** | [`agent-driven-design/reference/`](agent-driven-design/reference/README.md) · [`samples/`](samples/README.md) | *How does this actually run in Python, Java, TypeScript, C#, Rust, and Go?* |
@@ -888,7 +889,7 @@ Patterns governing production control, human accountability, unit economics, obj
 
 ## Pattern Map
 
-![Agents Integration Patterns — complete catalog map across 7 categories: Messaging, Discovery, Context, Routing, Coordination, Resilience, and Security](img/agents-integration-patterns.png)
+![Agentic Design Patterns — unified 41-pattern catalog map across ADD Methodology, Integration (31), Cognitive & Reasoning (4), and Operations & Governance (6)](img/agentic-design-patterns-map.png)
 
 ---
 
@@ -941,7 +942,7 @@ Runnable implementations across multiple languages and frameworks:
 
 | Language | Framework | Status |
 |---|---|---|
-| Python | LangChain / LangGraph + stdlib | ✅ 40 samples + 98 tests (30 integration + 4 cognitive + 6 operations) |
+| Python | LangChain / LangGraph + stdlib | ✅ 41 samples + 100 tests (31 integration + 4 cognitive + 6 operations) |
 | Java | Spring AI 1.0.0 | ✅ 24 samples + 40 tests |
 | TypeScript | LangChain.js / LangGraph.js | ✅ 24 samples |
 | C# | Microsoft Semantic Kernel | ✅ 24 samples + 34 tests |

@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-tests:
+    name: Python Pattern Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r samples/python/requirements.txt pytest
+      - name: Run pytest suite
+        working-directory: samples/python
+        run: python -m pytest tests/ -v
+
+  go-build:
+    name: Go Samples Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Build all Go pattern packages
+        working-directory: samples/go
+        run: go build ./...
+
+  docs-integrity:
+    name: Docs & Image Links Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify all pattern images exist
+        run: |
+          python3 - << 'EOF'
+          import glob, os, re, sys
+
+          broken = []
+          for path in sorted(glob.glob('patterns/**/*.md', recursive=True)):
+              with open(path, 'r', encoding='utf-8') as f:
+                  txt = f.read()
+              for img in re.findall(r'!\[[^\]]*\]\(([^)]+\.(?:png|svg|jpg|webp))\)', txt):
+                  resolved = os.path.normpath(os.path.join(os.path.dirname(path), img))
+                  if not os.path.exists(resolved):
+                      broken.append((path, img))
+          if broken:
+              for b in broken:
+                  print('BROKEN IMAGE:', b)
+              sys.exit(1)
+          print('All pattern image links verified.')
+          EOF

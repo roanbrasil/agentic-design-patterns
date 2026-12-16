@@ -1,4 +1,4 @@
-# Engineering Roadmap — `agents-integration-patterns`
+# Engineering Roadmap — `agentic-design-patterns`
 
 *A plan to evolve the repository from a strong README into a rigorous, citable, executable pattern language.*
 

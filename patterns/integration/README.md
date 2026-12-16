@@ -1,12 +1,12 @@
 # Agents Integration Patterns
 
-> 29 integration patterns for multi-agent AI systems — the missing vocabulary between *Enterprise Integration Patterns* (Hohpe & Woolf, 2003) and the agentic era.
+> 31 integration patterns for multi-agent AI systems — the missing vocabulary between *Enterprise Integration Patterns* (Hohpe & Woolf, 2003) and the agentic era.
 
 Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each pattern is written in the canonical Alexandrian/GoF/EIP template with shared [**Forces**](../FORCES.md), empirical [**MAST Failure Mode**](../FAILURE-MAP.md) mappings, [**Transport Considerations**](../TRANSPORT.md), and runnable multi-language code in [`samples/`](../../samples/).
 
 ---
 
-## Pattern Index (29 Patterns across 9 Categories)
+## Pattern Index (31 Patterns across 9 Categories)
 
 ### 🔌 Messaging
 | Pattern | Intent |

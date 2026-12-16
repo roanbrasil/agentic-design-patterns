@@ -94,3 +94,39 @@ def test_ensemble_judge_majority_rejected():
         from evaluation.ensemble_judge import ensemble_judge
         result = ensemble_judge("explain ML", "bad answer here.")
         assert result == "REJECTED"
+
+
+# ── reflection_loop ────────────────────────────────────────
+def test_reflection_loop_revises_until_rubric_passes():
+    from evaluation.reflection_loop import CritiqueVerdict, reflection_loop
+
+    def gen(task, critique):
+        return f"{task} [cited]" if critique else task
+
+    def critic(draft, _rubric):
+        if "[cited]" in draft:
+            return CritiqueVerdict(True, "ok")
+        return CritiqueVerdict(False, "add citation")
+
+    res = reflection_loop("summary", ["citation"], gen, critic, max_iterations=3)
+    assert res.passed is True
+    assert res.iterations == 2
+    assert res.escalated is False
+
+
+def test_reflection_loop_escalates_on_max_iterations():
+    from evaluation.reflection_loop import CritiqueVerdict, reflection_loop
+
+    escalated = []
+    res = reflection_loop(
+        "hard task",
+        ["impossible"],
+        lambda t, _c: t,
+        lambda _d, _r: CritiqueVerdict(False, "still fails"),
+        max_iterations=2,
+        dead_letter_fn=lambda t, d: escalated.append((t, d)),
+    )
+    assert res.passed is False
+    assert res.iterations == 2
+    assert res.escalated is True
+    assert len(escalated) == 1

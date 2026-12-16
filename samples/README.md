@@ -1,13 +1,14 @@
 # Samples
 
-Runnable code samples for all 22 Agent Integration Patterns.
+Runnable code samples for the **Agentic Design Patterns** catalog (**41 patterns** in Python + **100 tests**, plus Java, TypeScript, C#, Rust, and Go).
 
 ## Structure
 
 ```
 samples/
-  python/               # Python samples — LangChain / LangGraph
-    messaging/ discovery/ context/ routing/ coordination/ resilience/ security/ evaluation/
+  python/               # 41 Python samples + 100 pytest tests (0 API keys needed for tests)
+    messaging/ discovery/ context/ routing/ coordination/ resilience/ security/ evaluation/ implementation/
+    cognitive/ operations/ tests/
     requirements.txt
   java/                 # Java samples — Spring AI 1.0.0 + Mockito tests
     pom.xml
@@ -20,24 +21,27 @@ samples/
     src/AgentPatterns/<category>/
     tests/AgentPatterns.Tests/<category>/
     AgentPatterns.sln
+  rust/                 # 29 Rust samples (tokio + serde, no API key needed)
+  go/                   # 29 Go samples (stdlib only, no API key needed)
 ```
 
 ## Python
 
-**Requirements:** Python 3.10+, `ANTHROPIC_API_KEY` set.
+**Requirements:** Python 3.10+. All tests and cognitive/operations/implementation samples run **offline with zero API keys**.
 
 ```bash
 cd samples/python
 pip install -r requirements.txt
 
-# Run tests (no API key needed — uses mocks)
-python3 -m pytest tests/ -v    # 63 tests, all patterns covered
+# Run full test suite (no API key needed)
+python3 -m pytest tests/ -v    # 100 tests, all 41 patterns covered
 
-# Run samples against real API
-export ANTHROPIC_API_KEY=your-key-here
-python3 messaging/direct_message.py
-python3 routing/pipeline.py
-python3 evaluation/ensemble_judge.py
+# Run zero-API-key samples directly
+python3 cognitive/planning.py
+python3 operations/ai_gateway.py
+python3 operations/policy_as_code_governance.py
+python3 security/delegated_identity.py
+python3 evaluation/reflection_loop.py
 ```
 
 All samples use `claude-haiku-4-5-20251001` for fast, low-cost execution.
