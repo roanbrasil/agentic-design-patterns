@@ -27,6 +27,7 @@ agentic-design-patterns/
 │   ├── FAILURE-MAP.md               # 14 empirical MAST failure modes + OWASP Agentic Top 10 (2026) mapped to mitigating patterns
 │   ├── GOVERNANCE-STANDARDS.md      # ISO/IEC 42001, 23894, 27001, 42005, NIST AI RMF, EU AI Act, MITRE ATLAS & SOC 2 crosswalk
 │   ├── ZERO-TRUST-SECURITY-GUIDE.md # BIC model, Atomic Privileges, Effective Authority, Zero Trust (NIST 800-207), 7-Level Autonomy & SIEM logging
+│   ├── AI-THREAT-MODELING-GUIDE.md  # Probabilistic threat modeling: 6 AI trust boundaries, Capability-Risk Curve, multimodal surfaces & operator decay
 │   └── TRANSPORT.md                 # Transport layer guide (HTTP/2, HTTP/3/QUIC, WebSocket, gRPC, Kafka, Iggy, Chaski, NATS, RabbitMQ)
 └── samples/                         # Runnable implementations in Python (50 + 110 tests), Java, TypeScript, C#, Rust, and Go
 ```
@@ -988,6 +989,7 @@ See [`samples/`](samples/README.md) for setup instructions and all source code, 
 | [`patterns/FAILURE-MAP.md`](patterns/FAILURE-MAP.md) | **14 MAST failure modes** + **OWASP Agentic Top 10 (2026)** mapped to mitigating patterns — the catalog's empirical differentiator |
 | [`patterns/GOVERNANCE-STANDARDS.md`](patterns/GOVERNANCE-STANDARDS.md) | Engineering crosswalk mapping **ISO/IEC 42001, 23894, 27001, 42005**, **NIST AI RMF**, **EU AI Act**, **MITRE ATLAS**, and **SOC 2** to executable Harness patterns |
 | [`patterns/ZERO-TRUST-SECURITY-GUIDE.md`](patterns/ZERO-TRUST-SECURITY-GUIDE.md) | **Zero Trust & Secure AI System Design** — BIC model (*Behavior/Identity/Controls*), Atomic Privileges, Effective Authority, NIST 800-207 stack, 7-level Graduated Autonomy & SIEM vs. APM logging |
+| [`patterns/AI-THREAT-MODELING-GUIDE.md`](patterns/AI-THREAT-MODELING-GUIDE.md) | **AI Threat Modeling & Capability-Risk Guide** — 6 AI trust boundaries, non-linear Capability-Risk Curve, attack surfaces by architecture, multimodal threats & operator decay |
 | [`patterns/TRANSPORT.md`](patterns/TRANSPORT.md) | Transport layer guide: HTTP/2, HTTP/3/QUIC, WebSocket, gRPC, Kafka, Iggy, NATS, RabbitMQ — mapped to patterns |
 | [`COMPARISON.md`](COMPARISON.md) | How this catalog relates to **Antonio Gulli's *Agentic Design Patterns***, Microsoft, Anthropic, LangChain, EIP, and academic surveys |
 | [`ROADMAP.md`](ROADMAP.md) | Engineering roadmap: Forces, MAST grounding, CI gates, site |

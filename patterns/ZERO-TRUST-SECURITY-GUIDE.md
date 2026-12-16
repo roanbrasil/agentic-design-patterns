@@ -114,4 +114,4 @@ Don't dump every debug log into an expensive SIEM. Split signals by purpose and 
 - CISA (2023). *Zero Trust Maturity Model v2.0.*
 - Obsidian Security. *Least Privilege for AI Agents (Effective Authority).*
 - BeyondTrust. *AI Agent Identity Governance & Least Privilege.*
-- [`GOVERNANCE-STANDARDS.md`](GOVERNANCE-STANDARDS.md) · [`FAILURE-MAP.md`](FAILURE-MAP.md) · [`AGENTICOPS-GUIDE.md`](AGENTICOPS-GUIDE.md).
+- [`AI-THREAT-MODELING-GUIDE.md`](AI-THREAT-MODELING-GUIDE.md) · [`GOVERNANCE-STANDARDS.md`](GOVERNANCE-STANDARDS.md) · [`FAILURE-MAP.md`](FAILURE-MAP.md) · [`AGENTICOPS-GUIDE.md`](AGENTICOPS-GUIDE.md).
