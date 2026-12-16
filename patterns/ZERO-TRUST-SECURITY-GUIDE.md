@@ -8,19 +8,22 @@
 
 ---
 
-## 1. The Core Principle: Separation of Cognition and Action
+## 1. The Core Principle: Separation of Cognition and Action (BICO Model)
 
 > **Treat the Model as an untrusted planner.** Prompts shape *behavior*; they are **never** security boundaries.
 
-A secure agentic system strictly separates three domains — the **BIC Model**:
+A secure agentic system strictly separates four reinforcing layers — the **BICO Model** (*Behavior · Identity · Controls · Observability*):
 
 | Domain | Components | Security Rule |
 |---|---|---|
 | **Behavior (Cognition)** | Mission, system prompts, agent files, LLM reasoning | Proposes intent and plans — **never decides authorization** |
 | **Identity** | Human principal (`sub`), agent identity (`act`), Data Scope / Policy Engine, short-lived credentials (IAM / PAM) | Determines *who* is acting, on whose behalf, and what authority is delegated |
 | **Controls (Action)** | Runtime environment, OS/container/microVM isolation, narrow tools, network egress, target APIs | Independently enforces **fail-closed** boundaries *outside* the model |
+| **Observability** | End-to-end traces, SIEM security events, policy/approval records | Provides forensic evidence reconstructing *what happened, under whose authority, and why it was allowed* |
 
 > **Critical Harness Distinction:** A Harness provides orchestration, state, logging, and tool wrappers — but **a Harness is not a full security control if the agent can still act outside it** (e.g., spawning arbitrary shells, reading host env vars, or making direct outbound network calls).
+
+> **Control Decay & Default-Deny:** Security controls decay over time as ad-hoc exceptions accumulate (*control decay*). Always start **default-deny → incremental enablement → continuous auditing**, and layer independent controls (**Defense in Depth**) so no single failure compromises the system. For AI-assisted coding, keep CI test suites **out-of-band** from the agent's write scope so the agent cannot reward-hack its own verification tests.
 
 ---
 

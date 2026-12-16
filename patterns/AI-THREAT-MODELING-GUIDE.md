@@ -60,6 +60,18 @@ Risk does not scale linearly as you add tools — each capability tier multiplie
 
 > **Day-One Contractor Heuristic:** Do not grant an autonomous agent permissions you would not hand to a brand-new external contractor on their first morning.
 
+### The Lethal Trifecta (Fast Red-Team Shortcut)
+Coined by Simon Willison (2025), an agentic system has all preconditions for a data-exfiltration incident whenever three traits coexist simultaneously:
+1. **Access to private/sensitive data** (DBs, internal docs, secrets, PII)
+2. **Exposure to untrusted input** (web pages, emails, tickets, third-party tool outputs)
+3. **Ability to communicate externally** (outbound HTTP, email, Slack, external APIs — or even a chat reply rendered to an attacker)
+
+**Architectural rule:** Break at least one leg of the trifecta (or place hard deterministic controls — egress allowlists, fixed templates, Policy-as-Code, HITL — across the boundary).
+
+### AI Supply Chain: Slopsquatting & Shared Skills
+- **Slopsquatting:** Attackers register frequently hallucinated package names in public registries (PyPI/npm) to hijack AI-generated code installations. Always verify SBOMs, lockfiles, and run automated dependency/secret scanners in CI.
+- **Shared Prompt / Skill Libraries:** Treat third-party `SKILL.md` files and MCP servers as executable supply-chain artifacts — scan for embedded prompt injections and pin manifest hashes ([Cryptographic Attestation](integration/security/cryptographic-attestation.md)).
+
 ---
 
 ## 5. Calibrating Likelihood, Actors & Operator Decay
@@ -73,7 +85,8 @@ When scoring a **Risk Matrix (`Likelihood × Impact`)** for AI systems:
 
 ## References
 
-- Borges, D., Campbell, D., & Dawson, A. (2026). *Securing AI Systems*, Chapter 3: AI Threat Models. O'Reilly Media.
+- Borges, D., Campbell, D., & Dawson, A. (2026). *Securing AI Systems*, Chapters 1 & 3. O'Reilly Media.
+- Willison, S. (2025). *The Lethal Trifecta for AI Agents.* simonwillison.net.
 - Wallace, E. et al. (2024). *The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions.* arXiv:2404.13208.
 - Parasuraman, R. & Riley, V. (1997). *Humans and Automation: Use, Misuse, Disuse, Abuse.* Human Factors.
 - [`ZERO-TRUST-SECURITY-GUIDE.md`](ZERO-TRUST-SECURITY-GUIDE.md) · [`FAILURE-MAP.md`](FAILURE-MAP.md) · [`GOVERNANCE-STANDARDS.md`](GOVERNANCE-STANDARDS.md).
