@@ -76,6 +76,16 @@ Every production agent system needs an explicit **Incident Runbook**:
 
 ---
 
+## 4. OpenTelemetry `gen_ai.*`, MCPOps & Fleet Management (2026 Standards)
+
+- **AIOps → AgenticOps:** Traditional *AIOps* helped operators *see* incidents; **AgenticOps** enables autonomous systems to safely *remediate* them at machine speed behind deterministic policy interlocks and human-on-the-loop workspaces.
+- **OpenTelemetry GenAI Semantic Conventions (`gen_ai.*`):** Avoid observability vendor lock-in by emitting CNCF-standard attributes (`gen_ai.operation.name` = `chat` / `invoke_agent` / `execute_tool`, `gen_ai.agent.*`, `gen_ai.team.*`, `gen_ai.task.*`, `gen_ai.usage.input_tokens` / `output_tokens`) and validating instrumentation in CI with **OpenTelemetry Weaver**.
+  - **Privacy-by-Default Rule:** Keep raw prompt and tool-argument content capture **disabled by default (opt-in only)** so observability pipelines never become a secondary PII/secret leak vector.
+- **MCPOps (Model Context Protocol Operations):** Treat MCP tool servers as first-class operational artifacts — automated container/connector generation from OpenAPI specs, SHA-256 manifest pinning, scoped virtual keys, and lifecycle retirement.
+- **Time-Travel Debugging & Fleet Management:** Persist decision graphs and checkpoints so operators can replay any session step-by-step, and track fleet-wide KPIs (event lag, aggregate utilization, convergence efficiency, and geo-distributed resilience) when scaling across hundreds or thousands of ephemeral agents.
+
+---
+
 ## See Also
 
 - [`ARCHITECTURE-DESIGN-GUIDE.md`](ARCHITECTURE-DESIGN-GUIDE.md) — Level 1 → Level 2 → Level 3 progression
