@@ -21,6 +21,7 @@ agentic-design-patterns/
 │   ├── operations/                  # 7 Operational & Governance Patterns (HITL, Resource-Aware Optimization, Goal Monitoring, Prioritization, AI Gateway, Policy-as-Code, Declarative UI)
 │   ├── ARCHITECTURE-DESIGN-GUIDE.md # Step-by-step guide: Level 1 (Simple) → Level 2 (Medium) → Level 3 (Advanced Multi-Agent) from requirements
 │   ├── RAG-AND-CONTEXT-GUIDE.md     # Vector RAG vs Hybrid RAG vs GraphRAG vs Context Injection + Chunking Strategies
+│   ├── AGENTICOPS-GUIDE.md          # AgenticOps lifecycle: immutable release bundles, CI eval gates, FinOps, SLOs, kill-switches & replay
 │   ├── FORCES.md                    # Shared vocabulary of 16 design tensions (F1–F16)
 │   ├── FAILURE-MAP.md               # 14 empirical MAST failure modes + OWASP Agentic Top 10 (2026) mapped to mitigating patterns
 │   ├── GOVERNANCE-STANDARDS.md      # ISO/IEC 42001, 23894, 27001, 42005, NIST AI RMF, EU AI Act, MITRE ATLAS & SOC 2 crosswalk
@@ -34,7 +35,7 @@ agentic-design-patterns/
 | **Methodology (ADD)** | [`agent-driven-design/README.md`](agent-driven-design/README.md) | *What belongs in the Model vs. the Harness? Where are agent boundaries? When do you do HDD vs. LLMDD?* |
 | **Integration Patterns (39)** | [`patterns/integration/README.md`](patterns/integration/README.md) | *How do agents communicate, discover, route, coordinate, isolate, attest, guard, eval, and recover across MCP and A2A?* |
 | **Cognitive Patterns (4)** | [`patterns/cognitive/`](patterns/cognitive/planning.md) | *How do agents plan, allocate inference-time reasoning compute, learn from feedback, and explore open domains?* |
-| **Operational & Governance (7)** | [`patterns/operations/`](patterns/operations/ai-gateway.md) · [`GOVERNANCE-STANDARDS.md`](patterns/GOVERNANCE-STANDARDS.md) | *How do you govern agents in production with AI Gateways, Policy-as-Code, ISO 42001/27001 controls, HITL, Declarative UI (A2UI/AG-UI), cost routing, and prioritization?* |
+| **Operational & Governance (7)** | [`patterns/operations/`](patterns/operations/ai-gateway.md) · [`AGENTICOPS-GUIDE.md`](patterns/AGENTICOPS-GUIDE.md) · [`GOVERNANCE-STANDARDS.md`](patterns/GOVERNANCE-STANDARDS.md) | *How do you operate and govern agents in production (AgenticOps, AI Gateways, Policy-as-Code, ISO 42001/27001, HITL, A2UI/AG-UI, FinOps)?* |
 | **Reference System & Code** | [`agent-driven-design/reference/`](agent-driven-design/reference/README.md) · [`samples/`](samples/README.md) | *How does this actually run in Python, Java, TypeScript, C#, Rust, and Go?* |
 
 ---
@@ -907,7 +908,7 @@ Patterns governing production control, human accountability, unit economics, obj
 
 ## Pattern Map
 
-![Agentic Design Patterns — unified 41-pattern catalog map across ADD Methodology, Integration (31), Cognitive & Reasoning (4), and Operations & Governance (6)](img/agentic-design-patterns-map.png)
+![Agentic Design Patterns — unified 50-pattern catalog map across ADD Methodology & Guides, Integration (39), Cognitive & Reasoning (4), and Operations & Governance (7)](img/agentic-design-patterns-map.png)
 
 ---
 
@@ -979,6 +980,7 @@ See [`samples/`](samples/README.md) for setup instructions and all source code, 
 | [`patterns/integration/README.md`](patterns/integration/README.md) | Complete index of all **29 Agents Integration Patterns** across 9 categories |
 | [`patterns/ARCHITECTURE-DESIGN-GUIDE.md`](patterns/ARCHITECTURE-DESIGN-GUIDE.md) | **How to design an agentic architecture from requirements** — Level 1 (Simple) → Level 2 (Medium) → Level 3 (Advanced) with benefits, drawbacks & samples |
 | [`patterns/RAG-AND-CONTEXT-GUIDE.md`](patterns/RAG-AND-CONTEXT-GUIDE.md) | **RAG, GraphRAG, Chunking & Context Injection Guide** — when to use direct injection vs. Vector/Hybrid RAG vs. GraphRAG + chunking strategies |
+| [`patterns/AGENTICOPS-GUIDE.md`](patterns/AGENTICOPS-GUIDE.md) | **AgenticOps Production Guide** — MLOps → LLMOps → AgenticOps, 6 operational pillars, SLOs, FinOps cost-per-task, kill-switches & incident replay |
 | [`patterns/FORCES.md`](patterns/FORCES.md) | Shared vocabulary of **16 design tensions (F1–F16)** referenced by all patterns |
 | [`patterns/FAILURE-MAP.md`](patterns/FAILURE-MAP.md) | **14 MAST failure modes** + **OWASP Agentic Top 10 (2026)** mapped to mitigating patterns — the catalog's empirical differentiator |
 | [`patterns/GOVERNANCE-STANDARDS.md`](patterns/GOVERNANCE-STANDARDS.md) | Engineering crosswalk mapping **ISO/IEC 42001, 23894, 27001, 42005**, **NIST AI RMF**, **EU AI Act**, **MITRE ATLAS**, and **SOC 2** to executable Harness patterns |
