@@ -1,0 +1,58 @@
+{
+  "OWASP/www-project-top-10-for-large-language-model-applications": {
+    "kind": "release",
+    "published_at": "2024-11-18T00:35:51Z",
+    "title": "OWASP Top 10 for Large Language Model Applications - 2025",
+    "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/releases/tag/2024",
+    "version": "2024"
+  },
+  "a2aproject/A2A": {
+    "kind": "release",
+    "published_at": "2026-05-28T11:34:36Z",
+    "title": "v1.0.1",
+    "url": "https://github.com/a2aproject/A2A/releases/tag/v1.0.1",
+    "version": "v1.0.1"
+  },
+  "aaif-goose/goose": {
+    "kind": "release",
+    "published_at": "2026-12-10T16:52:13Z",
+    "title": "v1.63.0",
+    "url": "https://github.com/aaif-goose/goose/releases/tag/v1.63.0",
+    "version": "v1.63.0"
+  },
+  "agentgateway/agentgateway": {
+    "kind": "release",
+    "published_at": "2026-12-01T16:30:21Z",
+    "title": "v1.8.1",
+    "url": "https://github.com/agentgateway/agentgateway/releases/tag/v1.8.1",
+    "version": "v1.8.1"
+  },
+  "agentskills/agentskills": {
+    "kind": "commit",
+    "published_at": "2026-11-04T19:47:24Z",
+    "title": "AAIF Donation: Add governance and maintainers (#648)",
+    "url": "https://github.com/agentskills/agentskills/commit/83021e2be457a9b6679148719c1f6074f0ad975e",
+    "version": "83021e2"
+  },
+  "agentsmd/agents.md": {
+    "kind": "commit",
+    "published_at": "2026-09-10T18:46:16Z",
+    "title": "Rename agents-md_Charter.pdf to Technical_Charter.pdf",
+    "url": "https://github.com/agentsmd/agents.md/commit/d001185d792eb6402a58e4cbef1c228b309ec25d",
+    "version": "d001185"
+  },
+  "modelcontextprotocol/modelcontextprotocol": {
+    "kind": "release",
+    "published_at": "2026-07-28T16:47:49Z",
+    "title": "2026-07-28",
+    "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28",
+    "version": "2026-07-28"
+  },
+  "open-telemetry/semantic-conventions": {
+    "kind": "release",
+    "published_at": "2026-12-14T17:01:54Z",
+    "title": "v1.46.0",
+    "url": "https://github.com/open-telemetry/semantic-conventions/releases/tag/v1.46.0",
+    "version": "v1.46.0"
+  }
+}

@@ -1,0 +1,52 @@
+name: Standards Watch (AAIF / OWASP / OTel)
+
+on:
+  schedule:
+    # Every Monday at 09:00 UTC
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch-standards:
+    name: Check AAIF, MCP, A2A, OTel & OWASP Updates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check upstream repositories
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/check_standards.py --state .github/standards-watch.json --report /tmp/standards-updates.md
+
+      - name: Commit updated state and open GitHub Issue if changes found
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f /tmp/standards-updates.md ]; then
+            echo "No upstream changes detected."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/standards-watch.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(standards-watch): update tracked AAIF/OWASP/OTel versions"
+            git push origin HEAD:main
+          fi
+
+          TODAY=$(date -u +%Y-%m-%d)
+          gh label create "standards-watch" --description "Automated upstream AAIF / OWASP / OTel updates" --color "0E8A16" 2>/dev/null || true
+          gh issue create \
+            --title "Standards Watch: Upstream AAIF / OWASP / OTel Updates ($TODAY)" \
+            --label "standards-watch" \
+            --body-file /tmp/standards-updates.md
