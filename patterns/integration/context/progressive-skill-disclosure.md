@@ -36,7 +36,30 @@ Split capability exposure into **three progressive tiers** managed by the Harnes
 
 1. **Tier 1 — Lightweight Index (Always Loaded):** Inject only `(name, one_line_description)` for each authorized skill/tool group (~15–30 tokens per entry).
 2. **Tier 2 — On-Demand Schema / Skill Load:** When the task matches a capability, the Agent calls a lightweight `load_skill(name)` / `search_tools(query)` meta-tool (or the Harness loads it automatically via semantic routing), injecting *only* the full instructions and typed JSON schemas for that specific skill.
-3. **Tier 3 — Auxiliary References & Scripts (Loaded Only If Needed):** Deep reference docs, templates, or helper scripts remain on disk/MCP Resources and are fetched only when a specific subtask requires them.
+3. **Tier 3 — Auxiliary References & Scripts (Loaded Only If Needed):** Deep reference docs (`references/`), static templates (`assets/`), and deterministic executable scripts (`scripts/*.sh`, `scripts/*.py`) remain on disk/MCP Resources and are read or executed only when a specific subtask requires them.
+
+### The `agentskills.io` (`SKILL.md`) Open Specification
+The portable Agent Skills standard (`agentskills.io`, supported across Claude Code, Codex, Cursor, Gemini/Antigravity, and Copilot) codifies progressive disclosure via a strict directory layout and YAML frontmatter:
+
+```text
+my-skill/
+├── SKILL.md           # YAML frontmatter + concise instructions (<500 lines / ~5,000 tokens)
+├── scripts/           # Deterministic bash/python/node helpers the agent invokes instead of guessing
+├── references/        # Deep specs/docs loaded on demand
+└── assets/            # Static templates, schemas, or boilerplate
+```
+
+| Frontmatter Field | Constraint | Purpose |
+|---|---|---|
+| `name` *(required)* | **Max 64 chars**, lowercase `a-z0-9-` | Unique identifier matching directory name |
+| `description` *(required)* | **Max 1024 chars** | Only text scanned at Discovery (~100 tokens/skill); must clearly state *what* it does and *when* to trigger |
+| `compatibility` *(optional)* | **Max 500 chars** | Required runtime/CLI/network dependencies |
+| `allowed-tools` *(optional)* | Space-separated tool list | Pre-approved tool scope for the skill |
+
+**Markdown + Shell Scripts (`SKILL.md` + `scripts/`):** Instead of asking the LLM to regenerate complex `jq`/`awk`/API/PDF commands from scratch on every run, bundle tested, deterministic shell or Python scripts in `scripts/` and instruct the agent in `SKILL.md` *when* and *how* to call them. The LLM handles intent and orchestration; the script guarantees deterministic execution (and can be unit-tested in CI and run inside an [Execution Sandbox](../security/execution-sandbox.md)).
+
+### Complementary Standard: `AGENTS.md` (Linux Foundation / AAIF)
+While `SKILL.md` packages **reusable task workflows**, **`AGENTS.md`** (governed under the Linux Foundation's AAIF) is a **"README for agents"** providing repo-level build/test commands, conventions, and module boundaries via cascading directory scope (`~/.agents/AGENTS.md` → repo root → subdirectory `AGENTS.md`). Best practice: keep `AGENTS.md` minimal — never duplicate rules that a linter, compiler, or CI check already enforces deterministically.
 
 ---
 
@@ -118,6 +141,8 @@ Per [FAILURE-MAP.md](../../FAILURE-MAP.md) (MAST, Cemri et al. 2025):
 
 ## References
 
+- Agent Skills Open Specification — `agentskills.io` (`SKILL.md` standard).
+- `AGENTS.md` Specification — Linux Foundation Agentic AI Foundation (AAIF), `agents.md`.
 - Anthropic (2025). *Building Agents with Skills & Progressive Disclosure.*
 - [Engineer-Grade Agent Skills](https://github.com/roanbrasil/engineer-grade-agent-skills).
 - Model Context Protocol (2025–2026). *Dynamic Tool Discovery.*
