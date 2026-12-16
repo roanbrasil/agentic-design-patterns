@@ -108,6 +108,7 @@ class DelegatedToken:
 - **OAuth 2.0 Token Exchange (RFC 8693)** — standard `sub` + `act` claim structure used for On-Behalf-Of delegation in Entra ID, Okta, Auth0, and Keycloak.
 - **MCP Authorization Specification (2025)** — OAuth 2.1 scoped authorization for MCP servers.
 - **Google A2A + Enterprise IAM** — propagating end-user identity across horizontal agent handoffs instead of shared service accounts.
+- **AP2 (Agent Payments Protocol)** — binds delegated payment credentials and spending limits to cryptographic user intent.
 
 ---
 

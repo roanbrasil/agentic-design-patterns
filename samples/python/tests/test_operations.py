@@ -154,3 +154,24 @@ def test_governance_engine_evaluates_rules_default_deny_and_audit_chain():
 
     assert engine.verify_audit_chain() is True
     assert len(engine.audit_log) == 4
+
+
+# ── declarative_generative_ui ──────────────────────────────
+def test_declarative_ui_validates_catalog_and_blocks_xss():
+    from operations.declarative_generative_ui import validate_ui_payload
+
+    ok = validate_ui_payload(
+        {"component": "ApprovalForm", "props": {"action_id": "a1", "amount": 500, "reason": "dup"}},
+        "fallback",
+    )
+    assert ok.mode == "native_ui" and ok.component == "ApprovalForm"
+
+    xss = validate_ui_payload(
+        {"component": "Card", "props": {"title": "Hi", "body": "<script>alert(1)</script>"}},
+        "safe text",
+    )
+    assert xss.mode == "text_fallback" and xss.fallback_text == "safe text"
+    assert "XSS" in (xss.rejection_reason or "")
+
+    unknown = validate_ui_payload({"component": "RawHtml", "props": {}}, "safe text")
+    assert unknown.mode == "text_fallback" and "unknown component" in (unknown.rejection_reason or "")

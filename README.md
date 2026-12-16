@@ -1,6 +1,6 @@
 # Agentic Design Patterns
 
-> A unified, framework-agnostic catalog of **45 design patterns** and architectural methodology for building reliable AI agent systems — uniting **Agent-Driven Design (ADD)**, **Agents Integration Patterns**, **Cognitive & Reasoning Patterns**, and **Operational & Governance Patterns** with runnable multi-language code.
+> A unified, framework-agnostic catalog of **46 design patterns** and architectural methodology for building reliable AI agent systems — uniting **Agent-Driven Design (ADD)**, **Agents Integration Patterns**, **Cognitive & Reasoning Patterns**, and **Operational & Governance Patterns** with runnable multi-language code.
 
 [![CI](https://github.com/roanbrasil/agentic-design-patterns/actions/workflows/ci.yml/badge.svg)](https://github.com/roanbrasil/agentic-design-patterns/actions/workflows/ci.yml)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
@@ -18,11 +18,12 @@ agentic-design-patterns/
 ├── patterns/
 │   ├── integration/           # 35 Agents Integration Patterns across 9 categories (EIP for the agentic era)
 │   ├── cognitive/             # 4 Cognitive & Reasoning Patterns (Planning, Reasoning Techniques, Learning & Adaptation, Exploration & Discovery)
-│   ├── operations/            # 6 Operational & Governance Patterns (HITL, Resource-Aware Optimization, Goal Monitoring, Prioritization, AI Gateway, Policy-as-Code)
+│   ├── operations/            # 7 Operational & Governance Patterns (HITL, Resource-Aware Optimization, Goal Monitoring, Prioritization, AI Gateway, Policy-as-Code, Declarative UI)
 │   ├── FORCES.md              # Shared vocabulary of 16 design tensions (F1–F16)
 │   ├── FAILURE-MAP.md         # 14 empirical MAST failure modes + OWASP Agentic Top 10 (2026) mapped to mitigating patterns
-│   └── TRANSPORT.md           # Transport layer guide (HTTP/2, HTTP/3/QUIC, WebSocket, gRPC, Kafka, Iggy, NATS, RabbitMQ)
-└── samples/                   # Runnable implementations in Python (45 + 105 tests), Java, TypeScript, C#, Rust, and Go
+│   ├── GOVERNANCE-STANDARDS.md # ISO/IEC 42001, 23894, 27001, 42005, NIST AI RMF, EU AI Act, MITRE ATLAS & SOC 2 crosswalk
+│   └── TRANSPORT.md           # Transport layer guide (HTTP/2, HTTP/3/QUIC, WebSocket, gRPC, Kafka, Iggy, Chaski, NATS, RabbitMQ)
+└── samples/                   # Runnable implementations in Python (46 + 108 tests), Java, TypeScript, C#, Rust, and Go
 ```
 
 | Layer | Where to start | Core question answered |
@@ -30,7 +31,7 @@ agentic-design-patterns/
 | **Methodology (ADD)** | [`agent-driven-design/README.md`](agent-driven-design/README.md) | *What belongs in the Model vs. the Harness? Where are agent boundaries? When do you do HDD vs. LLMDD?* |
 | **Integration Patterns (35)** | [`patterns/integration/README.md`](patterns/integration/README.md) | *How do agents communicate, discover, route, coordinate, isolate, recover, and stay secure across MCP and A2A?* |
 | **Cognitive Patterns (4)** | [`patterns/cognitive/`](patterns/cognitive/planning.md) | *How do agents plan, allocate inference-time reasoning compute, learn from feedback, and explore open domains?* |
-| **Operational & Governance (6)** | [`patterns/operations/`](patterns/operations/ai-gateway.md) | *How do you govern agents in production with AI Gateways, Policy-as-Code, HITL gates, cost routing, goal monitoring, and prioritization?* |
+| **Operational & Governance (7)** | [`patterns/operations/`](patterns/operations/ai-gateway.md) · [`GOVERNANCE-STANDARDS.md`](patterns/GOVERNANCE-STANDARDS.md) | *How do you govern agents in production with AI Gateways, Policy-as-Code, ISO 42001/27001 controls, HITL, Declarative UI (A2UI/AG-UI), cost routing, and prioritization?* |
 | **Reference System & Code** | [`agent-driven-design/reference/`](agent-driven-design/reference/README.md) · [`samples/`](samples/README.md) | *How does this actually run in Python, Java, TypeScript, C#, Rust, and Go?* |
 
 ---
@@ -77,9 +78,14 @@ A2A (Google, April 2025) enables agents to discover and delegate tasks to **othe
 
 **What A2A provides:** Agent discovery, task delegation, capability negotiation, multi-framework interoperability.
 
-### The Complementary Axis
+### The Complementary Axis & Full 2026 Protocol Stack
 
-Both protocols co-exist under the Linux Foundation's Agentic AI Foundation (AAIF) as of December 2025. They are not competitors:
+Both MCP and A2A co-exist under the Linux Foundation's Agentic AI Foundation (AAIF). In 2025–2026, two additional protocol axes emerged to complete the full agentic stack:
+
+- **Vertical ↑ (Agent ⇄ User Interface):** **AG-UI** (*Agent-User Interaction Protocol* — real-time event streaming over SSE/WebSocket) and **A2UI** (*Google Agent-to-User Interface*, Apache 2.0 — declarative JSON mapped to pre-approved native UI component catalogs without raw HTML/JS/XSS), complemented by sandboxed **MCP Apps**. See [Declarative Generative UI](patterns/operations/declarative-generative-ui.md).
+- **Transactional (Agentic Commerce & Payments):** **UCP / ACP** (*Universal / Agentic Commerce Protocols*) for standardized discovery/checkout and **AP2** (*Agent Payments Protocol*) for cryptographic human consent and spending guardrails.
+
+![The Agentic Protocol Stack (2026) — MCP downward to tools/MCP Apps, A2A horizontally to peer agents, AG-UI and A2UI upward to user interfaces, and UCP/AP2 to commerce and payments](img/protocol-stack-2026.png)
 
 ![Complementary Axis — A2A horizontal, MCP vertical](img/complementary-axis.png)
 
@@ -888,6 +894,7 @@ Patterns governing production control, human accountability, unit economics, obj
 | **Context Compaction & Handoff Filter** | Prune, summarize, sanitize, and provenance-tag history across turns and handoffs (OWASP ASI06) | [context-compaction.md](patterns/integration/context/context-compaction.md) | [context_compaction.py](samples/python/context/context_compaction.py) |
 | **Agent-as-a-Tool** | Encapsulate a specialist agent behind a synchronous tool interface without transferring conversation control | [agent-as-a-tool.md](patterns/integration/coordination/agent-as-a-tool.md) | [agent_as_a_tool.py](samples/python/coordination/agent_as_a_tool.py) |
 | **Interceptor / Middleware Pipeline** | Composable Harness lifecycle hooks (`before/after_model`, `before/after_tool`) for guardrails, policy, and tracing | [interceptor-pipeline.md](patterns/integration/implementation/interceptor-pipeline.md) | [interceptor_pipeline.py](samples/python/implementation/interceptor_pipeline.py) |
+| **Declarative Generative UI** | Emit catalog-validated declarative UI JSON (A2UI / AG-UI / MCP Apps) without text walls or client XSS | [declarative-generative-ui.md](patterns/operations/declarative-generative-ui.md) | [declarative_generative_ui.py](samples/python/operations/declarative_generative_ui.py) |
 
 ---
 
@@ -946,7 +953,7 @@ Runnable implementations across multiple languages and frameworks:
 
 | Language | Framework | Status |
 |---|---|---|
-| Python | LangChain / LangGraph + stdlib | ✅ 45 samples + 105 tests (35 integration + 4 cognitive + 6 operations) |
+| Python | LangChain / LangGraph + stdlib | ✅ 46 samples + 108 tests (35 integration + 4 cognitive + 7 operations) |
 | Java | Spring AI 1.0.0 | ✅ 24 samples + 40 tests |
 | TypeScript | LangChain.js / LangGraph.js | ✅ 24 samples |
 | C# | Microsoft Semantic Kernel | ✅ 24 samples + 34 tests |
@@ -964,7 +971,8 @@ See [`samples/`](samples/README.md) for setup instructions and all source code, 
 | [`agent-driven-design/README.md`](agent-driven-design/README.md) | **Agent-Driven Design (ADD)** — conceptual framework (`Model + Harness`, `HDD vs LLMDD`, RAG, Memory, Evals, Observability) |
 | [`patterns/integration/README.md`](patterns/integration/README.md) | Complete index of all **29 Agents Integration Patterns** across 9 categories |
 | [`patterns/FORCES.md`](patterns/FORCES.md) | Shared vocabulary of **16 design tensions (F1–F16)** referenced by all patterns |
-| [`patterns/FAILURE-MAP.md`](patterns/FAILURE-MAP.md) | **14 MAST failure modes** mapped to mitigating patterns — the catalog's empirical differentiator |
+| [`patterns/FAILURE-MAP.md`](patterns/FAILURE-MAP.md) | **14 MAST failure modes** + **OWASP Agentic Top 10 (2026)** mapped to mitigating patterns — the catalog's empirical differentiator |
+| [`patterns/GOVERNANCE-STANDARDS.md`](patterns/GOVERNANCE-STANDARDS.md) | Engineering crosswalk mapping **ISO/IEC 42001, 23894, 27001, 42005**, **NIST AI RMF**, **EU AI Act**, **MITRE ATLAS**, and **SOC 2** to executable Harness patterns |
 | [`patterns/TRANSPORT.md`](patterns/TRANSPORT.md) | Transport layer guide: HTTP/2, HTTP/3/QUIC, WebSocket, gRPC, Kafka, Iggy, NATS, RabbitMQ — mapped to patterns |
 | [`COMPARISON.md`](COMPARISON.md) | How this catalog relates to **Antonio Gulli's *Agentic Design Patterns***, Microsoft, Anthropic, LangChain, EIP, and academic surveys |
 | [`ROADMAP.md`](ROADMAP.md) | Engineering roadmap: Forces, MAST grounding, CI gates, site |

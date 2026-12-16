@@ -112,6 +112,7 @@ def execute_with_gate(action: str, args: dict, risk: RiskTier, approver, executo
 - **LangGraph `interrupt()`** — built-in durable pause/resume primitive for human approval gates.
 - **Claude Code / Cursor / GitHub Copilot** — permission prompts before shell execution or destructive edits, tiered by safe vs. unsafe commands.
 - **EU AI Act (Article 14)** — mandates effective human oversight mechanisms for high-risk AI systems.
+- **AP2 (Agent Payments Protocol)** — requires cryptographic proof of human consent and spending guardrails before autonomous payment execution.
 
 ---
 
