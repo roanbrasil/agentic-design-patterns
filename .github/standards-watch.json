@@ -41,6 +41,13 @@
     "url": "https://github.com/agentsmd/agents.md/commit/d001185d792eb6402a58e4cbef1c228b309ec25d",
     "version": "d001185"
   },
+  "ietf-wg-wimse/draft-ietf-wimse-arch": {
+    "kind": "release",
+    "published_at": "2026-07-06T20:47:27Z",
+    "title": "draft-ietf-wimse-arch-08",
+    "url": "https://github.com/ietf-wg-wimse/draft-ietf-wimse-arch/releases/tag/draft-ietf-wimse-arch-08",
+    "version": "draft-ietf-wimse-arch-08"
+  },
   "modelcontextprotocol/modelcontextprotocol": {
     "kind": "release",
     "published_at": "2026-07-28T16:47:49Z",

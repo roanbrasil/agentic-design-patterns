@@ -63,7 +63,7 @@ No single agent development framework (LangGraph, CrewAI, Strands, ADK) delivers
 | Layer | Examples | Role |
 |---|---|---|
 | **Agent Framework (Behavior)** | LangGraph, CrewAI, Strands, Google ADK, MAF | Coordinates reasoning, state, loops, and tool calls |
-| **Identity Layer (IAM)** | Entra ID, Okta, Auth0, Cognito, SPIFFE | Authenticates humans and agent workloads |
+| **Identity Layer (IAM)** | Entra ID, Okta, Auth0, Cognito, SPIFFE / **IETF WIMSE** | Authenticates humans and agent workloads with cryptographic Workload Identity Tokens (WIT/WPT) |
 | **Privileged Access (PAM)** | JIT roles, Secret Brokers, STS Token Exchange | Issues short-lived, scoped credentials for high-impact ops |
 | **Authorization Layer** | OPA, AWS Cedar, RBAC/ABAC | Deterministic allow/deny/HITL decisions at the **Identity Boundary** |
 | **Runtime Security Layer** | MicroVMs, gVisor, non-root containers, egress policy | Enforces **fail-closed** isolation at the **Execution Boundary** |
@@ -119,6 +119,7 @@ Don't dump every debug log into an expensive SIEM. Split signals by purpose and 
 
 - Borges, D. & Campbell, D. (2026). *Securing AI Systems*, Chapters 1, 2 & 4 (BICO, Alignment vs. Authority, Secure Design Principles). O'Reilly Media.
 - NIST SP 800-207 (2020). *Zero Trust Architecture* & NIST SP 1800-18 (*Privileged Access Management*).
+- IETF WIMSE Working Group (2025/2026). *Workload Identity in Multi-System Environments (`draft-ietf-wimse-arch`).*
 - CISA (2023). *Zero Trust Maturity Model v2.0.*
 - Obsidian Security. *Least Privilege for AI Agents (Effective Authority).*
 - BeyondTrust. *AI Agent Identity Governance & Least Privilege.*

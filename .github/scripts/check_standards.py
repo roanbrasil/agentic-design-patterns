@@ -26,6 +26,7 @@ WATCHED_REPOS = [
     ("goose (AAIF)", "aaif-goose/goose"),
     ("OpenTelemetry GenAI (CNCF)", "open-telemetry/semantic-conventions"),
     ("OWASP LLM & Agentic Top 10", "OWASP/www-project-top-10-for-large-language-model-applications"),
+    ("IETF WIMSE Architecture", "ietf-wg-wimse/draft-ietf-wimse-arch"),
 ]
 
 

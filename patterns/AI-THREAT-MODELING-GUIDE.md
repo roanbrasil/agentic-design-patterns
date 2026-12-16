@@ -83,9 +83,26 @@ When scoring a **Risk Matrix (`Likelihood × Impact`)** for AI systems:
 
 ---
 
+## 6. Crosswalk with CSA MAESTRO (7-Layer Agentic Threat Model)
+
+The **Cloud Security Alliance (CSA) MAESTRO** framework complements BICO and OWASP ASI by decomposing agentic threat modeling into seven explicit architectural layers:
+
+| MAESTRO Layer | Primary Threats | Defending Patterns in This Catalog |
+|---|---|---|
+| **L1 — Foundation Models** | Jailbreaks, model poisoning, snapshot drift | [Layered Guardrails](integration/security/layered-guardrails.md), [Trajectory & Red-Team Eval Gate](integration/evaluation/trajectory-redteam-eval.md) |
+| **L2 — Data Operations** | RAG indirect injection, vector/memory poisoning, PII leakage | [Context Compaction & Handoff Filter](integration/context/context-compaction.md), [AI Gateway](operations/ai-gateway.md) |
+| **L3 — Agent Frameworks** | Tool misuse, runaway loops, prompt hijacking | [Least-Privilege Tool Scope](integration/security/least-privilege-tool-scope.md), [Circuit Breaker](integration/resilience/circuit-breaker.md) |
+| **L4 — Deployment & Infrastructure** | Container escape, RCE, lateral egress | [Execution Sandbox](integration/security/execution-sandbox.md), [Trust Boundary](integration/security/trust-boundary.md) |
+| **L5 — Evaluation & Observability** | Unmonitored drift, missing forensic traces, eval gaming | [Goal Setting & Monitoring](operations/goal-setting-monitoring.md), [AgenticOps Guide](AGENTICOPS-GUIDE.md) |
+| **L6 — Security & Compliance** | Over-broad Effective Authority, missing audit provenance | [Delegated Identity (OBO)](integration/security/delegated-identity.md), [Policy-as-Code & Audit Provenance](operations/policy-as-code-governance.md) |
+| **L7 — Agent Ecosystem** | Malicious MCP servers, rogue A2A peers, poisoned `SKILL.md` | [Cryptographic Attestation](integration/security/cryptographic-attestation.md), [Agent Card Registry](integration/discovery/agent-card-registry.md) |
+
+---
+
 ## References
 
 - Borges, D., Campbell, D., & Dawson, A. (2026). *Securing AI Systems*, Chapters 1 & 3. O'Reilly Media.
+- Cloud Security Alliance (2025). *MAESTRO: Agentic AI Threat Modeling Framework.*
 - Willison, S. (2025). *The Lethal Trifecta for AI Agents.* simonwillison.net.
 - Wallace, E. et al. (2024). *The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions.* arXiv:2404.13208.
 - Parasuraman, R. & Riley, V. (1997). *Humans and Automation: Use, Misuse, Disuse, Abuse.* Human Factors.
