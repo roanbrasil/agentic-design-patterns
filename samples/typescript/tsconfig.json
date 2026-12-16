@@ -16,7 +16,11 @@
     "coordination/**/*.ts",
     "resilience/**/*.ts",
     "security/**/*.ts",
-    "evaluation/**/*.ts"
+    "evaluation/**/*.ts",
+    "implementation/**/*.ts",
+    "cognitive/**/*.ts",
+    "operations/**/*.ts",
+    "tests/**/*.ts"
   ],
   "exclude": ["node_modules", "dist"]
 }

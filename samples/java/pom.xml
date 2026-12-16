@@ -10,7 +10,7 @@
     <version>1.0.0-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>Agent Integration Patterns — Spring AI Samples</name>
-    <description>22 Agent Integration Pattern samples using Spring AI 1.0.0 and Mockito</description>
+    <description>50 Agentic Design Pattern samples in Java 21 with Spring AI 1.0.0 and JUnit 5</description>
 
     <parent>
         <groupId>org.springframework.boot</groupId>

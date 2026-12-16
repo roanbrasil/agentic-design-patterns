@@ -47,6 +47,51 @@ jobs:
         working-directory: samples/rust
         run: cargo check --examples
 
+  typescript-typecheck-and-test:
+    name: TypeScript Samples Typecheck & Test (50 patterns)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: samples/typescript/package-lock.json
+      - name: Install dependencies
+        working-directory: samples/typescript
+        run: npm ci || npm install
+      - name: Typecheck & run offline pattern tests
+        working-directory: samples/typescript
+        run: |
+          npm run typecheck
+          npm test
+
+  java-test:
+    name: Java 21 Samples Build & Test (50 patterns)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Build & run JUnit 5 + Mockito test suite
+        working-directory: samples/java
+        run: mvn -B test
+
+  csharp-test:
+    name: C# .NET 9 Samples Build & Test (50 patterns)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+      - name: Build & run xUnit test suite
+        working-directory: samples/csharp
+        run: dotnet test --verbosity normal
+
   docs-integrity:
     name: Docs & Image Links Check
     runs-on: ubuntu-latest

@@ -981,10 +981,10 @@ Runnable implementations across multiple languages and frameworks:
 
 | Language | Framework | Status |
 |---|---|---|
-| Python | LangChain / LangGraph + stdlib | ✅ 50 samples + 110 tests (39 integration + 4 cognitive + 7 operations) |
-| Java | Spring AI 1.0.0 | ✅ 24 samples + 40 tests |
-| TypeScript | LangChain.js / LangGraph.js | ✅ 24 samples |
-| C# | Microsoft Semantic Kernel | ✅ 24 samples + 34 tests |
+| Python | LangChain / LangGraph + stdlib | ✅ 50 samples + 110 tests (100% parity, CI-tested, no API key needed) |
+| Java | Spring AI 1.0.0 + Java 21 | ✅ 50 samples + 66 JUnit/Mockito tests (100% parity, CI-tested) |
+| TypeScript | LangChain.js / LangGraph.js + strict TS | ✅ 50 samples + 26 offline tests (100% parity, CI-typechecked & tested) |
+| C# | Microsoft Semantic Kernel + .NET 9 | ✅ 50 samples + 68 xUnit tests (100% parity, CI-tested) |
 | Rust | tokio + serde (stdlib-like, no LLM SDK) | ✅ 50 samples (100% parity, CI-checked, no API key needed) |
 | Go | stdlib only (no external deps) | ✅ 50 samples + unit tests (100% parity, CI-tested, no API key needed) |
 

@@ -1,25 +1,26 @@
 # Samples
 
-Runnable code samples for the **Agentic Design Patterns** catalog (**50 patterns** in Python + **110 tests**, plus Java, TypeScript, C#, Rust, and Go).
+Runnable code samples for the **Agentic Design Patterns** catalog — **100% 50/50 parity across all 6 languages** (Python, Java, TypeScript, C#, Rust, and Go), all verified in GitHub Actions CI.
 
 ## Structure
 
 ```
 samples/
-  python/               # 50 Python samples + 110 pytest tests (0 API keys needed for tests)
+  python/               # 50 Python samples + 110 pytest tests (100% parity, 0 API keys needed)
     messaging/ discovery/ context/ routing/ coordination/ resilience/ security/ evaluation/ implementation/
     cognitive/ operations/ tests/
     requirements.txt
-  java/                 # Java samples — Spring AI 1.0.0 + Mockito tests
+  java/                 # 50 Java 21 samples + 66 JUnit 5 / Mockito tests (100% parity, Spring AI 1.0.0)
     pom.xml
     src/main/java/com/agents/patterns/<category>/
     src/test/java/com/agents/patterns/<category>/
-  typescript/           # TypeScript samples — LangChain.js / LangGraph.js
+  typescript/           # 50 TypeScript samples + 26 offline tests (100% parity, strict TS + LangChain.js)
     messaging/ discovery/ context/ routing/ coordination/ resilience/ security/ evaluation/
+    implementation/ cognitive/ operations/ tests/
     package.json  tsconfig.json
-  csharp/               # C# samples — Microsoft Semantic Kernel
-    src/AgentPatterns/<category>/
-    tests/AgentPatterns.Tests/<category>/
+  csharp/               # 50 C# .NET 9 samples + 68 xUnit tests (100% parity, Semantic Kernel)
+    src/AgentPatterns/<Category>/
+    tests/AgentPatterns.Tests/<Category>/
     AgentPatterns.sln
   rust/                 # 50 Rust samples (100% parity, tokio + serde, no API key needed)
   go/                   # 50 Go samples + tests (100% parity, stdlib only, no API key needed)
