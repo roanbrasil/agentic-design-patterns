@@ -122,6 +122,7 @@ def execute_with_gate(action: str, args: dict, risk: RiskTier, approver, executo
 - *complements* [Least-Privilege Tool Scope](../integration/security/least-privilege-tool-scope.md) — Least-Privilege restricts *which* tools exist; HITL gates *when* high-impact tools can fire.
 - *complements* [Dead Letter Agent](../integration/resilience/dead-letter-agent.md) — Dead Letter handles failed tasks post-error; HITL prevents high-risk errors *before* side effects occur.
 - *feeds* [Learning and Adaptation](../cognitive/learning-adaptation.md) — reviewer rejections and edits become high-value training/lesson signals.
+- *contextualized-by* [Zero Trust & Secure AI System Design](../ZERO-TRUST-SECURITY-GUIDE.md) — places HITL within the 7-level Graduated Autonomy spectrum with automated pre-controls.
 
 ---
 

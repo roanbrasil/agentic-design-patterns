@@ -50,7 +50,7 @@ In **Agent-Driven Design (ADD)** terms:
 - **Probabilistic controls** (system prompts, model alignment) reduce error rates but **cannot be audited as hard guarantees**.
 - **Deterministic Harness controls** (AI Gateway, Policy-as-Code, OBO Delegated Identity, Execution Sandbox, HITL Gates, Immutable Audit Logs) produce verifiable evidence that auditors and security teams can test in CI.
 
-See [`agent-driven-design/guides/hdd-vs-ldd.md`](../agent-driven-design/guides/hdd-vs-ldd.md) and [`patterns/FAILURE-MAP.md`](FAILURE-MAP.md) for the full reliability + security engineering picture.
+See [`ZERO-TRUST-SECURITY-GUIDE.md`](ZERO-TRUST-SECURITY-GUIDE.md), [`agent-driven-design/guides/hdd-vs-ldd.md`](../agent-driven-design/guides/hdd-vs-ldd.md), and [`patterns/FAILURE-MAP.md`](FAILURE-MAP.md) for the full reliability + security engineering picture.
 
 ---
 
