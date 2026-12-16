@@ -24,7 +24,7 @@ Defaulting every agent step to a frontier reasoning model destroys unit economic
 | **Complex coding / security / legal audit** | ❌ High false-negative rate | ✅ Ideal |
 | **Subtle rubric evaluation (LLM-as-Judge)** | ❌ Weak calibration on nuanced rubrics | ✅ Ideal ([LLM-as-Judge](integration/evaluation/llm-as-judge.md)) |
 
-> **Production Champion Pattern — Frontier Planner + SLM Executors:** Use a Frontier model once at the top to draft the plan or evaluate complex verdicts, and dispatch tactical steps to SLMs via [Resource-Aware Optimization](operations/resource-aware-optimization.md) (with confidence cascading). Typical result: **60–85% cost reduction** at equivalent task accuracy.
+> **Production Champion Pattern — Frontier Planner + SLM Executors:** Use a Frontier model once at the top to draft the plan or evaluate complex verdicts, and dispatch tactical steps to SLMs via [Resource-Aware Optimization](operations/resource-aware-optimization.md) (with confidence cascading). Typical result: **60–85% cost reduction** at equivalent task accuracy — plus a **smaller security attack surface**, because narrow, purpose-built models carry far less latent over-broad capability than generalist frontier models (analogous to minimal containers vs. full VMs).
 
 ---
 

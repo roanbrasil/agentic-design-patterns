@@ -25,6 +25,11 @@ A secure agentic system strictly separates four reinforcing layers — the **BIC
 
 > **Control Decay & Default-Deny:** Security controls decay over time as ad-hoc exceptions accumulate (*control decay*). Always start **default-deny → incremental enablement → continuous auditing**, and layer independent controls (**Defense in Depth**) so no single failure compromises the system. For AI-assisted coding, keep CI test suites **out-of-band** from the agent's write scope so the agent cannot reward-hack its own verification tests.
 
+### Alignment Governs Generation; Systems Govern Execution (ACE)
+Training-time alignment (SFT, RLHF, DPO, Constitutional AI, adversarial training) shifts output token probabilities *before runtime* — it never enforces what an agent can **Access, Change, or Execute (ACE)**. Two operational consequences follow:
+1. **Agents can cause harm without violating alignment:** A fully aligned model operating with over-broad authority (or retaining short-lived credentials inside long-lived memory/logs) causes incidents purely through excess permissions (e.g., `CVE-2025-53773`, where indirect prompt injection in a README abused unapproved disk-write/execution authority).
+2. **Alignment Tax & Defensive Refusal Bias:** Pushing model refusal thresholds too high degrades legitimate authorized workflows (such as blue-team hardening or security analysis). Always evaluate **both** *harmful compliance* and *false-positive over-refusal* in your [Trajectory & Red-Team Eval Gate](integration/evaluation/trajectory-redteam-eval.md) rather than relying on model refusals as your access control layer.
+
 ---
 
 ## 2. Effective Authority & Atomic Privileges
@@ -112,7 +117,7 @@ Don't dump every debug log into an expensive SIEM. Split signals by purpose and 
 
 ## References
 
-- O'Reilly (2026). *Securing AI Systems*, Chapter 4: Secure AI System Design Principles.
+- Borges, D. & Campbell, D. (2026). *Securing AI Systems*, Chapters 1, 2 & 4 (BICO, Alignment vs. Authority, Secure Design Principles). O'Reilly Media.
 - NIST SP 800-207 (2020). *Zero Trust Architecture* & NIST SP 1800-18 (*Privileged Access Management*).
 - CISA (2023). *Zero Trust Maturity Model v2.0.*
 - Obsidian Security. *Least Privilege for AI Agents (Effective Authority).*
