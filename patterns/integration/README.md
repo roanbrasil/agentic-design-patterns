@@ -1,12 +1,12 @@
 # Agents Integration Patterns
 
-> 35 integration patterns for multi-agent AI systems — the missing vocabulary between *Enterprise Integration Patterns* (Hohpe & Woolf, 2003) and the agentic era.
+> 38 integration patterns for multi-agent AI systems — the missing vocabulary between *Enterprise Integration Patterns* (Hohpe & Woolf, 2003) and the agentic era.
 
 Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each pattern is written in the canonical Alexandrian/GoF/EIP template with shared [**Forces**](../FORCES.md), empirical [**MAST & OWASP Agentic Top 10 Failure Mode**](../FAILURE-MAP.md) mappings, [**Transport Considerations**](../TRANSPORT.md), and runnable multi-language code in [`samples/`](../../samples/).
 
 ---
 
-## Pattern Index (35 Patterns across 9 Categories)
+## Pattern Index (38 Patterns across 9 Categories)
 
 ### 🔌 Messaging
 | Pattern | Intent |
@@ -64,6 +64,8 @@ Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each
 | [Least-Privilege Tool Scope](security/least-privilege-tool-scope.md) | Grant each agent only the minimal tool and credential set required |
 | [Delegated Agent Identity (OBO)](security/delegated-identity.md) | Propagate attenuated user + agent delegation chains to prevent Confused Deputy attacks |
 | [Execution Sandbox](security/execution-sandbox.md) | Run agent-generated code in ephemeral, deny-by-default sandboxes with zero ambient credentials |
+| [Cryptographic Attestation & Signed Messages](security/cryptographic-attestation.md) | Verify mTLS/Ed25519/HMAC signatures, freshness nonces, and SHA-256 tool-manifest pins |
+| [Layered Guardrails](security/layered-guardrails.md) | Defense-in-depth Input, Tool/Policy, and Output safety rails across all boundaries |
 
 ### 📊 Evaluation
 | Pattern | Intent |
@@ -71,6 +73,7 @@ Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each
 | [LLM-as-Judge](evaluation/llm-as-judge.md) | Automated rubric-based quality verification of agent outputs |
 | [Ensemble Judge](evaluation/ensemble-judge.md) | Multi-judge voting/consensus to reduce single-evaluator bias |
 | [Reflection Loop](evaluation/reflection-loop.md) | Iterative Generator → Critic → Revise loop with explicit exit rubric |
+| [Trajectory & Red-Team Eval Gate](evaluation/trajectory-redteam-eval.md) | CI/CD release gate enforcing output, tool-trajectory, and adversarial red-team thresholds |
 
 ### ⚙️ Implementation
 | Pattern | Intent |
