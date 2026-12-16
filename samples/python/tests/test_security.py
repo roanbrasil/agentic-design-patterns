@@ -97,3 +97,20 @@ def test_delegated_identity_attenuates_scopes_and_blocks_confused_deputy():
 
     with pytest.raises(ToolAuthorizationError):
         gate.authorize_and_run(hop2, "delete_account", lambda: "boom")
+
+
+# ── execution_sandbox ──────────────────────────────────────
+def test_execution_sandbox_isolates_env_and_enforces_timeout(monkeypatch):
+    from security.execution_sandbox import EphemeralPythonSandbox, SandboxLimits
+
+    monkeypatch.setenv("TOP_SECRET_HOST_KEY", "should-never-leak")
+    sandbox = EphemeralPythonSandbox(SandboxLimits(timeout_seconds=0.5))
+
+    ok = sandbox.run("print(2 + 2)")
+    assert ok.exit_code == 0 and ok.stdout.strip() == "4" and not ok.timed_out
+
+    env_check = sandbox.run("import os; print(os.environ.get('TOP_SECRET_HOST_KEY', 'MISSING'))")
+    assert env_check.exit_code == 0 and env_check.stdout.strip() == "MISSING"
+
+    slow = sandbox.run("import time; time.sleep(3)")
+    assert slow.timed_out is True and slow.exit_code == -1

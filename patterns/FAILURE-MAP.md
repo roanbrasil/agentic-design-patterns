@@ -77,16 +77,24 @@ The same data, indexed by pattern. Useful when evaluating whether a pattern earn
 
 ---
 
-## Security failures beyond MAST
+## Security failures beyond MAST — OWASP Top 10 for Agentic Applications (2026)
 
-MAST focuses on *capability/coordination* failures. The **security** patterns address a distinct failure class documented elsewhere in the literature — adversarial rather than accidental:
+MAST focuses on *capability and coordination* failures. For **adversarial and security** failures, this catalog maps the complete **OWASP Top 10 for Agentic Applications (2026 — ASI01–ASI10)** to the mitigating patterns in this repository:
 
-- **Agent-in-the-Middle (AiTM)** attacks → *Trust Boundary*, *Agent Proxy*
-- **Prompt injection via external content** → *Prompt Firewall* (cf. Prompt Infection, arXiv:2410.07283)
-- **Privilege escalation / over-broad tools** → *Least-Privilege Tool Scope*
-- **Protocol confusion / downgrade (A2A+MCP)** → *Trust Boundary* (cf. arXiv:2505.03864)
+| OWASP ID | Agentic Risk | Mitigated by |
+|---|---|---|
+| **ASI01** | **Agent Goal Hijack** | [Prompt Firewall](integration/security/prompt-firewall.md) ✅, [Interceptor / Middleware Pipeline](integration/implementation/interceptor-pipeline.md) ✅, [Planning](cognitive/planning.md) ◐ |
+| **ASI02** | **Tool Misuse & Exploitation** | [Least-Privilege Tool Scope](integration/security/least-privilege-tool-scope.md) ✅, [Policy-as-Code & Audit Provenance](operations/policy-as-code-governance.md) ✅, [Execution Sandbox](integration/security/execution-sandbox.md) ✅ |
+| **ASI03** | **Identity & Privilege Abuse** | [Delegated Agent Identity (OBO)](integration/security/delegated-identity.md) ✅, [Least-Privilege Tool Scope](integration/security/least-privilege-tool-scope.md) ✅ |
+| **ASI04** | **Agentic Supply Chain Vulnerabilities** | [Agent Card Registry](integration/discovery/agent-card-registry.md) ◐, [Trust Boundary](integration/security/trust-boundary.md) ✅, [Policy-as-Code & Audit Provenance](operations/policy-as-code-governance.md) ◐ |
+| **ASI05** | **Unexpected Code Execution (RCE)** | [Execution Sandbox](integration/security/execution-sandbox.md) ✅, [Human-in-the-Loop (HITL)](operations/human-in-the-loop.md) ◐ |
+| **ASI06** | **Memory & Context Poisoning** | [Context Compaction & Handoff Filter](integration/context/context-compaction.md) ✅, [Prompt Firewall](integration/security/prompt-firewall.md) ✅, [Learning & Adaptation](cognitive/learning-adaptation.md) (Validation Gate) ✅ |
+| **ASI07** | **Insecure Inter-Agent Communication** | [Trust Boundary](integration/security/trust-boundary.md) ✅, [Agent Proxy](integration/discovery/agent-proxy.md) ✅, [Delegated Agent Identity (OBO)](integration/security/delegated-identity.md) ✅ |
+| **ASI08** | **Cascading Failures** | [Circuit Breaker](integration/resilience/circuit-breaker.md) ✅, [AI Gateway](operations/ai-gateway.md) ✅, [Resource-Aware Optimization](operations/resource-aware-optimization.md) ✅, [Execution Sandbox](integration/security/execution-sandbox.md) ◐ |
+| **ASI09** | **Human-Agent Trust Exploitation** | [Human-in-the-Loop (HITL)](operations/human-in-the-loop.md) ✅, [Policy-as-Code & Audit Provenance](operations/policy-as-code-governance.md) ✅ |
+| **ASI10** | **Improper Error Handling & Info Disclosure** | [Exception Handler Chain](integration/implementation/exception-handler-chain.md) ✅, [Interceptor / Middleware Pipeline](integration/implementation/interceptor-pipeline.md) ✅ |
 
-Exception-handling failures are addressed by the *Exception Handler Chain* pattern, grounded in SHIELDA (arXiv:2508.07935), which shows that unstructured error handling is itself a major source of agentic-workflow failure.
+Exception-handling failures are grounded in SHIELDA (arXiv:2508.07935), and A2A+MCP protocol security threats in arXiv:2505.03864.
 
 ---
 

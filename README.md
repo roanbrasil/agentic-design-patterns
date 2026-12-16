@@ -1,6 +1,6 @@
 # Agentic Design Patterns
 
-> A unified, framework-agnostic catalog of **41 design patterns** and architectural methodology for building reliable AI agent systems — uniting **Agent-Driven Design (ADD)**, **Agents Integration Patterns**, **Cognitive & Reasoning Patterns**, and **Operational & Governance Patterns** with runnable multi-language code.
+> A unified, framework-agnostic catalog of **45 design patterns** and architectural methodology for building reliable AI agent systems — uniting **Agent-Driven Design (ADD)**, **Agents Integration Patterns**, **Cognitive & Reasoning Patterns**, and **Operational & Governance Patterns** with runnable multi-language code.
 
 [![CI](https://github.com/roanbrasil/agentic-design-patterns/actions/workflows/ci.yml/badge.svg)](https://github.com/roanbrasil/agentic-design-patterns/actions/workflows/ci.yml)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
@@ -16,19 +16,19 @@ This repository consolidates two complementary layers of agentic systems enginee
 agentic-design-patterns/
 ├── agent-driven-design/       # Conceptual framework (Model + Harness, HDD vs LLMDD, Fraud Agent v1→v3, RAG, Memory, Evals, Observability)
 ├── patterns/
-│   ├── integration/           # 31 Agents Integration Patterns across 9 categories (EIP for the agentic era)
+│   ├── integration/           # 35 Agents Integration Patterns across 9 categories (EIP for the agentic era)
 │   ├── cognitive/             # 4 Cognitive & Reasoning Patterns (Planning, Reasoning Techniques, Learning & Adaptation, Exploration & Discovery)
 │   ├── operations/            # 6 Operational & Governance Patterns (HITL, Resource-Aware Optimization, Goal Monitoring, Prioritization, AI Gateway, Policy-as-Code)
 │   ├── FORCES.md              # Shared vocabulary of 16 design tensions (F1–F16)
-│   ├── FAILURE-MAP.md         # 14 empirical MAST failure modes mapped to mitigating patterns
+│   ├── FAILURE-MAP.md         # 14 empirical MAST failure modes + OWASP Agentic Top 10 (2026) mapped to mitigating patterns
 │   └── TRANSPORT.md           # Transport layer guide (HTTP/2, HTTP/3/QUIC, WebSocket, gRPC, Kafka, Iggy, NATS, RabbitMQ)
-└── samples/                   # Runnable implementations in Python (41 + 100 tests), Java, TypeScript, C#, Rust, and Go
+└── samples/                   # Runnable implementations in Python (45 + 105 tests), Java, TypeScript, C#, Rust, and Go
 ```
 
 | Layer | Where to start | Core question answered |
 |---|---|---|
 | **Methodology (ADD)** | [`agent-driven-design/README.md`](agent-driven-design/README.md) | *What belongs in the Model vs. the Harness? Where are agent boundaries? When do you do HDD vs. LLMDD?* |
-| **Integration Patterns (31)** | [`patterns/integration/README.md`](patterns/integration/README.md) | *How do agents communicate, discover, route, coordinate, recover, and stay secure across MCP and A2A?* |
+| **Integration Patterns (35)** | [`patterns/integration/README.md`](patterns/integration/README.md) | *How do agents communicate, discover, route, coordinate, isolate, recover, and stay secure across MCP and A2A?* |
 | **Cognitive Patterns (4)** | [`patterns/cognitive/`](patterns/cognitive/planning.md) | *How do agents plan, allocate inference-time reasoning compute, learn from feedback, and explore open domains?* |
 | **Operational & Governance (6)** | [`patterns/operations/`](patterns/operations/ai-gateway.md) | *How do you govern agents in production with AI Gateways, Policy-as-Code, HITL gates, cost routing, goal monitoring, and prioritization?* |
 | **Reference System & Code** | [`agent-driven-design/reference/`](agent-driven-design/reference/README.md) · [`samples/`](samples/README.md) | *How does this actually run in Python, Java, TypeScript, C#, Rust, and Go?* |
@@ -884,6 +884,10 @@ Patterns governing production control, human accountability, unit economics, obj
 | **AI Gateway** | Centralize multi-provider failover, tenant quotas, PII redaction, caching, and cost telemetry behind one control plane | [ai-gateway.md](patterns/operations/ai-gateway.md) | [ai_gateway.py](samples/python/operations/ai_gateway.py) |
 | **Policy-as-Code & Audit Provenance** | Enforce deterministic governance rules (`ALLOW`/`REQUIRE_HITL`/`DENY`) outside the prompt with hash-chained audit logs | [policy-as-code-governance.md](patterns/operations/policy-as-code-governance.md) | [policy_as_code_governance.py](samples/python/operations/policy_as_code_governance.py) |
 | **Delegated Agent Identity (OBO)** | Propagate attenuated user + agent delegation chains across hops to prevent Confused Deputy attacks | [delegated-identity.md](patterns/integration/security/delegated-identity.md) | [delegated_identity.py](samples/python/security/delegated_identity.py) |
+| **Execution Sandbox** | Execute agent-generated code in ephemeral, deny-by-default sandboxes with zero ambient credentials (OWASP ASI05) | [execution-sandbox.md](patterns/integration/security/execution-sandbox.md) | [execution_sandbox.py](samples/python/security/execution_sandbox.py) |
+| **Context Compaction & Handoff Filter** | Prune, summarize, sanitize, and provenance-tag history across turns and handoffs (OWASP ASI06) | [context-compaction.md](patterns/integration/context/context-compaction.md) | [context_compaction.py](samples/python/context/context_compaction.py) |
+| **Agent-as-a-Tool** | Encapsulate a specialist agent behind a synchronous tool interface without transferring conversation control | [agent-as-a-tool.md](patterns/integration/coordination/agent-as-a-tool.md) | [agent_as_a_tool.py](samples/python/coordination/agent_as_a_tool.py) |
+| **Interceptor / Middleware Pipeline** | Composable Harness lifecycle hooks (`before/after_model`, `before/after_tool`) for guardrails, policy, and tracing | [interceptor-pipeline.md](patterns/integration/implementation/interceptor-pipeline.md) | [interceptor_pipeline.py](samples/python/implementation/interceptor_pipeline.py) |
 
 ---
 
@@ -942,7 +946,7 @@ Runnable implementations across multiple languages and frameworks:
 
 | Language | Framework | Status |
 |---|---|---|
-| Python | LangChain / LangGraph + stdlib | ✅ 41 samples + 100 tests (31 integration + 4 cognitive + 6 operations) |
+| Python | LangChain / LangGraph + stdlib | ✅ 45 samples + 105 tests (35 integration + 4 cognitive + 6 operations) |
 | Java | Spring AI 1.0.0 | ✅ 24 samples + 40 tests |
 | TypeScript | LangChain.js / LangGraph.js | ✅ 24 samples |
 | C# | Microsoft Semantic Kernel | ✅ 24 samples + 34 tests |

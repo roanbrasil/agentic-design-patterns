@@ -60,3 +60,21 @@ def test_tool_server_unknown_tool():
     server = ToolServer()
     result = server.call_tool("hack", {"x": "1"})
     assert "Unknown" in result or "hack" in result
+
+
+# ── context_compaction ─────────────────────────────────────
+def test_context_compaction_strips_tools_summarizes_and_keeps_provenance():
+    from context.context_compaction import Message, compact_for_handoff
+
+    msgs = [
+        Message("user", "Initial request", trust_tier="trusted"),
+        Message("tool", "huge raw dump", source="web", trust_tier="untrusted"),
+        Message("assistant", "First reply", trust_tier="trusted"),
+        Message("user", "Follow-up", trust_tier="trusted"),
+        Message("assistant", "Latest reply", trust_tier="trusted"),
+    ]
+    out = compact_for_handoff(msgs, keep_recent=2, strip_tools=True)
+    assert out.stripped_tool_count == 1
+    assert out.archived_count == 2
+    assert len(out.recent_messages) == 2
+    assert "trusted:user" in out.summary

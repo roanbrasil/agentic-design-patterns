@@ -230,3 +230,24 @@ def test_saga_records_completed_steps():
     result = Saga().step("a", ok, noop).step("b", ok, noop).step("c", fail, noop).execute({})
     assert result.completed == ["a", "b"]
     assert result.failed_at == "c"
+
+
+# ── agent_as_a_tool ────────────────────────────────────────
+def test_agent_as_a_tool_retains_control_and_isolates_args():
+    from coordination.agent_as_a_tool import AgentTool, PrimaryAgent
+
+    seen_args = {}
+
+    def spy_specialist(args):
+        seen_args.update(args)
+        return f"translated:{args['text']}"
+
+    t1 = AgentTool("translate_agent", "translate", spy_specialist)
+    t2 = AgentTool("sql_audit_agent", "audit", lambda a: "SAFE_READ_ONLY")
+    primary = PrimaryAgent([t1, t2])
+    res = primary.handle_request("hello", "SELECT 1")
+
+    assert res["owner"] == "primary_agent"
+    assert res["translated"] == "translated:hello"
+    assert res["sql_audit"] == "SAFE_READ_ONLY"
+    assert seen_args == {"text": "hello", "target_lang": "pt-BR"}

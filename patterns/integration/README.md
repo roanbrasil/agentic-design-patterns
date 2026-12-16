@@ -1,12 +1,12 @@
 # Agents Integration Patterns
 
-> 31 integration patterns for multi-agent AI systems — the missing vocabulary between *Enterprise Integration Patterns* (Hohpe & Woolf, 2003) and the agentic era.
+> 35 integration patterns for multi-agent AI systems — the missing vocabulary between *Enterprise Integration Patterns* (Hohpe & Woolf, 2003) and the agentic era.
 
-Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each pattern is written in the canonical Alexandrian/GoF/EIP template with shared [**Forces**](../FORCES.md), empirical [**MAST Failure Mode**](../FAILURE-MAP.md) mappings, [**Transport Considerations**](../TRANSPORT.md), and runnable multi-language code in [`samples/`](../../samples/).
+Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each pattern is written in the canonical Alexandrian/GoF/EIP template with shared [**Forces**](../FORCES.md), empirical [**MAST & OWASP Agentic Top 10 Failure Mode**](../FAILURE-MAP.md) mappings, [**Transport Considerations**](../TRANSPORT.md), and runnable multi-language code in [`samples/`](../../samples/).
 
 ---
 
-## Pattern Index (31 Patterns across 9 Categories)
+## Pattern Index (35 Patterns across 9 Categories)
 
 ### 🔌 Messaging
 | Pattern | Intent |
@@ -27,6 +27,7 @@ Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each
 |---|---|
 | [Context Injection](context/context-injection.md) | Host-assembled read-only context from external resources (MCP Resources) |
 | [Tool Provider](context/tool-provider.md) | Standardized vertical tool discovery and invocation (MCP Tools) |
+| [Context Compaction & Handoff Filter](context/context-compaction.md) | Prune, summarize, sanitize, and provenance-tag history across turns and handoffs |
 
 ### 🔀 Routing
 | Pattern | Intent |
@@ -46,6 +47,7 @@ Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each
 | [Magentic Orchestration](coordination/magentic.md) | Emergent planning with dual task and progress ledgers |
 | [Mediator](coordination/mediator.md) | Central interaction hub decoupling many-to-many agent communication |
 | [Saga / Compensating Action](coordination/saga.md) | Distributed multi-agent transactions with explicit rollback compensations |
+| [Agent-as-a-Tool](coordination/agent-as-a-tool.md) | Encapsulate a specialist agent behind a synchronous tool interface without transferring control |
 
 ### 🛡️ Resilience
 | Pattern | Intent |
@@ -61,6 +63,7 @@ Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each
 | [Trust Boundary](security/trust-boundary.md) | Enforce explicit trust tiers across A2A and MCP protocol boundaries |
 | [Least-Privilege Tool Scope](security/least-privilege-tool-scope.md) | Grant each agent only the minimal tool and credential set required |
 | [Delegated Agent Identity (OBO)](security/delegated-identity.md) | Propagate attenuated user + agent delegation chains to prevent Confused Deputy attacks |
+| [Execution Sandbox](security/execution-sandbox.md) | Run agent-generated code in ephemeral, deny-by-default sandboxes with zero ambient credentials |
 
 ### 📊 Evaluation
 | Pattern | Intent |
@@ -74,6 +77,7 @@ Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each
 |---|---|
 | [Idempotent Agent](implementation/idempotent-agent.md) | At-most-once execution guard for side-effecting agent actions |
 | [Exception Handler Chain](implementation/exception-handler-chain.md) | Typed chain of responsibility for structured agent error recovery |
+| [Interceptor / Middleware Pipeline](implementation/interceptor-pipeline.md) | Composable Harness lifecycle hooks (`before/after_model`, `before/after_tool`) for guardrails, policy, and tracing |
 
 ---
 
