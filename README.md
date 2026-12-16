@@ -3,6 +3,7 @@
 > A unified, framework-agnostic catalog of **50 design patterns** and architectural methodology for building reliable AI agent systems — uniting **Agent-Driven Design (ADD)**, **Agents Integration Patterns**, **Cognitive & Reasoning Patterns**, and **Operational & Governance Patterns** with runnable multi-language code.
 
 [![CI](https://github.com/roanbrasil/agentic-design-patterns/actions/workflows/ci.yml/badge.svg)](https://github.com/roanbrasil/agentic-design-patterns/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/Docs-GitHub%20Pages-2e7d32.svg)](https://roanbrasil.github.io/agentic-design-patterns/)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -984,8 +985,8 @@ Runnable implementations across multiple languages and frameworks:
 | Java | Spring AI 1.0.0 | ✅ 24 samples + 40 tests |
 | TypeScript | LangChain.js / LangGraph.js | ✅ 24 samples |
 | C# | Microsoft Semantic Kernel | ✅ 24 samples + 34 tests |
-| Rust | tokio + serde (stdlib-like, no LLM SDK) | ✅ 29 samples, no API key needed |
-| Go | stdlib only (no external deps) | ✅ 29 samples, no API key needed |
+| Rust | tokio + serde (stdlib-like, no LLM SDK) | ✅ 50 samples (100% parity, CI-checked, no API key needed) |
+| Go | stdlib only (no external deps) | ✅ 50 samples + unit tests (100% parity, CI-tested, no API key needed) |
 
 See [`samples/`](samples/README.md) for setup instructions and all source code, and [`agent-driven-design/reference/`](agent-driven-design/reference/README.md) for the complete end-to-end Fraud Detection reference application (v1 → v2 → v3 with evals and tracing).
 

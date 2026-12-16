@@ -21,8 +21,8 @@ samples/
     src/AgentPatterns/<category>/
     tests/AgentPatterns.Tests/<category>/
     AgentPatterns.sln
-  rust/                 # 29 Rust samples (tokio + serde, no API key needed)
-  go/                   # 29 Go samples (stdlib only, no API key needed)
+  rust/                 # 50 Rust samples (100% parity, tokio + serde, no API key needed)
+  go/                   # 50 Go samples + tests (100% parity, stdlib only, no API key needed)
 ```
 
 ## Python

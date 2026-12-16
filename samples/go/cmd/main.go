@@ -1,12 +1,14 @@
 package main
 
 import (
-	"aip-samples/coordination"
+	"aip-samples/cognitive"
 	"aip-samples/context"
+	"aip-samples/coordination"
 	"aip-samples/discovery"
 	"aip-samples/evaluation"
 	"aip-samples/implementation"
 	"aip-samples/messaging"
+	"aip-samples/operations"
 	"aip-samples/resilience"
 	"aip-samples/routing"
 	"aip-samples/security"
@@ -43,6 +45,10 @@ func main() {
 	sep()
 	context.RunToolProvider()
 	sep()
+	context.RunContextCompaction()
+	sep()
+	context.RunProgressiveSkillDisclosure()
+	sep()
 
 	// Routing
 	routing.RunContentBasedRouter()
@@ -69,6 +75,8 @@ func main() {
 	sep()
 	coordination.RunMagentic()
 	sep()
+	coordination.RunAgentAsATool()
+	sep()
 
 	// Resilience
 	resilience.RunCircuitBreaker()
@@ -81,6 +89,10 @@ func main() {
 	// Implementation
 	implementation.RunIdempotentAgent()
 	sep()
+	implementation.RunExceptionHandlerChain()
+	sep()
+	implementation.RunInterceptorPipeline()
+	sep()
 
 	// Security
 	security.RunLeastPrivilegeToolScope()
@@ -89,6 +101,14 @@ func main() {
 	sep()
 	security.RunPromptFirewall()
 	sep()
+	security.RunDelegatedIdentity()
+	sep()
+	security.RunExecutionSandbox()
+	sep()
+	security.RunCryptographicAttestation()
+	sep()
+	security.RunLayeredGuardrails()
+	sep()
 
 	// Evaluation
 	evaluation.RunLLMAsJudge()
@@ -96,4 +116,32 @@ func main() {
 	evaluation.RunEnsembleJudge()
 	sep()
 	evaluation.RunReflectionLoop()
+	sep()
+	evaluation.RunTrajectoryRedTeamEval()
+	sep()
+
+	// Cognitive
+	cognitive.RunPlanning()
+	sep()
+	cognitive.RunReasoningTechniques()
+	sep()
+	cognitive.RunLearningAdaptation()
+	sep()
+	cognitive.RunExplorationDiscovery()
+	sep()
+
+	// Operations & Governance
+	operations.RunHumanInTheLoop()
+	sep()
+	operations.RunResourceAwareOptimization()
+	sep()
+	operations.RunGoalSettingMonitoring()
+	sep()
+	operations.RunPrioritization()
+	sep()
+	operations.RunAIGateway()
+	sep()
+	operations.RunPolicyAsCodeGovernance()
+	sep()
+	operations.RunDeclarativeGenerativeUI()
 }

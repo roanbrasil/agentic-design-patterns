@@ -1,7 +1,7 @@
 // Pattern: Trust Boundary
 // Messages crossing trust tiers must pass validation; violations are blocked.
 
-#[derive(Debug, Clone, PartialEq, PartialOrd)]
+#[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
 enum TrustTier { Untrusted = 0, Gateway = 1, Trusted = 2 }
 
 fn validate_crossing(from: &TrustTier, to: &TrustTier) -> bool {

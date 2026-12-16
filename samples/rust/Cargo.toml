@@ -124,3 +124,87 @@ path = "examples/evaluation_ensemble_judge.rs"
 [[example]]
 name = "evaluation_reflection_loop"
 path = "examples/evaluation_reflection_loop.rs"
+
+[[example]]
+name = "implementation_exception_handler_chain"
+path = "examples/implementation_exception_handler_chain.rs"
+
+[[example]]
+name = "implementation_interceptor_pipeline"
+path = "examples/implementation_interceptor_pipeline.rs"
+
+[[example]]
+name = "context_context_compaction"
+path = "examples/context_context_compaction.rs"
+
+[[example]]
+name = "context_progressive_skill_disclosure"
+path = "examples/context_progressive_skill_disclosure.rs"
+
+[[example]]
+name = "coordination_agent_as_a_tool"
+path = "examples/coordination_agent_as_a_tool.rs"
+
+[[example]]
+name = "evaluation_trajectory_redteam_eval"
+path = "examples/evaluation_trajectory_redteam_eval.rs"
+
+[[example]]
+name = "security_delegated_identity"
+path = "examples/security_delegated_identity.rs"
+
+[[example]]
+name = "security_execution_sandbox"
+path = "examples/security_execution_sandbox.rs"
+
+[[example]]
+name = "security_cryptographic_attestation"
+path = "examples/security_cryptographic_attestation.rs"
+
+[[example]]
+name = "security_layered_guardrails"
+path = "examples/security_layered_guardrails.rs"
+
+[[example]]
+name = "cognitive_planning"
+path = "examples/cognitive_planning.rs"
+
+[[example]]
+name = "cognitive_reasoning_techniques"
+path = "examples/cognitive_reasoning_techniques.rs"
+
+[[example]]
+name = "cognitive_learning_adaptation"
+path = "examples/cognitive_learning_adaptation.rs"
+
+[[example]]
+name = "cognitive_exploration_discovery"
+path = "examples/cognitive_exploration_discovery.rs"
+
+[[example]]
+name = "operations_human_in_the_loop"
+path = "examples/operations_human_in_the_loop.rs"
+
+[[example]]
+name = "operations_resource_aware_optimization"
+path = "examples/operations_resource_aware_optimization.rs"
+
+[[example]]
+name = "operations_goal_setting_monitoring"
+path = "examples/operations_goal_setting_monitoring.rs"
+
+[[example]]
+name = "operations_prioritization"
+path = "examples/operations_prioritization.rs"
+
+[[example]]
+name = "operations_ai_gateway"
+path = "examples/operations_ai_gateway.rs"
+
+[[example]]
+name = "operations_policy_as_code_governance"
+path = "examples/operations_policy_as_code_governance.rs"
+
+[[example]]
+name = "operations_declarative_generative_ui"
+path = "examples/operations_declarative_generative_ui.rs"

@@ -8,7 +8,7 @@ on:
 
 jobs:
   python-tests:
-    name: Python Pattern Tests
+    name: Python Pattern Tests (50 patterns)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,17 +23,29 @@ jobs:
         working-directory: samples/python
         run: python -m pytest tests/ -v
 
-  go-build:
-    name: Go Samples Build
+  go-build-and-test:
+    name: Go Samples Build & Test (50 patterns)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version: "1.22"
-      - name: Build all Go pattern packages
+      - name: Build & test all Go pattern packages
         working-directory: samples/go
-        run: go build ./...
+        run: |
+          go build ./...
+          go test -v ./...
+
+  rust-check:
+    name: Rust Samples Check (50 patterns)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check all 50 Rust pattern examples
+        working-directory: samples/rust
+        run: cargo check --examples
 
   docs-integrity:
     name: Docs & Image Links Check
@@ -53,6 +65,8 @@ jobs:
               with open(path, 'r', encoding='utf-8') as f:
                   txt = f.read()
               for img in re.findall(r'!\[[^\]]*\]\(([^)]+\.(?:png|svg|jpg|webp))\)', txt):
+                  if img.startswith(('http://', 'https://')):
+                      continue
                   resolved = os.path.normpath(os.path.join(os.path.dirname(path), img))
                   if not os.path.exists(resolved):
                       broken.append((path, img))

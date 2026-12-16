@@ -7,7 +7,7 @@ struct Checkpoint {
     state: String,
 }
 
-fn load_checkpoint(store: &HashMap<&str, Checkpoint>) -> Option<&Checkpoint> {
+fn load_checkpoint<'a>(store: &'a HashMap<&str, Checkpoint>) -> Option<&'a Checkpoint> {
     store.get("main")
 }
 

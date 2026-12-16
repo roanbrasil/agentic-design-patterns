@@ -1,0 +1,131 @@
+site_name: Agentic Design Patterns
+site_description: A unified catalog of 50 framework-agnostic agentic design patterns, methodology (ADD), AgenticOps, Zero Trust security, and runnable code in 6 languages.
+site_url: https://roanbrasil.github.io/agentic-design-patterns/
+repo_url: https://github.com/roanbrasil/agentic-design-patterns
+repo_name: roanbrasil/agentic-design-patterns
+docs_dir: site_docs
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: orange
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      accent: orange
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+
+nav:
+  - Home: index.md
+  - Architecture & Guides:
+      - How to Design (Simple → Advanced): patterns/ARCHITECTURE-DESIGN-GUIDE.md
+      - RAG, GraphRAG & Chunking: patterns/RAG-AND-CONTEXT-GUIDE.md
+      - AgenticOps Production Guide: patterns/AGENTICOPS-GUIDE.md
+      - Production Playbook (SLM, FinOps, ROI): patterns/PRODUCTION-PLAYBOOK.md
+      - Zero Trust & BICO Security: patterns/ZERO-TRUST-SECURITY-GUIDE.md
+      - AI Threat Modeling: patterns/AI-THREAT-MODELING-GUIDE.md
+      - ISO / NIST / EU AI Act Crosswalk: patterns/GOVERNANCE-STANDARDS.md
+      - MAST + OWASP 2026 Failure Map: patterns/FAILURE-MAP.md
+      - Forces (F1–F16): patterns/FORCES.md
+      - Transport Layer Guide: patterns/TRANSPORT.md
+      - Landscape Comparison: COMPARISON.md
+  - Patterns (50):
+      - Integration Index (39): patterns/integration/README.md
+      - Cognitive & Reasoning (4):
+          - Planning: patterns/cognitive/planning.md
+          - Reasoning Techniques: patterns/cognitive/reasoning-techniques.md
+          - Learning & Adaptation: patterns/cognitive/learning-adaptation.md
+          - Exploration & Discovery: patterns/cognitive/exploration-discovery.md
+      - Operations & Governance (7):
+          - AI Gateway: patterns/operations/ai-gateway.md
+          - Policy-as-Code & Audit Provenance: patterns/operations/policy-as-code-governance.md
+          - Human-in-the-Loop (HITL): patterns/operations/human-in-the-loop.md
+          - Declarative Generative UI (A2UI/AG-UI): patterns/operations/declarative-generative-ui.md
+          - Resource-Aware Optimization: patterns/operations/resource-aware-optimization.md
+          - Goal Setting & Monitoring: patterns/operations/goal-setting-monitoring.md
+          - Prioritization: patterns/operations/prioritization.md
+      - Security & Cryptography (7):
+          - Prompt Firewall: patterns/integration/security/prompt-firewall.md
+          - Trust Boundary: patterns/integration/security/trust-boundary.md
+          - Least-Privilege Tool Scope: patterns/integration/security/least-privilege-tool-scope.md
+          - Delegated Agent Identity (OBO): patterns/integration/security/delegated-identity.md
+          - Execution Sandbox: patterns/integration/security/execution-sandbox.md
+          - Cryptographic Attestation & Signed Messages: patterns/integration/security/cryptographic-attestation.md
+          - Layered Guardrails: patterns/integration/security/layered-guardrails.md
+      - Context & Skills (4):
+          - Context Injection: patterns/integration/context/context-injection.md
+          - Tool Provider: patterns/integration/context/tool-provider.md
+          - Context Compaction & Handoff Filter: patterns/integration/context/context-compaction.md
+          - Progressive Skill & Tool Disclosure: patterns/integration/context/progressive-skill-disclosure.md
+      - Coordination (9):
+          - Orchestrator (Conductor): patterns/integration/coordination/orchestrator.md
+          - Choreography: patterns/integration/coordination/choreography.md
+          - Supervised Delegation: patterns/integration/coordination/supervised-delegation.md
+          - Peer-to-Peer Delegation: patterns/integration/coordination/peer-to-peer-delegation.md
+          - Group Chat: patterns/integration/coordination/group-chat.md
+          - Magentic Orchestration: patterns/integration/coordination/magentic.md
+          - Mediator: patterns/integration/coordination/mediator.md
+          - Saga / Compensating Action: patterns/integration/coordination/saga.md
+          - Agent-as-a-Tool: patterns/integration/coordination/agent-as-a-tool.md
+      - Evaluation & Evals (4):
+          - LLM-as-Judge: patterns/integration/evaluation/llm-as-judge.md
+          - Ensemble Judge: patterns/integration/evaluation/ensemble-judge.md
+          - Reflection Loop: patterns/integration/evaluation/reflection-loop.md
+          - Trajectory & Red-Team Eval Gate: patterns/integration/evaluation/trajectory-redteam-eval.md
+      - Messaging, Discovery, Routing, Resilience & Impl:
+          - Direct Message: patterns/integration/messaging/direct-message.md
+          - Broadcast Message: patterns/integration/messaging/broadcast-message.md
+          - Blackboard: patterns/integration/messaging/blackboard.md
+          - Agent Card Registry: patterns/integration/discovery/agent-card-registry.md
+          - Agent Proxy: patterns/integration/discovery/agent-proxy.md
+          - Broker: patterns/integration/discovery/broker.md
+          - Content-Based Router: patterns/integration/routing/content-based-router.md
+          - Pipeline: patterns/integration/routing/pipeline.md
+          - Scatter-Gather: patterns/integration/routing/scatter-gather.md
+          - Circuit Breaker: patterns/integration/resilience/circuit-breaker.md
+          - Dead Letter Agent: patterns/integration/resilience/dead-letter-agent.md
+          - Checkpoint & Resume: patterns/integration/resilience/checkpoint-resume.md
+          - Idempotent Agent: patterns/integration/implementation/idempotent-agent.md
+          - Exception Handler Chain: patterns/integration/implementation/exception-handler-chain.md
+          - Interceptor / Middleware Pipeline: patterns/integration/implementation/interceptor-pipeline.md
+  - Methodology (ADD):
+      - Overview: agent-driven-design/README.md
+      - Foundations: agent-driven-design/core/docs/01-foundations.md
+      - Boundaries: agent-driven-design/core/docs/02-boundaries.md
+      - Decomposition: agent-driven-design/core/docs/03-decomposition.md
+      - Topology: agent-driven-design/core/docs/04-topology.md
+      - Harness Patterns: agent-driven-design/core/docs/05-harness-patterns.md
+      - HDD vs. LLMDD: agent-driven-design/guides/hdd-vs-ldd.md
+      - Loop vs. Harness: agent-driven-design/guides/loop-vs-harness.md
+      - Human-on-the-Loop: agent-driven-design/guides/human-on-the-loop.md
+      - Reference System (Fraud Agent): agent-driven-design/reference/README.md
+  - Diagram Gallery: gallery.md

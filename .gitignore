@@ -20,7 +20,9 @@ samples/java/target/
 *.pyc
 
 # TypeScript build
-samples/typescript/node_modules/
+samples/typescript/site/
+site_docs/
+node_modules/
 samples/typescript/dist/
 
 # C# build
