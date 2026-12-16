@@ -94,6 +94,22 @@ Both MCP and A2A co-exist under the Linux Foundation's Agentic AI Foundation (AA
 
 ![The Agentic Protocol Stack (2026) — MCP downward to tools/MCP Apps, A2A horizontally to peer agents, AG-UI and A2UI upward to user interfaces, and UCP/AP2 to commerce and payments](img/protocol-stack-2026.png)
 
+### Linux Foundation AAIF Open Stack Recommendations
+
+The [**Agentic AI Foundation (AAIF)**](https://aaif.io) (Linux Foundation, founded Dec 2025 by AWS, Anthropic, Block, Bloomberg, Cloudflare, Google, Microsoft, and OpenAI) governs the vendor-neutral "Internet of Agents" stack. Every AAIF project maps directly to patterns in this catalog:
+
+| AAIF Project | Role in the Open Stack | Corresponding Patterns in This Catalog |
+|---|---|---|
+| **MCP** | Vertical Agent ⇄ Tools & Data (+ MCP Apps) | [Tool Provider](patterns/integration/context/tool-provider.md), [Context Injection](patterns/integration/context/context-injection.md) |
+| **A2A** | Horizontal Agent ⇄ Agent discovery & delegation | [Agent Card Registry](patterns/integration/discovery/agent-card-registry.md), [Peer-to-Peer Delegation](patterns/integration/coordination/peer-to-peer-delegation.md) |
+| **AGENTS.md** | Standardized repo-level instructions ("README for agents") | [`AGENTS.md`](AGENTS.md), [Progressive Skill & Tool Disclosure](patterns/integration/context/progressive-skill-disclosure.md) |
+| **Agent Skills (`SKILL.md`)** | Portable progressive-disclosure skills (`description` ≤ 1024 chars + `scripts/`) | [Progressive Skill & Tool Disclosure](patterns/integration/context/progressive-skill-disclosure.md) |
+| **agentgateway / Agent Router** | Envoy-based open AI Gateway & multi-provider routing | [AI Gateway](patterns/operations/ai-gateway.md), [Resource-Aware Optimization](patterns/operations/resource-aware-optimization.md) |
+| **Open Responses** | Vendor-neutral LLM response API format | [AI Gateway](patterns/operations/ai-gateway.md) (prevents provider lock-in) |
+| **OpenSandbox** | Neutral isolated execution environment for agent code & tools | [Execution Sandbox](patterns/integration/security/execution-sandbox.md) |
+| **OpenEnv** | Standardized agent training & evaluation environments | [Trajectory & Red-Team Eval Gate](patterns/integration/evaluation/trajectory-redteam-eval.md) |
+| **goose** | Local-first open-source modular agent runtime | [Agent-Driven Design (ADD)](agent-driven-design/README.md) Harness architecture |
+
 ![Complementary Axis — A2A horizontal, MCP vertical](img/complementary-axis.png)
 
 > **Security Note:** Combining A2A and MCP introduces compounded risks — confusion, downgrade, and relay-abuse attacks arise because the two protocols operate under different trust assumptions. See [Security Patterns](#-security-patterns). (arXiv:2505.03864, arXiv:2602.11327)

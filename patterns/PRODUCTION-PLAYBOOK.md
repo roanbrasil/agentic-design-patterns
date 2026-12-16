@@ -70,11 +70,12 @@ Trustworthiness is an **architectural property of the Harness**, not a promise i
 
 Frameworks and model leaders rotate every 6 months. Keep your architecture portable across all five layers:
 
-| Architectural Layer | Lock-In Trap | Portable Open Standard / Pattern |
+| Architectural Layer | Lock-In Trap | Portable Open Standard / AAIF Project |
 |---|---|---|
-| **Model Inference** | Hard-coded vendor SDK calls & proprietary tool formats | [AI Gateway](operations/ai-gateway.md) with normalized OpenAI-compatible/multi-provider routing |
-| **Tools & Data** | Framework-specific plugin wrappers | **MCP** ([Tool Provider](integration/context/tool-provider.md), [Context Injection](integration/context/context-injection.md)) |
-| **Inter-Agent Handoffs** | Proprietary multi-agent graph runtime | **A2A** ([Agent Card Registry](integration/discovery/agent-card-registry.md)) + event brokers (Kafka / Iggy / [Chaski](https://github.com/roanbrasil/chaski)) |
+| **Model Inference** | Hard-coded vendor SDK calls & proprietary response schemas | [AI Gateway](operations/ai-gateway.md) (**AAIF `agentgateway` / `Agent Router`**) + **AAIF `Open Responses`** |
+| **Tools, Skills & Repo Context** | Framework-specific plugin wrappers & ad-hoc system prompts | **AAIF `MCP`**, **AAIF `Agent Skills` (`SKILL.md`)**, **AAIF `AGENTS.md`** ([Tool Provider](integration/context/tool-provider.md), [Progressive Skill Disclosure](integration/context/progressive-skill-disclosure.md)) |
+| **Inter-Agent Handoffs** | Proprietary multi-agent graph runtime | **AAIF `A2A`** ([Agent Card Registry](integration/discovery/agent-card-registry.md)) + event brokers (Kafka / Iggy / [Chaski](https://github.com/roanbrasil/chaski)) |
+| **Sandbox & Evaluation** | Proprietary cloud-only code runners & closed eval harnesses | **AAIF `OpenSandbox`** ([Execution Sandbox](integration/security/execution-sandbox.md)) + **AAIF `OpenEnv`** ([Trajectory & Red-Team Eval Gate](integration/evaluation/trajectory-redteam-eval.md)) |
 | **User Interface** | Framework-locked chat components | **AG-UI** + **A2UI** ([Declarative Generative UI](operations/declarative-generative-ui.md)) |
 | **Observability & Policy** | Vendor-proprietary tracing & hardcoded auth | **OpenTelemetry GenAI (`gen_ai.*`)** + **OPA / Cedar** + **OAuth 2.0 (RFC 8693) / SPIFFE** |
 
