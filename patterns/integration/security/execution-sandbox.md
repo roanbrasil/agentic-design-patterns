@@ -95,6 +95,7 @@ class SandboxLimits:
 
 ## Known Uses
 
+- **[Sandbox Coding Agent Lab](https://github.com/roanbrasil/sandbox-coding-agent-lab)** — hands-on isolation lab demonstrating coding-agent sandboxing with `bubblewrap` and Docker Compose.
 - **E2B / Modal / Daytona / Fly Machines** — Firecracker microVM and container sandboxes purpose-built for AI agent code execution.
 - **OpenAI Code Interpreter / Anthropic Code Execution** — ephemeral, network-isolated sandboxes with strict memory and timeout caps.
 - **Claude Code / Cursor / GitHub Copilot Workspace** — OS-level / container sandboxing for agentic terminal commands.

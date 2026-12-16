@@ -110,6 +110,8 @@ class AIGateway:
 
 ## Known Uses
 
+- **[AI Security Shield (AISecS)](https://github.com/roanbrasil/ai-security-shield)** — defense-in-depth AI Gateway with runtime firewall, execution-bound agent authorization, and tamper-evident audit ledger.
+- **[Chaski](https://github.com/roanbrasil/chaski)** — open-source Rust event broker for AI agents bundling a built-in AI Gateway, durable event log, schema registry, and native A2A & MCP gateways.
 - **LiteLLM Proxy** — open-source multi-provider AI gateway with virtual keys, spend tracking, fallbacks, and OpenTelemetry export.
 - **Envoy AI Gateway / Kong AI Gateway / Cloudflare AI Gateway** — infrastructure-grade gateways bringing rate limiting, caching, and semantic routing to LLM traffic.
 - **Portkey / Helicone / Bifrost** — managed and open-source AI gateways combining observability, guardrails, and automatic provider failover.

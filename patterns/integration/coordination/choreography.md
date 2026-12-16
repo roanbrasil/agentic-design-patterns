@@ -133,6 +133,8 @@ Note: choreography *introduces* FM-2.3 (task derailment) and FM-1.5 (unclear ter
 
 ## Known Uses
 
+- **[Chaski](https://github.com/roanbrasil/chaski)** — open-source Rust event broker built specifically for event-driven AI agents (durable event log, schema registry, agent routing, and native A2A & MCP gateways).
+- **[AI Orchestrator Choreography](https://github.com/roanbrasil/ai-orchestrator-choreography)** — reference event-driven multi-agent orchestrator combining Choreography, Scatter-Gather, LLM-as-Judge, Circuit Breaker, and Dead Letter Agent.
 - **Kafka-backed agentic pipelines** — each agent is a consumer group on one topic and a producer on another; no coordinator needed
 - **CrewAI event-driven flows** — task completion events trigger subscribed crew members without a central manager
 - **Microservices-style agent sagas** — agents implement compensating transactions by subscribing to failure events

@@ -104,6 +104,7 @@ class DelegatedToken:
 
 ## Known Uses
 
+- **[AI Security Shield (AISecS)](https://github.com/roanbrasil/ai-security-shield)** — execution-bound agent authorization binding end-user identity and runtime scopes across tool invocations.
 - **OAuth 2.0 Token Exchange (RFC 8693)** — standard `sub` + `act` claim structure used for On-Behalf-Of delegation in Entra ID, Okta, Auth0, and Keycloak.
 - **MCP Authorization Specification (2025)** — OAuth 2.1 scoped authorization for MCP servers.
 - **Google A2A + Enterprise IAM** — propagating end-user identity across horizontal agent handoffs instead of shared service accounts.

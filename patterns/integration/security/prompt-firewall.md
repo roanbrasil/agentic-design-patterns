@@ -136,6 +136,7 @@ Beyond MAST, this is the primary defense against **Prompt Infection** (arXiv:241
 
 ## Known Uses
 
+- **[AI Security Shield (AISecS)](https://github.com/roanbrasil/ai-security-shield)** — defense-in-depth runtime firewall and AI Gateway screening LLM & agentic tool traffic.
 - **Invariant Labs Guardrails** — analyzes agent actions and tool call inputs for security violations including prompt injection patterns
 - **NeMo Guardrails (NVIDIA)** — provides configurable input/output rails that can detect and block injection attempts
 - **LlamaGuard** — Meta's content safety classifier fine-tuned to detect harmful content and instruction injections in agent pipelines

@@ -19,6 +19,7 @@ The patterns in this catalog are transport-agnostic by design — they describe 
 | **NATS / JetStream** | TCP | pub/sub | JetStream replay | JetStream | broadcast, ephemeral agent events |
 | **Apache Kafka** | TCP | pub/sub | yes (offsets) | yes (log) | high-throughput pipelines, audit trails |
 | **Apache Iggy** | TCP / HTTP / QUIC | pub/sub | yes | yes (log) | low-latency streaming, QUIC-native |
+| **[Chaski](https://github.com/roanbrasil/chaski)** | Rust broker · A2A / MCP / HTTP | pub/sub + agent routing | yes (durable log) | yes (log + schema registry) | event-driven agentic AI, built-in AI Gateway + A2A & MCP gateways |
 | **RabbitMQ (AMQP)** | TCP | pub/sub + routing | no | optional | routed delivery, dead-letter queues |
 | **Redis Streams** | TCP | pub/sub | yes (XREAD) | yes (in-memory) | lightweight pipelines, fast fanout |
 

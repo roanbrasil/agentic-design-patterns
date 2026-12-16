@@ -972,6 +972,21 @@ See [`samples/`](samples/README.md) for setup instructions and all source code, 
 
 ---
 
+## Reference Ecosystem & Companion Projects
+
+Open-source reference implementations that put these **Agentic Architectural Patterns**, **Event-Driven Agentic AI Patterns**, and **Defense-in-Depth Security Patterns** into production-grade code:
+
+| Project | Focus | Key Patterns Implemented |
+|---|---|---|
+| [**Chaski**](https://github.com/roanbrasil/chaski) *(Rust)* | Open-source **event broker built for AI agents** — durable event log, schema registry, agent routing, AI Gateway, Web Console, and native A2A & MCP gateways | Choreography, Broker, Broadcast Message, AI Gateway, Dead Letter Agent, Checkpoint & Resume |
+| [**AI Security Shield (AISecS)**](https://github.com/roanbrasil/ai-security-shield) | **Defense-in-depth AI Gateway**, runtime firewall, execution-bound agent authorization, and tamper-evident audit ledger | AI Gateway, Prompt Firewall, Trust Boundary, Policy-as-Code & Audit Provenance, Delegated Agent Identity (OBO) |
+| [**Semantic Kernel RS**](https://github.com/roanbrasil/semantic-kernel-rs) *(Rust + PyO3/JNI)* | Modular Rust runtime inspired by Microsoft Semantic Kernel with MCP client, SSE streaming, and multi-agent orchestration | Tool Provider, Agent-as-a-Tool, Interceptor Pipeline, Orchestrator |
+| [**AML Triage Agent**](https://github.com/roanbrasil/aml-triage-agent) | Money-laundering alert triage agent through a gateway: tool registry, call budget, human-only actions, immutable audit event per call, and isolated ground-truth vault | AI Gateway, Human-in-the-Loop (HITL), Policy-as-Code & Audit Provenance, Resource-Aware Optimization, Prioritization |
+| [**Sandbox Coding Agent Lab**](https://github.com/roanbrasil/sandbox-coding-agent-lab) | Hands-on isolation lab for coding agents using `bubblewrap` and Docker Compose | Execution Sandbox, Least-Privilege Tool Scope, Trust Boundary |
+| [**AI Orchestrator Choreography**](https://github.com/roanbrasil/ai-orchestrator-choreography) | Event-driven multi-agent orchestrator built with FastAPI + Qdrant + Ollama | Choreography, Scatter-Gather, LLM-as-Judge, Circuit Breaker, Dead Letter Agent |
+
+---
+
 ## Related Resources
 
 ### Protocols

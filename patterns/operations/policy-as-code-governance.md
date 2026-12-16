@@ -111,6 +111,8 @@ class ActionContext:
 
 ## Known Uses
 
+- **[AI Security Shield (AISecS)](https://github.com/roanbrasil/ai-security-shield)** — execution-bound agent authorization and tamper-evident audit ledger for LLM & agentic systems.
+- **[AML Triage Agent](https://github.com/roanbrasil/aml-triage-agent)** — money-laundering alert triage agent enforcing tool registry, call budgets, human-only actions, and one immutable audit event per tool call.
 - **Open Policy Agent (OPA / Rego)** & **AWS Cedar** — widely adopted deterministic policy engines for authorizing agent tool calls outside the LLM.
 - **EU AI Act (Articles 12 & 14)** & **NIST AI RMF** — require automatic event logging, traceability, and enforceable human oversight for high-risk AI systems.
 - **Enterprise Banking & Healthcare Agents** — hash-chained audit ledgers recording every agent tool invocation, policy version, and human sign-off.

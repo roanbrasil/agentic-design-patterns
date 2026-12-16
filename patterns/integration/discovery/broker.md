@@ -59,6 +59,7 @@ Per [FAILURE-MAP.md](../../FAILURE-MAP.md):
 - **FM-2.3 Task derailment** ◐ — capability-matched routing reduces the chance a task reaches an incompatible provider that would mishandle it.
 
 ## Known Uses
+- **[Chaski](https://github.com/roanbrasil/chaski)** — purpose-built Rust event & agent broker with durable event log, schema registry, capability routing, AI Gateway, and native A2A & MCP gateways.
 - **MCP broker pattern** — the MCP specification describes broker-like selection of tool providers when multiple servers offer overlapping capabilities.
 - **LangChain tool selection** — the agent/LLM selects among multiple registered tools based on capability descriptions (an LLM-driven broker).
 - **Buschmann POSA1 Broker** — the classical object-oriented Broker pattern for distributed components; the agent catalog adapts it to capability-based LLM agent routing.

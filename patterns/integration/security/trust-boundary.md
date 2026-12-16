@@ -63,6 +63,7 @@ Beyond MAST, this pattern is the primary defense against **Agent-in-the-Middle (
 
 ## Known Uses
 
+- **[AI Security Shield (AISecS)](https://github.com/roanbrasil/ai-security-shield)** — enforces defense-in-depth trust boundaries with runtime firewalling, execution-bound authorization, and audit logging.
 - A2A authentication via Agent Cards (bearer/OAuth schemes in the Agent Card `authentication` block).
 - Enterprise agent-mesh security architectures.
 - Gateway/zone segmentation in production agent deployments.
