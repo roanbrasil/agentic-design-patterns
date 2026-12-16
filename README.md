@@ -22,6 +22,7 @@ agentic-design-patterns/
 │   ├── ARCHITECTURE-DESIGN-GUIDE.md # Step-by-step guide: Level 1 (Simple) → Level 2 (Medium) → Level 3 (Advanced Multi-Agent) from requirements
 │   ├── RAG-AND-CONTEXT-GUIDE.md     # Vector RAG vs Hybrid RAG vs GraphRAG vs Context Injection + Chunking Strategies
 │   ├── AGENTICOPS-GUIDE.md          # AgenticOps lifecycle: immutable release bundles, CI eval gates, FinOps, SLOs, kill-switches & replay
+│   ├── PRODUCTION-PLAYBOOK.md       # SLM vs Frontier, Orchestration Tax, AI FinOps, Specs as Leverage, Scaling without Lock-In, ROI & Readiness
 │   ├── FORCES.md                    # Shared vocabulary of 16 design tensions (F1–F16)
 │   ├── FAILURE-MAP.md               # 14 empirical MAST failure modes + OWASP Agentic Top 10 (2026) mapped to mitigating patterns
 │   ├── GOVERNANCE-STANDARDS.md      # ISO/IEC 42001, 23894, 27001, 42005, NIST AI RMF, EU AI Act, MITRE ATLAS & SOC 2 crosswalk
@@ -981,6 +982,7 @@ See [`samples/`](samples/README.md) for setup instructions and all source code, 
 | [`patterns/ARCHITECTURE-DESIGN-GUIDE.md`](patterns/ARCHITECTURE-DESIGN-GUIDE.md) | **How to design an agentic architecture from requirements** — Level 1 (Simple) → Level 2 (Medium) → Level 3 (Advanced) with benefits, drawbacks & samples |
 | [`patterns/RAG-AND-CONTEXT-GUIDE.md`](patterns/RAG-AND-CONTEXT-GUIDE.md) | **RAG, GraphRAG, Chunking & Context Injection Guide** — when to use direct injection vs. Vector/Hybrid RAG vs. GraphRAG + chunking strategies |
 | [`patterns/AGENTICOPS-GUIDE.md`](patterns/AGENTICOPS-GUIDE.md) | **AgenticOps Production Guide** — MLOps → LLMOps → AgenticOps, 6 operational pillars, SLOs, FinOps cost-per-task, kill-switches & incident replay |
+| [`patterns/PRODUCTION-PLAYBOOK.md`](patterns/PRODUCTION-PLAYBOOK.md) | **Production Engineering Playbook** — SLM vs. Frontier models, Orchestration Tax, AI FinOps, Specs as Leverage, Scaling without Lock-In, ROI & Agentic Readiness |
 | [`patterns/FORCES.md`](patterns/FORCES.md) | Shared vocabulary of **16 design tensions (F1–F16)** referenced by all patterns |
 | [`patterns/FAILURE-MAP.md`](patterns/FAILURE-MAP.md) | **14 MAST failure modes** + **OWASP Agentic Top 10 (2026)** mapped to mitigating patterns — the catalog's empirical differentiator |
 | [`patterns/GOVERNANCE-STANDARDS.md`](patterns/GOVERNANCE-STANDARDS.md) | Engineering crosswalk mapping **ISO/IEC 42001, 23894, 27001, 42005**, **NIST AI RMF**, **EU AI Act**, **MITRE ATLAS**, and **SOC 2** to executable Harness patterns |

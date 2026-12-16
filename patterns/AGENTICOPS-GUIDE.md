@@ -89,6 +89,7 @@ Every production agent system needs an explicit **Incident Runbook**:
 ## See Also
 
 - [`ARCHITECTURE-DESIGN-GUIDE.md`](ARCHITECTURE-DESIGN-GUIDE.md) — Level 1 → Level 2 → Level 3 progression
+- [`PRODUCTION-PLAYBOOK.md`](PRODUCTION-PLAYBOOK.md) — SLM vs. Frontier, Orchestration Tax, AI FinOps, Scaling without Lock-In, ROI & Agentic Readiness
 - [`GOVERNANCE-STANDARDS.md`](GOVERNANCE-STANDARDS.md) — ISO 42001, 27001, NIST AI RMF, EU AI Act & SOC 2 crosswalk
 - [`FAILURE-MAP.md`](FAILURE-MAP.md) — MAST (14) + OWASP Agentic Top 10 (2026)
 - [`agent-driven-design/guides/hdd-vs-ldd.md`](../agent-driven-design/guides/hdd-vs-ldd.md) — Harness-Driven vs. LLM-Driven improvement loop
