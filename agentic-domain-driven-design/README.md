@@ -3,6 +3,7 @@
 **Choose a path**
 
 - Designing an agent? Start with [strategic design](strategic-design.md), [event storming](event-storming.md) and the [workshop workbook](workbook.md).
+- Integrating a runtime? Try the [executable harness](harness.md) and compare [framework adapters](frameworks.md).
 - Building a service? Read [typed contracts](contracts.md), [autonomy](autonomy.md), [memory boundaries](memory.md) and [recovery](recovery.md).
 - Testing a change? Try the [refund walkthrough](refunds.md), [SQLite reservation lab](inventory-lab.md) and [autonomy replay lab](evaluation-lab.md).
 

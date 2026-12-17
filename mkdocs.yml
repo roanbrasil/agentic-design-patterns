@@ -124,6 +124,8 @@ nav:
       - Workshop workbook: agentic-domain-driven-design/workbook.md
       - Commands and contracts: agentic-domain-driven-design/contracts.md
       - Autonomy and delegation: agentic-domain-driven-design/autonomy.md
+      - Agent harness: agentic-domain-driven-design/harness.md
+      - Framework adapters: agentic-domain-driven-design/frameworks.md
       - Memory boundaries: agentic-domain-driven-design/memory.md
       - Refund architecture: agentic-domain-driven-design/refunds.md
       - Inventory lab: agentic-domain-driven-design/inventory-lab.md
