@@ -20,6 +20,7 @@ def main() -> None:
     shutil.copy2(ROOT / "README.md", DOCS / "index.md")
     shutil.copy2(ROOT / "COMPARISON.md", DOCS / "COMPARISON.md")
     shutil.copytree(ROOT / "patterns", DOCS / "patterns")
+    shutil.copytree(ROOT / "agentic-domain-driven-design", DOCS / "agentic-domain-driven-design")
     shutil.copytree(ROOT / "img", DOCS / "img")
     shutil.copytree(
         ROOT / "agent-driven-design",

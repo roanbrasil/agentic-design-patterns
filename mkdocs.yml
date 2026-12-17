@@ -117,6 +117,11 @@ nav:
           - Idempotent Agent: patterns/integration/implementation/idempotent-agent.md
           - Exception Handler Chain: patterns/integration/implementation/exception-handler-chain.md
           - Interceptor / Middleware Pipeline: patterns/integration/implementation/interceptor-pipeline.md
+  - Domain design (ADDD):
+      - Overview: agentic-domain-driven-design/README.md
+      - Event storming: agentic-domain-driven-design/event-storming.md
+      - Refund architecture: agentic-domain-driven-design/refunds.md
+      - Evaluation and operations: agentic-domain-driven-design/operations.md
   - Methodology (ADD):
       - Overview: agent-driven-design/README.md
       - Foundations: agent-driven-design/core/docs/01-foundations.md

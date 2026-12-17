@@ -1,5 +1,7 @@
 # Agent-Driven Design (ADD)
 
+See also [Agentic Domain-Driven Design](../agentic-domain-driven-design/README.md) for ownership, contracts and business invariants.
+
 A conceptual framework for designing systems where LLM-based agents are first-class architectural citizens — and a collection of runnable examples that show how the framework applies in practice.
 
 > **The central thesis:** every agent is composed of exactly two parts — a **Model** and a **Harness**. Getting their responsibilities right is the core design problem.

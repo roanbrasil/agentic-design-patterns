@@ -37,6 +37,7 @@ agentic-design-patterns/
 |---|---|---|
 | **Start Here (Architecture Guide)** | [`patterns/ARCHITECTURE-DESIGN-GUIDE.md`](patterns/ARCHITECTURE-DESIGN-GUIDE.md) · [`RAG-AND-CONTEXT-GUIDE.md`](patterns/RAG-AND-CONTEXT-GUIDE.md) | *How do I design an agentic system from requirements (Simple → Medium → Advanced)? Vector RAG vs. GraphRAG vs. Context Injection?* |
 | **Methodology (ADD)** | [`agent-driven-design/README.md`](agent-driven-design/README.md) | *What belongs in the Model vs. the Harness? Where are agent boundaries? When do you do HDD vs. LLMDD?* |
+| **Domain boundaries (ADDD)** | [Agentic Domain-Driven Design](agentic-domain-driven-design/README.md) | *Who owns each decision, and what can agents propose across contexts?* |
 | **Integration Patterns (39)** | [`patterns/integration/README.md`](patterns/integration/README.md) | *How do agents communicate, discover, route, coordinate, isolate, attest, guard, eval, and recover across MCP and A2A?* |
 | **Cognitive Patterns (4)** | [`patterns/cognitive/`](patterns/cognitive/planning.md) | *How do agents plan, allocate inference-time reasoning compute, learn from feedback, and explore open domains?* |
 | **Operational & Governance (7)** | [`patterns/operations/`](patterns/operations/ai-gateway.md) · [`AGENTICOPS-GUIDE.md`](patterns/AGENTICOPS-GUIDE.md) · [`GOVERNANCE-STANDARDS.md`](patterns/GOVERNANCE-STANDARDS.md) | *How do you operate and govern agents in production (AgenticOps, AI Gateways, Policy-as-Code, ISO 42001/27001, HITL, A2UI/AG-UI, FinOps)?* |
