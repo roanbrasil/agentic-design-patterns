@@ -4,6 +4,7 @@ import sqlite3
 
 import pytest
 
+from domain.harness import Turn
 from domain.inventory import Approval, Decision, Inventory, Policy, Principal, Reserve
 from domain.replay import compare, scenarios
 
@@ -86,3 +87,37 @@ def test_policy_replay():
     assert Policy().decide(Principal("acme", "observer"), replace(ORDER, units=1)) == Decision.DENY
     with pytest.raises(ValueError):
         Policy("v2", 15, 10)
+
+
+@pytest.mark.parametrize("raw", [
+    '{"sku":"blue","units":1,"tenant":"other"}',
+    '{"sku":"blue","units":4,"approval":true}',
+    '{"sku":"blue","units":1,"units":4}',
+    '{"sku":"blue","units":true}', '[]', '{', ' ' * 1025,
+])
+def test_harness_rejects_invalid_proposals(store, raw):
+    turn = Turn(CALLER, ORDER.request)
+    assert turn.invoke("reserve_stock", raw, inventory=store, policy=Policy(),
+                       now=10) == "invalid_arguments"
+    assert state(store) == (5, 0, 0)
+
+
+def test_harness_resume_rechecks_and_counts_attempts(store):
+    turn = Turn(CALLER, ORDER.request, 5)
+    args = dict(inventory=store, policy=Policy(), now=10)
+    raw = '{"sku":"blue","units":4}'
+    assert turn.invoke("admin", raw, **args) == "unknown_tool"
+    assert turn.invoke("reserve_stock", raw, **args) == "review_required"
+    assert turn.invoke("reserve_stock", raw, **dict(args, policy=Policy(suspended=True)),
+                       approval=REVIEW) == "denied"
+    assert turn.invoke("reserve_stock", raw, **args, approval=REVIEW) == "reserved"
+    assert turn.invoke("reserve_stock", raw, **args) == "replayed"
+    assert turn.invoke("reserve_stock", raw, **args) == "budget_exhausted"
+    assert state(store) == (1, 1, 1)
+
+
+def test_reviewed_policy_baseline():
+    expected = {"q-0": "deny", "q-1": "allow", "q-2": "allow", "q-3": "ask",
+                "q-4": "ask", "q-10": "ask", "q-11": "deny", "observer": "deny"}
+    assert {cmd.request: Policy().decide(who, cmd).value
+            for who, cmd in scenarios()} == expected
