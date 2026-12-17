@@ -1,5 +1,15 @@
 # Agentic Domain-Driven Design (ADDD)
 
+**Choose a path**
+
+- Designing an agent? Start with [strategic design](strategic-design.md), [event storming](event-storming.md) and the [workshop workbook](workbook.md).
+- Building a service? Read [typed contracts](contracts.md), [autonomy](autonomy.md), [memory boundaries](memory.md) and [recovery](recovery.md).
+- Testing a change? Try the [refund walkthrough](refunds.md), [SQLite reservation lab](inventory-lab.md) and [autonomy replay lab](evaluation-lab.md).
+
+All three examples run offline. The reservation and replay labs use deterministic commands to isolate the domain behavior from model quality.
+
+## The design question
+
 Who can promise a customer a refund? A support agent may understand the complaint. Payments owns the balance. Risk owns the assessment. The distinction matters when an agent reads a plausible instruction to issue money immediately.
 
 ADDD is a proposed extension to this repository's [Agent-Driven Design](../agent-driven-design/README.md) methodology. ADD divides work between model and harness. ADDD assigns the authority to make a business decision, defines the information that may cross a boundary and specifies how to verify the resulting state.

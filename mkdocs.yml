@@ -119,8 +119,16 @@ nav:
           - Interceptor / Middleware Pipeline: patterns/integration/implementation/interceptor-pipeline.md
   - Domain design (ADDD):
       - Overview: agentic-domain-driven-design/README.md
+      - Strategic design: agentic-domain-driven-design/strategic-design.md
       - Event storming: agentic-domain-driven-design/event-storming.md
+      - Workshop workbook: agentic-domain-driven-design/workbook.md
+      - Commands and contracts: agentic-domain-driven-design/contracts.md
+      - Autonomy and delegation: agentic-domain-driven-design/autonomy.md
+      - Memory boundaries: agentic-domain-driven-design/memory.md
       - Refund architecture: agentic-domain-driven-design/refunds.md
+      - Inventory lab: agentic-domain-driven-design/inventory-lab.md
+      - Policy replay lab: agentic-domain-driven-design/evaluation-lab.md
+      - Distributed recovery: agentic-domain-driven-design/recovery.md
       - Evaluation and operations: agentic-domain-driven-design/operations.md
   - Methodology (ADD):
       - Overview: agent-driven-design/README.md
