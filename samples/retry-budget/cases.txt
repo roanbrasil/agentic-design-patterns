@@ -1,0 +1,8 @@
+STT 3 1
+PTT 2 1
+TTT 0 1
+TTTS 2 3
+TST 3 2
+TPT 3 2
+TTS 2 3
+T 5 1

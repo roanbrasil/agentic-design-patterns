@@ -7,6 +7,27 @@ on:
     branches: [main]
 
 jobs:
+  retry-budget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm install --global typescript@5.9.3
+      - run: bash samples/retry-budget/verify.sh
+
   python-tests:
     name: Python Pattern Tests (50 patterns)
     runs-on: ubuntu-latest

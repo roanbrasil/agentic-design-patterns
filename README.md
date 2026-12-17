@@ -1080,3 +1080,5 @@ You are free to share and adapt this material for any purpose, provided you give
 ---
 
 *Maintained by the community. Not affiliated with Anthropic, Google, or HumanLayer.*
+
+[Operational changes, verification and limitations](RELIABILITY.md)
