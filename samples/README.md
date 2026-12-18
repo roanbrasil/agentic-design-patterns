@@ -297,3 +297,7 @@ Each pattern file exposes a `Run()` function. `cmd/main.go` calls all 29 of them
 | evaluation | `evaluation/llm_as_judge.go` | LLM-as-Judge |
 | evaluation | `evaluation/ensemble_judge.go` | Ensemble Judge |
 | evaluation | `evaluation/reflection_loop.go` | Reflection Loop |
+
+### Semantic routing contract
+
+Run `./semantic-routing/verify.sh` for nine offline cases in Python, TypeScript, Java, Go, Rust and C#. Each case starts with a cached top-three answer for tenant blue with a cutoff of 3 km. Inputs are trusted normalized fixtures: tenant, status, distance in km, current authorized closure subscribers and evidence ID. The output identifies recipients, cache action and retained source. A newly opened hotel at the cutoff triggers a conservative refresh because tie order is unknown. A closure is for an unrelated hotel outside the stored set. A negated closure goes to audit. This sample tests decisions over normalized events, not natural language parsing or delivery.
