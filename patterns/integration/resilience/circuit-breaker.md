@@ -162,3 +162,5 @@ Per [FAILURE-MAP.md](../../FAILURE-MAP.md):
 - Cemri, M. et al. (2025). arXiv:2503.13657.
 - [Resilience4j Circuit Breaker](https://resilience4j.readme.io/docs/circuitbreaker)
 - [Spring AI: Resilience Patterns](https://docs.spring.io/spring-ai/reference/)
+
+See [Retry Budget](retry-budget.md) to bound attempts per operation.
