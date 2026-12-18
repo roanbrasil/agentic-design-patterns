@@ -1,0 +1,9 @@
+blue closed 2 ops feed1 ops:keep:feed1
+blue not_closed 2 ops feed2 audit:keep:feed2
+blue closed 2 ops,travel feed3 ops,travel:keep:feed3
+blue open 2 ops feed4 audit:invalidate:feed4
+blue open 3 ops feed5 audit:invalidate:feed5
+blue open 4 ops feed6 audit:keep:feed6
+red closed 1 ops feed7 denied
+red open 1 ops feed8 denied
+blue closed 2 ops feed9 ops:keep:feed9
