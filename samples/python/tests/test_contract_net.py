@@ -71,3 +71,14 @@ def test_refusal(reason):
 
 def test_experiment():
     assert simulate() == {"raw": 54, "verified": 172}
+
+
+def test_original_objective_is_fixed_across_manager_policies():
+    from coordination.contract_terms import experiment
+
+    results = experiment(drift=1, repair=1)
+    assert results["obey"]["wasted"] > 0
+    assert results["decline"]["executions"] == 0
+    assert results["renegotiate"]["restored"] == results["renegotiate"]["passed"] == 200
+    assert experiment(drift=0)["obey"] == experiment(drift=0)["decline"]
+    assert experiment(repair=0)["renegotiate"] == experiment(repair=0)["decline"]

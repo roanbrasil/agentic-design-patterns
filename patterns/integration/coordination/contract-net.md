@@ -57,6 +57,16 @@ These counts describe one deliberately skewed fixture. They do not estimate LLM 
 
 Keep the original call on the contractor side. Try replacing its acceptance clause in the award. The sample's `contractor_accepts` rejects the revision. For a field experiment, track changed terms, disputed verdicts and time to acceptance per manager. Compare refusal rates and verified completions per announcement before and after allowing contractors to opt out. Counting only accepted contracts hides the cost of lost participation.
 
+Run `python3 -m coordination.contract_terms` from `samples/python`. This second experiment draws five integers per task. The original objective preserves duplicates. In 77 of 200 offers the manager asks to remove duplicates instead. All three policies see the same arrays and revised terms.
+
+| Contractor policy | Executions | Passed original check | Failed executions | Unexecuted |
+| --- | ---: | ---: | ---: | ---: |
+| Follow the latest award | 200 | 144 | 56 | 0 |
+| Decline every revision | 123 | 123 | 0 | 77 |
+| Allow one correction | 164 | 164 | 0 | 36 |
+
+A changed instruction happened to pass 21 times because the input already had unique values. Refusal alone eliminated wasted executions but lost those 21 passes. One correction recovered 41 contracts. It would take 22 recoveries to outperform blind execution on completed objectives in this fixture. The manager's willingness to correct is simulated with a 50% probability. This experiment measures the effects of that assumption. Whether managers learn to write better offers over time remains an open question.
+
 ### Transport and recovery
 
 Use a structured A2A message for the call and another for the reply, or expose a separate MCP bid tool. Agree on the schema at the application layer. Bind the sender to the authenticated connection. Never grant extra permissions because a bidder requested context.
