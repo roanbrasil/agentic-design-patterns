@@ -1,0 +1,4 @@
+[
+  {"task":"one","kind":"sort","agent":"specialist","manager":"lead","policy":"mean","first":"general","shadow":"specialist","passed":true,"p":0.85,"tokens":400,"estimated":500,"negotiation":120,"sunk":0,"attempts":1,"eta":10,"seconds":7},
+  {"task":"two","kind":"sort","agent":"general","manager":"lead","policy":"raw","first":"general","shadow":"specialist","passed":false,"p":0.99,"tokens":650,"estimated":300,"negotiation":160,"sunk":80,"attempts":2,"eta":4,"seconds":10}
+]

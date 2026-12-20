@@ -71,7 +71,7 @@ A changed instruction happened to pass 21 times because the input already had un
 
 Use a structured A2A message for the call and another for the reply, or expose a separate MCP bid tool. Agree on the schema at the application layer. Bind the sender to the authenticated connection. Never grant extra permissions because a bidder requested context.
 
-The sample is a single-process state machine with caller-supplied time. A scheduler must close rounds and detect silence. Persist award IDs and verdicts before retries, reserve capacity and exclusive writes atomically, and cancel descendants by parent ID. Give a retry a fresh ID and subtract spent tokens. The example does not implement those distributed controls.
+The sample is a single-process state machine with caller-supplied time. A scheduler must close rounds and detect silence. Persist award IDs and verdicts before retries, reserve capacity and exclusive writes atomically, and cancel descendants by parent ID. Give a retry a fresh ID and subtract spent tokens. The extended lab below implements local persistence and reservation controls.
 
 ## When to Avoid
 
@@ -95,3 +95,154 @@ Smith's CNET sensing example lets processing nodes recruit sensors by location a
 
 - [Reid G. Smith, The Contract Net Protocol (1980)](https://www.reidgsmith.com/The_Contract_Net_Protocol_Dec-1980.pdf), especially the announcement examples and the task template appendix.
 - Roan Brasil, *A 1980 Paper Already Specified Your Agent Marketplace. The Bid Is the Part That Breaks*, supplied manuscript. The two-bidder experiment above is a separate example.
+
+## Contract Net lab
+
+From `samples/python`, run the following commands. The first one demonstrates both wire formats, compares a shadow proposal with an incumbent, then runs a separate allocation and verifies the result.
+
+```bash
+python3 -m coordination.contract_lab
+python3 -m coordination.contract_lab --traces coordination/observations.json --group agent
+python3 -m coordination.contract_market --seeds 100 --tasks 100
+python3 -m pytest tests/test_contract_market.py -q
+```
+
+The [lab source](https://github.com/roanbrasil/agentic-design-patterns/tree/main/samples/python/coordination) uses the standard library. Pass a local path to `Store` to retain history. The demo uses an in-memory database. Supply trusted manager time, authorized identities, resource IDs, metered token usage and an independent verifier. The application must call `recover` periodically and stop cancelled workers. A cancellation in SQLite alone cannot interrupt remote execution. Use the store for the entire award and completion lifecycle. The original in-memory `Round.report` is separate.
+
+The transport module accepts [A2A structured messages](https://a2a-protocol.org/latest/specification/) and [MCP tool results](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) through caller-provided async functions. It handles a single structured reply. Session setup, endpoint discovery, authentication and streaming remain outside the example.
+
+### Results with 100 seeds
+
+Each seed uses 100 tasks and three synthetic agents. A bidder reports 99% confidence despite a 20% pass probability. Two others pass with probabilities of 60% and 90%. All three strategies see the same potential outcomes. Each strategy observes only its own winner. The benchmark charges 400 tokens per invitation and 300 per bid. These token counts are assumptions.
+
+| Selection policy | Verified passes | Mean negotiation / execution |
+|---|---:|---:|
+| Stated confidence with cost penalty | 19.99% | 10.50 |
+| Posterior mean | 87.29% | 2.77 |
+| Thompson sampling | 82.86% | 2.93 |
+
+The known specialist alone has an expected 90% pass rate. Here the short task favors direct dispatch. The simulated bids add substantial overhead. AUROC scores describe the winning bids only. Missing outcomes for losing bids prevent inference about the whole pool.
+
+### Capability index
+
+The following entries are independently usable operations or metrics. Each group names its Python entry point.
+
+#### Candidate admission with `contract_lab.shortlist`
+
+1. Enforce required permissions.
+2. Exclude previous attempts.
+3. Gate by verified experience.
+4. Cap the job size for newcomers.
+5. Filter by registry cost.
+6. Restrict execution region.
+7. Limit selection to local workers.
+8. Require a tool set.
+9. Exclude revoked identities.
+10. Drop unhealthy endpoints.
+11. Exclude exhausted capacity.
+12. Match the requested skill.
+13. Rank the shortlist by smoothed verified history.
+14. Explain exclusions with all applicable reasons.
+
+#### Routing with `dispatch_mode` and `allocate`
+
+15. Escalate an empty audience.
+16. Prefer direct assignment to a known available worker.
+17. Keep work local above the negotiation overhead ceiling.
+18. Trigger announcements for an unanswered task.
+19. Recommend pull mode under high load.
+20. Flag unanimous eligibility failures for review.
+21. Defer low-priority work.
+22. Refuse awards below a score floor.
+23. Release requested context after the reservation commits.
+24. Block delegation from managers with poor terms stability.
+
+#### Selection with `contract_market.choose` and `shadow`
+
+25. Sample posterior quality with Thompson sampling.
+26. Rank by posterior mean.
+27. Compare raw confidence with cost penalties.
+28. Ignore claims and rank by observed evidence alone.
+29. Penalize uncertainty by one posterior standard deviation.
+30. Explore bidders with sparse evidence.
+31. Minimize estimated tokens.
+32. Minimize estimated time.
+33. Minimize context transfers.
+34. Establish a uniform random baseline.
+35. Maximize expected passes per token.
+36. Replay a seeded decision independently of arrival order.
+37. Run an alternative policy without writing an award.
+38. Inspect candidate scores alongside the incumbent.
+
+#### Persistent contracts through `contract_store.Store`
+
+39. Save agreed terms separately from private context.
+40. Reserve a worker atomically.
+41. Lock exclusive write resources.
+42. Bind delegation to the parent contractor.
+43. Attenuate subcontract depth.
+44. Contain child deadlines within the parent deadline.
+45. Reserve child tokens against the remaining budget.
+46. Restrict subcontractors to read-only scopes.
+47. Record a liveness heartbeat.
+48. Debit measured incremental token consumption.
+49. Reject charges beyond the remaining allowance.
+50. Check the artifact against stored terms.
+51. Block completion with outstanding children.
+52. Return unused tokens to the parent.
+53. Release write reservations on completion.
+54. Cascade cancellation through descendants.
+55. Expire silent contracts during recovery.
+56. Recover active identifiers after restart.
+57. Retrieve per-contract event history.
+58. Compute contractor pass records by task kind.
+59. Record manager adherence to announced terms.
+60. Reject duplicate manager observations.
+61. Compute manager reputation independently from worker quality.
+
+#### Message exchange with `contract_transport`
+
+62. Construct the A2A call message.
+63. Extract a structured A2A agent reply.
+64. Reject ambiguous multipart answers.
+65. Construct the MCP bidding tool call.
+66. Correlate JSON-RPC replies to requests.
+67. Reject MCP tool failures.
+68. Validate structured replies against the original contract.
+69. Fan out requests to eligible connected peers.
+70. Bound each exchange by the remaining bidding window.
+71. Isolate unavailable endpoints from successful peers.
+
+#### Outcome analysis with `contract_lab.evaluate`, `summarize` and `paired`
+
+72. Compute tie-aware AUROC.
+73. Estimate signed confidence bias.
+74. Compute the Brier score.
+75. Build a reliability table by confidence band.
+76. Compute expected calibration error.
+77. Identify worst calibration error.
+78. Measure probabilistic log loss.
+79. Detect high-confidence failures.
+80. Count underconfident successes.
+81. Measure negotiation overhead relative to execution.
+82. Attribute sunk tokens to earlier attempts.
+83. Compute fully loaded cost per verified pass.
+84. Quantify wasted execution tokens.
+85. Compute absolute token estimation error.
+86. Detect systematic cost underestimation.
+87. Compute relative cost error excluding zero denominators.
+88. Estimate the overrun rate.
+89. Measure median execution latency.
+90. Measure tail latency at the 95th percentile.
+91. Measure time estimate error.
+92. Identify the share of late executions.
+93. Detect first-proposal selection bias.
+94. Quantify re-award frequency.
+95. Measure allocation concentration by squared shares.
+96. Compare shadow choices with actual assignments.
+97. Segment observations by agent, manager, task kind or policy.
+98. Bootstrap a paired interval for the difference in verified success.
+99. Separate rescued tasks from regressions.
+100. Estimate negotiation break-even tokens per additional success.
+
+For paired analysis, use `--traces initial.json --compare alternative.json` with one independent observation per task in the same order. Use the bundled observations as the field reference. Token counts exclude earlier attempts unless supplied as `sunk`. Zero execution costs and single-class AUROC produce null where the denominator is undefined.
