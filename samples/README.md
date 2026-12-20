@@ -1,12 +1,14 @@
 # Samples
 
-Runnable code samples for the **Agentic Design Patterns** catalog — **100% 50/50 parity across all 6 languages** (Python, Java, TypeScript, C#, Rust, and Go), all verified in GitHub Actions CI.
+Runnable code samples for the **Agentic Design Patterns** catalog — 50 shared patterns across six languages (Python, Java, TypeScript, C#, Rust, and Go), all verified in GitHub Actions CI.
+
+Run [Contract Net](python/coordination/contract_net.py) with `python3 python/coordination/contract_net.py` from this directory. This additional example is available in Python.
 
 ## Structure
 
 ```
 samples/
-  python/               # 50 Python samples + 110 pytest tests (100% parity, 0 API keys needed)
+  python/               # 51 Python patterns including Contract Net (offline)
     messaging/ discovery/ context/ routing/ coordination/ resilience/ security/ evaluation/ implementation/
     cognitive/ operations/ tests/
     requirements.txt

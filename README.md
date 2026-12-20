@@ -1,6 +1,10 @@
 # Agentic Design Patterns
 
-> A unified, framework-agnostic catalog of **50 design patterns** and architectural methodology for building reliable AI agent systems — uniting **Agent-Driven Design (ADD)**, **Agents Integration Patterns**, **Cognitive & Reasoning Patterns**, and **Operational & Governance Patterns** with runnable multi-language code.
+[![daath.ai](img/daath.webp)](https://daath.ai) [Developed by daath.ai](https://daath.ai) · [Releases](https://github.com/roanbrasil/agentic-design-patterns/releases) · [Tags](https://github.com/roanbrasil/agentic-design-patterns/tags)
+
+Try [Contract Net](patterns/integration/coordination/contract-net.md) offline with `python3 samples/python/coordination/contract_net.py`. Compare two agents on identical inputs and see how verified results change who gets the next task.
+
+> A unified, framework-agnostic catalog of **51 design patterns** and architectural methodology for building reliable AI agent systems — uniting **Agent-Driven Design (ADD)**, **Agents Integration Patterns**, **Cognitive & Reasoning Patterns**, and **Operational & Governance Patterns** with runnable multi-language code.
 
 [![CI](https://github.com/roanbrasil/agentic-design-patterns/actions/workflows/ci.yml/badge.svg)](https://github.com/roanbrasil/agentic-design-patterns/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/Docs-GitHub%20Pages-2e7d32.svg)](https://roanbrasil.github.io/agentic-design-patterns/)
@@ -17,7 +21,7 @@ This repository consolidates two complementary layers of agentic systems enginee
 agentic-design-patterns/
 ├── agent-driven-design/       # Conceptual framework (Model + Harness, HDD vs LLMDD, Fraud Agent v1→v3, RAG, Memory, Evals, Observability)
 ├── patterns/
-│   ├── integration/                 # 39 Agents Integration Patterns across 9 categories (EIP for the agentic era)
+│   ├── integration/                 # 40 Agents Integration Patterns across 9 categories (EIP for the agentic era)
 │   ├── cognitive/                   # 4 Cognitive & Reasoning Patterns (Planning, Reasoning Techniques, Learning & Adaptation, Exploration & Discovery)
 │   ├── operations/                  # 7 Operational & Governance Patterns (HITL, Resource-Aware Optimization, Goal Monitoring, Prioritization, AI Gateway, Policy-as-Code, Declarative UI)
 │   ├── ARCHITECTURE-DESIGN-GUIDE.md # Step-by-step guide: Level 1 (Simple) → Level 2 (Medium) → Level 3 (Advanced Multi-Agent) from requirements
@@ -30,7 +34,7 @@ agentic-design-patterns/
 │   ├── ZERO-TRUST-SECURITY-GUIDE.md # BIC model, Atomic Privileges, Effective Authority, Zero Trust (NIST 800-207), 7-Level Autonomy & SIEM logging
 │   ├── AI-THREAT-MODELING-GUIDE.md  # Probabilistic threat modeling: 6 AI trust boundaries, Capability-Risk Curve, multimodal surfaces & operator decay
 │   └── TRANSPORT.md                 # Transport layer guide (HTTP/2, HTTP/3/QUIC, WebSocket, gRPC, Kafka, Iggy, Chaski, NATS, RabbitMQ)
-└── samples/                         # Runnable implementations in Python (50 + 110 tests), Java, TypeScript, C#, Rust, and Go
+└── samples/                         # Runnable implementations in Python (51 patterns), Java, TypeScript, C#, Rust, and Go
 ```
 
 | Layer | Where to start | Core question answered |
@@ -38,7 +42,7 @@ agentic-design-patterns/
 | **Start Here (Architecture Guide)** | [`patterns/ARCHITECTURE-DESIGN-GUIDE.md`](patterns/ARCHITECTURE-DESIGN-GUIDE.md) · [`RAG-AND-CONTEXT-GUIDE.md`](patterns/RAG-AND-CONTEXT-GUIDE.md) | *How do I design an agentic system from requirements (Simple → Medium → Advanced)? Vector RAG vs. GraphRAG vs. Context Injection?* |
 | **Methodology (ADD)** | [`agent-driven-design/README.md`](agent-driven-design/README.md) | *What belongs in the Model vs. the Harness? Where are agent boundaries? When do you do HDD vs. LLMDD?* |
 | **Domain boundaries (ADDD)** | [Agentic Domain-Driven Design](agentic-domain-driven-design/README.md) | *Who owns each decision, and what can agents propose across contexts?* |
-| **Integration Patterns (39)** | [`patterns/integration/README.md`](patterns/integration/README.md) | *How do agents communicate, discover, route, coordinate, isolate, attest, guard, eval, and recover across MCP and A2A?* |
+| **Integration Patterns (40)** | [`patterns/integration/README.md`](patterns/integration/README.md) | *How do agents communicate, discover, route, coordinate, isolate, attest, guard, eval, and recover across MCP and A2A?* |
 | **Cognitive Patterns (4)** | [`patterns/cognitive/`](patterns/cognitive/planning.md) | *How do agents plan, allocate inference-time reasoning compute, learn from feedback, and explore open domains?* |
 | **Operational & Governance (7)** | [`patterns/operations/`](patterns/operations/ai-gateway.md) · [`AGENTICOPS-GUIDE.md`](patterns/AGENTICOPS-GUIDE.md) · [`GOVERNANCE-STANDARDS.md`](patterns/GOVERNANCE-STANDARDS.md) | *How do you operate and govern agents in production (AgenticOps, AI Gateways, Policy-as-Code, ISO 42001/27001, HITL, A2UI/AG-UI, FinOps)?* |
 | **Reference System & Code** | [`agent-driven-design/reference/`](agent-driven-design/reference/README.md) · [`samples/`](samples/README.md) | *How does this actually run in Python, Java, TypeScript, C#, Rust, and Go?* |
@@ -982,12 +986,12 @@ Runnable implementations across multiple languages and frameworks:
 
 | Language | Framework | Status |
 |---|---|---|
-| Python | LangChain / LangGraph + stdlib | ✅ 50 samples + 110 tests (100% parity, CI-tested, no API key needed) |
-| Java | Spring AI 1.0.0 + Java 21 | ✅ 50 samples + 66 JUnit/Mockito tests (100% parity, CI-tested) |
-| TypeScript | LangChain.js / LangGraph.js + strict TS | ✅ 50 samples + 26 offline tests (100% parity, CI-typechecked & tested) |
-| C# | Microsoft Semantic Kernel + .NET 9 | ✅ 50 samples + 68 xUnit tests (100% parity, CI-tested) |
-| Rust | tokio + serde (stdlib-like, no LLM SDK) | ✅ 50 samples (100% parity, CI-checked, no API key needed) |
-| Go | stdlib only (no external deps) | ✅ 50 samples + unit tests (100% parity, CI-tested, no API key needed) |
+| Python | LangChain / LangGraph + stdlib | ✅ 51 patterns (CI-tested, no API key needed) |
+| Java | Spring AI 1.0.0 + Java 21 | ✅ 50 samples + 66 JUnit/Mockito tests (CI-tested) |
+| TypeScript | LangChain.js / LangGraph.js + strict TS | ✅ 50 samples + 26 offline tests (CI-typechecked & tested) |
+| C# | Microsoft Semantic Kernel + .NET 9 | ✅ 50 samples + 68 xUnit tests (CI-tested) |
+| Rust | tokio + serde (stdlib-like, no LLM SDK) | ✅ 50 samples (CI-checked, no API key needed) |
+| Go | stdlib only (no external deps) | ✅ 50 samples + unit tests (CI-tested, no API key needed) |
 
 See [`samples/`](samples/README.md) for setup instructions and all source code, and [`agent-driven-design/reference/`](agent-driven-design/reference/README.md) for the complete end-to-end Fraud Detection reference application (v1 → v2 → v3 with evals and tracing).
 

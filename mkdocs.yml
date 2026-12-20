@@ -1,5 +1,5 @@
 site_name: Agentic Design Patterns
-site_description: A unified catalog of 50 framework-agnostic agentic design patterns, methodology (ADD), AgenticOps, Zero Trust security, and runnable code in 6 languages.
+site_description: A unified catalog of 51 framework-agnostic agentic design patterns, methodology (ADD), AgenticOps, Zero Trust security, and runnable code in 6 languages.
 site_url: https://roanbrasil.github.io/agentic-design-patterns/
 repo_url: https://github.com/roanbrasil/agentic-design-patterns
 repo_name: roanbrasil/agentic-design-patterns
@@ -58,8 +58,8 @@ nav:
       - Forces (F1–F16): patterns/FORCES.md
       - Transport Layer Guide: patterns/TRANSPORT.md
       - Landscape Comparison: COMPARISON.md
-  - Patterns (50):
-      - Integration Index (39): patterns/integration/README.md
+  - Patterns (51):
+      - Integration Index (40): patterns/integration/README.md
       - Cognitive & Reasoning (4):
           - Planning: patterns/cognitive/planning.md
           - Reasoning Techniques: patterns/cognitive/reasoning-techniques.md
@@ -86,7 +86,8 @@ nav:
           - Tool Provider: patterns/integration/context/tool-provider.md
           - Context Compaction & Handoff Filter: patterns/integration/context/context-compaction.md
           - Progressive Skill & Tool Disclosure: patterns/integration/context/progressive-skill-disclosure.md
-      - Coordination (9):
+      - Coordination (10):
+          - Contract Net: patterns/integration/coordination/contract-net.md
           - Orchestrator (Conductor): patterns/integration/coordination/orchestrator.md
           - Choreography: patterns/integration/coordination/choreography.md
           - Supervised Delegation: patterns/integration/coordination/supervised-delegation.md

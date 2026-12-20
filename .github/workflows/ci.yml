@@ -33,7 +33,7 @@ jobs:
       - run: bash samples/retry-budget/verify.sh
 
   python-tests:
-    name: Python Pattern Tests (50 patterns)
+    name: Python Pattern Tests (51 patterns)
     strategy:
       fail-fast: false
       matrix:
