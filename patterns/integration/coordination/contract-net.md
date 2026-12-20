@@ -246,3 +246,14 @@ The following entries are independently usable operations or metrics. Each group
 100. Estimate negotiation break-even tokens per additional success.
 
 For paired analysis, use `--traces initial.json --compare alternative.json` with one independent observation per task in the same order. Use the bundled observations as the field reference. Token counts exclude earlier attempts unless supplied as `sunk`. Zero execution costs and single-class AUROC produce null where the denominator is undefined.
+
+### Optional SDK interoperability check
+
+From `samples/python`, use a separate Python 3.12 environment for the SDKs.
+
+```bash
+python -m pip install 'a2a-sdk[http-server]==1.4.1' 'mcp==1.30.0' 'uvicorn==0.58.0'
+python -m coordination.contract_sdk_check
+```
+
+The check sends a synthetic announcement to an A2A HTTP server on an ephemeral loopback port and an MCP subprocess over stdio. Both should return `received`. The A2A adapter converts whole-valued protobuf doubles within the safe integer range for token and ETA fields. The MCP server declares a structured tool result. This test does not contact a vendor endpoint.

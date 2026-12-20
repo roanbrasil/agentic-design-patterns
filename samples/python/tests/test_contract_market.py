@@ -317,3 +317,27 @@ def test_peer_isolation():
     )
     assert result == {"a": "received", "b": "unavailable"}
     assert list(job.replies) == ["a"]
+
+
+@pytest.mark.parametrize(
+    "value,accepted",
+    [
+        (2.0, True),
+        (2.5, False),
+        (True, False),
+        (float("inf"), False),
+        (float("nan"), False),
+    ],
+)
+def test_a2a_protobuf_numbers(value, accepted):
+    c = call()
+    job = Round(c, {"peer": {"sort"}}, Ledger(), bool)
+    msg = request(c, "a2a")
+    reply = {
+        "message": {
+            "role": "ROLE_AGENT",
+            "messageId": "r1",
+            "parts": [{"data": {**bid(c), "eta_s": value}}],
+        }
+    }
+    assert collect(job, "peer", "a2a", msg, reply, 9) is accepted
