@@ -1,12 +1,12 @@
 # Agents Integration Patterns
 
-> 39 integration patterns for multi-agent AI systems — the missing vocabulary between *Enterprise Integration Patterns* (Hohpe & Woolf, 2003) and the agentic era.
+> 40 integration patterns for multi-agent AI systems — the missing vocabulary between *Enterprise Integration Patterns* (Hohpe & Woolf, 2003) and the agentic era.
 
 Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each pattern is written in the canonical Alexandrian/GoF/EIP template with shared [**Forces**](../FORCES.md), empirical [**MAST & OWASP Agentic Top 10 Failure Mode**](../FAILURE-MAP.md) mappings, [**Transport Considerations**](../TRANSPORT.md), and runnable multi-language code in [`samples/`](../../samples/).
 
 ---
 
-## Pattern Index (39 Patterns across 9 Categories)
+## Pattern Index (40 Patterns across 9 Categories)
 
 ### 🔌 Messaging
 | Pattern | Intent |
@@ -42,6 +42,7 @@ Part of the unified [**Agentic Design Patterns**](../../README.md) catalog. Each
 |---|---|
 | [Orchestrator](coordination/orchestrator.md) | Centralized state machine controlling multi-agent execution flow |
 | [Choreography](coordination/choreography.md) | Event-driven decentralized coordination with no central controller |
+| [Contract Net](coordination/contract-net.md) | Invite qualified agents to bid and verify the winning artifact |
 | [Supervised Delegation](coordination/supervised-delegation.md) | Hierarchical supervisor delegating to and reviewing subordinate agents |
 | [Peer-to-Peer Delegation](coordination/peer-to-peer-delegation.md) | Direct agent-to-agent handoffs over A2A without a central supervisor |
 | [Group Chat](coordination/group-chat.md) | Multi-agent roundtable, maker-checker, or debate over a shared thread |
