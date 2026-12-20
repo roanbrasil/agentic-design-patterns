@@ -37,6 +37,19 @@ def collect(job, agent, protocol, sent, response, now):
                 return False
             original = sent["message"]["parts"][0]["data"]
             bid = part["data"]
+            if type(bid) is not dict:
+                return False
+            bid = bid.copy()
+            # Protobuf Struct encodes all numbers as doubles. Preserve schema
+            # validation for fractional, nonfinite and unsafe integers.
+            for field in ("cost_tokens", "eta_s"):
+                number = bid.get(field)
+                if (
+                    type(number) is float
+                    and number.is_integer()
+                    and abs(number) < 2**53
+                ):
+                    bid[field] = int(number)
         elif protocol == "mcp":
             if (
                 response["jsonrpc"] != "2.0"
